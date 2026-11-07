@@ -17,6 +17,7 @@ import {
   HeroFloatingCollage, 
   IndustryGridAndSpotlight 
 } from './IndustriesInteractive';
+import { getPageData } from '@/lib/pagesData';
 
 export const metadata: Metadata = {
   title: 'Digital Growth Solutions for Diverse Industries | Zaviroq',
@@ -51,6 +52,10 @@ export default async function IndustriesPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const pageData = getPageData('industries') || {};
+  const hero = pageData.hero || {};
+  const values = pageData.values || [];
+  const banner = pageData.banner || {};
 
   // Schema.org Injections
   const jsonLdWebPage = {
@@ -116,27 +121,27 @@ export default async function IndustriesPage({
           <div className={styles.heroContentLeft}>
             <div className={styles.heroEyebrowPill}>
               <Layers size={14} />
-              <span>Industries We Serve</span>
+              <span>{hero.badge || "Industries We Serve"}</span>
             </div>
 
             <h1 className={styles.heroTitle}>
-              Digital Growth Solutions<br />
-              for <span className={styles.heroHighlight}>Diverse Industries</span>
+              {hero.title || "Digital Growth Solutions"}<br />
+              for <span className={styles.heroHighlight}>{hero.accentTitle || "Diverse Industries"}</span>
             </h1>
 
             <p className={styles.heroSub}>
-              Industry-focused digital marketing, web, and technology solutions designed for real business outcomes.
+              {hero.description || "Industry-focused digital marketing, web, and technology solutions designed for real business outcomes."}
             </p>
 
             <div className={styles.heroBtnRow}>
-              <Link href="/contact" className={styles.btnPrimary}>
-                <span>Discuss Your Industry Needs</span>
+              <Link href={hero.primaryCtaLink || "/contact"} className={styles.btnPrimary}>
+                <span>{hero.primaryCtaText || "Discuss Your Industry Needs"}</span>
                 <ArrowRight size={17} />
               </Link>
 
-              <Link href="/portfolio" className={styles.btnSecondary}>
+              <Link href={hero.secondaryCtaLink || "/portfolio"} className={styles.btnSecondary}>
                 <Play size={13} fill="currentColor" />
-                <span>See Our Work</span>
+                <span>{hero.secondaryCtaText || "See Our Work"}</span>
               </Link>
             </div>
           </div>
@@ -218,27 +223,26 @@ export default async function IndustriesPage({
             <div className={styles.ctaLeftCol}>
               <div className={styles.ctaPillBadge}>
                 <Sparkles size={13} />
-                <span>Let&apos;s Grow Your Industry Presence</span>
+                <span>{banner.badge || "Let's Grow Your Industry Presence"}</span>
               </div>
 
               <h2 className={styles.ctaHeadline}>
-                Ready to Grow Your Business<br />
-                in Your Industry?
+                {banner.title || "Ready to Grow Your Business in Your Industry?"}
               </h2>
 
               <p className={styles.ctaSubtitle}>
-                Get a customized digital strategy tailored to your industry, goals, and market.
+                {banner.description || "Get a customized digital strategy tailored to your industry, goals, and market."}
               </p>
 
               <div className={styles.ctaBtnRow}>
-                <Link href="/contact" className={styles.ctaBtnWhite}>
-                  <span>Talk to Our Experts</span>
+                <Link href={banner.primaryCtaLink || "/contact"} className={styles.ctaBtnWhite}>
+                  <span>{banner.primaryCtaText || "Talk to Our Experts"}</span>
                   <ArrowRight size={17} />
                 </Link>
 
-                <Link href="/portfolio" className={styles.ctaBtnGhost}>
+                <Link href={banner.secondaryCtaLink || "/portfolio"} className={styles.ctaBtnGhost}>
                   <Play size={13} fill="currentColor" />
-                  <span>View Our Portfolio</span>
+                  <span>{banner.secondaryCtaText || "View Our Portfolio"}</span>
                 </Link>
               </div>
             </div>

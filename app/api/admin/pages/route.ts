@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import fs from 'fs';
 import path from 'path';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
@@ -85,6 +86,26 @@ export async function POST(request: Request) {
 
     // Save locally
     fs.writeFileSync(dbPath, JSON.stringify(currentData, null, 2));
+
+    try {
+      revalidatePath('/', 'layout');
+      revalidatePath('/', 'page');
+      revalidatePath('/[locale]', 'page');
+      revalidatePath('/about');
+      revalidatePath('/[locale]/about', 'page');
+      revalidatePath('/contact');
+      revalidatePath('/[locale]/contact', 'page');
+      revalidatePath('/portfolio');
+      revalidatePath('/[locale]/portfolio', 'page');
+      revalidatePath('/services');
+      revalidatePath('/[locale]/services', 'page');
+      if (pageKey) {
+        revalidatePath(`/${pageKey}`);
+        revalidatePath(`/[locale]/${pageKey}`);
+      }
+    } catch (e) {
+      // Revalidation non-fatal
+    }
 
     return NextResponse.json({
       success: true,

@@ -18,6 +18,9 @@ import WhyChooseSection from '../components/WhyChooseSection';
 import { getHomepageContent } from '@/lib/getHomepageContent';
 import { defaultHomepageData } from '@/lib/homepageDefaults';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getHomepageContent();
   const seo = content.seo || defaultHomepageData.seo;

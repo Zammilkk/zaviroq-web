@@ -6,6 +6,7 @@ import {
   MapPin, Phone, Mail, Globe, ArrowRight, ChevronRight,
   Server, UserCheck, AlertCircle
 } from 'lucide-react';
+import { getPageData } from '@/lib/pagesData';
 
 export const metadata: Metadata = {
   title: 'Privacy & Data Governance Policy | Zaviroq',
@@ -27,6 +28,13 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
+  const legalData = getPageData('legal') || {};
+  const effectiveDate = legalData.effectiveDate || 'November 2026';
+  const version = legalData.version || '3.2 Enterprise';
+  const contactEmail = legalData.contactEmail || 'info@zaviroq.com';
+  const phone = legalData.phone || '+91 74 8383 0582';
+  const headquarters = legalData.headquarters || 'Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199, India';
+
   const tableOfContents = [
     { id: 'section-1', title: '1. Introduction & Scope' },
     { id: 'section-2', title: '2. Information We Collect' },
@@ -69,12 +77,12 @@ export default function PrivacyPage() {
           <div className={styles.metaStrip}>
             <div className={styles.metaItem}>
               <strong>Effective Date:</strong>
-              <span>November 2026</span>
+              <span>{effectiveDate}</span>
             </div>
             <span className={styles.metaDot}>•</span>
             <div className={styles.metaItem}>
               <strong>Version:</strong>
-              <span>3.2 Enterprise</span>
+              <span>{version}</span>
             </div>
             <span className={styles.metaDot}>•</span>
             <div className={styles.metaItem}>
@@ -297,7 +305,7 @@ export default function PrivacyPage() {
                     <MapPin size={18} className={styles.officeIcon} />
                     <div>
                       <strong>Registered Address:</strong>
-                      <span>Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199, India</span>
+                      <span>{headquarters}</span>
                     </div>
                   </div>
 
@@ -305,7 +313,7 @@ export default function PrivacyPage() {
                     <Mail size={18} className={styles.officeIcon} />
                     <div>
                       <strong>Privacy Inquiries:</strong>
-                      <a href="mailto:info@zaviroq.com">info@zaviroq.com</a>
+                      <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
                     </div>
                   </div>
 
@@ -313,7 +321,7 @@ export default function PrivacyPage() {
                     <Phone size={18} className={styles.officeIcon} />
                     <div>
                       <strong>Direct Phone:</strong>
-                      <a href="tel:+917483830582">+91 74 8383 0582</a>
+                      <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a>
                     </div>
                   </div>
 

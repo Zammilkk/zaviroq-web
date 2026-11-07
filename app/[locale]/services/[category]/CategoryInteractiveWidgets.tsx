@@ -159,7 +159,7 @@ export function CategoryPillarsTabs({
           <div className={styles.pillarVisualCol}>
             <div className={styles.pillarGraphicWrapper}>
               <img 
-                src="/assets/images/digital-marketing-pillar-3d.png" 
+                src={(activePillar as any).image || "/assets/images/digital-marketing-pillar-3d.png"} 
                 alt={`${activePillar.name} 3D Architecture`}
                 className={styles.pillarGraphicImg}
               />
@@ -168,7 +168,9 @@ export function CategoryPillarsTabs({
             <div className={styles.pillarFloatingMetricCard}>
               <div className={styles.pillarMetricVal}>{activePillar.metric || '4.2x'}</div>
               <div className={styles.pillarMetricLabel}>{activePillar.metricLabel || 'Average Client ROAS'}</div>
-              <div className={styles.pillarMetricGainBadge}>{getGainPill(activeIndex)}</div>
+              <div className={styles.pillarMetricGainBadge}>
+                {(activePillar as any).gainBadge || getGainPill(activeIndex)}
+              </div>
             </div>
           </div>
         </div>
@@ -245,9 +247,11 @@ export function CategoryModulesCarousel({
               onClick={() => setActiveIndex(idx)}
             >
               <div className={styles.moduleCardHeader}>
-                <span className={styles.moduleNumBadge}>MODULE {moduleNum}</span>
+                <span className={styles.moduleNumBadge}>
+                  {(sub as any).moduleBadge || `MODULE ${moduleNum}`}
+                </span>
                 <img 
-                  src={getModuleIcon(idx)} 
+                  src={(sub as any).iconImage || (sub as any).image || getModuleIcon(idx)} 
                   alt={`${sub.title} 3D Icon`} 
                   className={styles.module3dIcon}
                 />

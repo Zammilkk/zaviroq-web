@@ -61,9 +61,18 @@
       "primaryCtaLink": "#services-grid"
     },
     "highlights": [
-      { "title": "Algorithmic SEO Architecture", "desc": "Semantic HTML, Schema markup, and Core Web Vitals optimization." },
-      { "title": "Precision Paid Media", "desc": "Targeted Google Ads and Meta campaigns mapped for high buyer intent." },
-      { "title": "Full-Stack Web Engineering", "desc": "Bespoke Next.js Server Components with instant load times." }
+      {
+        "title": "Algorithmic SEO Architecture",
+        "desc": "Semantic HTML, Schema markup, and Core Web Vitals optimization."
+      },
+      {
+        "title": "Precision Paid Media",
+        "desc": "Targeted Google Ads and Meta campaigns mapped for high buyer intent."
+      },
+      {
+        "title": "Full-Stack Web Engineering",
+        "desc": "Bespoke Next.js Server Components with instant load times."
+      }
     ]
   },
   "content_marketing": {
@@ -76,16 +85,45 @@
       "primaryCtaLink": "/#contact"
     },
     "stages": [
-      { "num": "01", "name": "Audience & Intent Intel", "detail": "Algorithmic search data and competitor gap mapping to uncover buyer queries." },
-      { "num": "02", "name": "Content Architecture", "detail": "Pillar content outlines and editorial calendars mapped to pipeline goals." },
-      { "num": "03", "name": "Production & Polish", "detail": "Subject-matter research, semantic keyword optimization, and custom visuals." },
-      { "num": "04", "name": "Multi-Channel Distribution", "detail": "Omnichannel syndication across search, social, newsletter, and PR." },
-      { "num": "05", "name": "Conversion Tracking", "detail": "Full attribution tracking measuring pipeline impact and organic ROI." }
+      {
+        "num": "01",
+        "name": "Audience & Intent Intel",
+        "detail": "Algorithmic search data and competitor gap mapping to uncover buyer queries."
+      },
+      {
+        "num": "02",
+        "name": "Content Architecture",
+        "detail": "Pillar content outlines and editorial calendars mapped to pipeline goals."
+      },
+      {
+        "num": "03",
+        "name": "Production & Polish",
+        "detail": "Subject-matter research, semantic keyword optimization, and custom visuals."
+      },
+      {
+        "num": "04",
+        "name": "Multi-Channel Distribution",
+        "detail": "Omnichannel syndication across search, social, newsletter, and PR."
+      },
+      {
+        "num": "05",
+        "name": "Conversion Tracking",
+        "detail": "Full attribution tracking measuring pipeline impact and organic ROI."
+      }
     ],
     "stats": [
-      { "value": "4.2x", "label": "Organic Traffic Growth" },
-      { "value": "12+", "label": "Industry Publications" },
-      { "value": "88%", "label": "First-Page Search Reach" }
+      {
+        "value": "4.2x",
+        "label": "Organic Traffic Growth"
+      },
+      {
+        "value": "12+",
+        "label": "Industry Publications"
+      },
+      {
+        "value": "88%",
+        "label": "First-Page Search Reach"
+      }
     ]
   },
   "performance_marketing": {
@@ -98,10 +136,22 @@
       "primaryCtaLink": "/#contact"
     },
     "tactics": [
-      { "title": "Dynamic Search & Intent Capture", "desc": "Bid directly on high-intent commercial keywords with automated bidding protocols." },
-      { "title": "Server-Side Pixel Tracking", "desc": "Conversions API (CAPI) setup guaranteeing 100% data fidelity past ad-blockers." },
-      { "title": "Lookalike AI Audiences", "desc": "Deep customer list matching and high-converting retargeting funnels." },
-      { "title": "Creative Split Testing", "desc": "Continuous A/B copy and asset testing ensuring lowest cost-per-acquisition." }
+      {
+        "title": "Dynamic Search & Intent Capture",
+        "desc": "Bid directly on high-intent commercial keywords with automated bidding protocols."
+      },
+      {
+        "title": "Server-Side Pixel Tracking",
+        "desc": "Conversions API (CAPI) setup guaranteeing 100% data fidelity past ad-blockers."
+      },
+      {
+        "title": "Lookalike AI Audiences",
+        "desc": "Deep customer list matching and high-converting retargeting funnels."
+      },
+      {
+        "title": "Creative Split Testing",
+        "desc": "Continuous A/B copy and asset testing ensuring lowest cost-per-acquisition."
+      }
     ]
   },
   "web_development": {
@@ -114,10 +164,22 @@
       "primaryCtaLink": "/#contact"
     },
     "deliverables": [
-      { "title": "Next.js App Router Core", "desc": "Server-side rendering and streaming components for instant paint." },
-      { "title": "Turbopack Speed Optimizations", "desc": "Sub-millisecond hydration and perfect 100 Google PageSpeed scores." },
-      { "title": "Custom Interactive 3D & UI", "desc": "Glassmorphism aesthetics with smooth 60fps micro-interactions." },
-      { "title": "Postgres & API Integrations", "desc": "Supabase, Prisma, and robust enterprise backend pipelines." }
+      {
+        "title": "Next.js App Router Core",
+        "desc": "Server-side rendering and streaming components for instant paint."
+      },
+      {
+        "title": "Turbopack Speed Optimizations",
+        "desc": "Sub-millisecond hydration and perfect 100 Google PageSpeed scores."
+      },
+      {
+        "title": "Custom Interactive 3D & UI",
+        "desc": "Glassmorphism aesthetics with smooth 60fps micro-interactions."
+      },
+      {
+        "title": "Postgres & API Integrations",
+        "desc": "Supabase, Prisma, and robust enterprise backend pipelines."
+      }
     ]
   },
   "seo": {
@@ -130,24 +192,146 @@
       "primaryCtaLink": "/#contact"
     },
     "deliverables": [
-      { "title": "Semantic HTML & Structured Schema", "desc": "JSON-LD rich snippets and Google Search Console optimization." },
-      { "title": "Core Web Vitals Engineering", "desc": "LCP, FID, and CLS tuning for peak algorithmic rank signals." },
-      { "title": "High Authority DR Link Acquisition", "desc": "White-hat editorial outreach and high-relevance domain backlinks." },
-      { "title": "Hyper-Local Map Pack Dominance", "desc": "Google Business Profile optimization across Dubai, Riyadh, and India." }
+      {
+        "title": "Semantic HTML & Structured Schema",
+        "desc": "JSON-LD rich snippets and Google Search Console optimization."
+      },
+      {
+        "title": "Core Web Vitals Engineering",
+        "desc": "LCP, FID, and CLS tuning for peak algorithmic rank signals."
+      },
+      {
+        "title": "High Authority DR Link Acquisition",
+        "desc": "White-hat editorial outreach and high-relevance domain backlinks."
+      },
+      {
+        "title": "Hyper-Local Map Pack Dominance",
+        "desc": "Google Business Profile optimization across Dubai, Riyadh, and India."
+      }
     ]
   },
   "portfolio": {
     "hero": {
-      "badge": "Audited Client Results",
-      "title": "Engineered for",
-      "accentTitle": "Proven ROI",
-      "description": "Real transformations and measurable business impact across real estate, healthcare, B2B SaaS, and consumer brands."
+      "badge": "Our Portfolio",
+      "title": "Crafting Digital Experiences That",
+      "accentTitle": "Drive Real Results",
+      "subtitle": "Explore our portfolio of modern websites, creative designs, and digital solutions built to help businesses grow, engage, and stand out.",
+      "heroDevicesImg": "/assets/portfolio-exact/hero-devices-hd.png"
     },
     "stats": [
-      { "value": "180M+", "label": "Impressions Delivered" },
-      { "value": "$14M+", "label": "Client Pipeline Generated" },
-      { "value": "99.4%", "label": "Client Retention Rate" }
-    ]
+      {
+        "value": "50+",
+        "label": "Successful Projects",
+        "sub": "From startups to established brands, we've done it all."
+      },
+      {
+        "value": "12+",
+        "label": "Industries Served",
+        "sub": "Diverse industries. One digital partner."
+      },
+      {
+        "value": "4.8x",
+        "label": "Avg. Client ROAS",
+        "sub": "Turning clicks into customers."
+      },
+      {
+        "value": "98%",
+        "label": "Client Satisfaction",
+        "sub": "Long-term partnerships that matter."
+      }
+    ],
+    "projects": [
+      {
+        "id": "project-01",
+        "num": "Project 01",
+        "title": "Modern Living Redefined",
+        "category": "web",
+        "desc": "A modern real estate website with smooth UI/UX and engaging visuals.",
+        "img": "/assets/portfolio-exact/project-01.png",
+        "metric": "+320% Leads"
+      },
+      {
+        "id": "project-02",
+        "num": "Project 02",
+        "title": "Explore the World Travel Platform",
+        "category": "web",
+        "desc": "A travel platform designed for seamless booking and better user experience.",
+        "img": "/assets/portfolio-exact/project-02.png",
+        "metric": "0.36s LCP"
+      },
+      {
+        "id": "project-03",
+        "num": "Project 03",
+        "title": "Smarter Solutions for a Better Tomorrow",
+        "category": "web",
+        "desc": "A technology company website with modern design and clear messaging.",
+        "img": "/assets/portfolio-exact/project-03.png",
+        "metric": "+180% Dwell Time"
+      },
+      {
+        "id": "project-04",
+        "num": "Project 04",
+        "title": "Luxury Stays Unforgettable",
+        "category": "uiux",
+        "desc": "A hotel booking website with elegant design and easy reservations.",
+        "img": "/assets/portfolio-exact/project-04.png",
+        "metric": "+42% Direct Bookings"
+      },
+      {
+        "id": "project-05",
+        "num": "Project 05",
+        "title": "Your Style Our Passion",
+        "category": "web",
+        "desc": "An e-commerce store with smooth shopping experience and modern layout.",
+        "img": "/assets/portfolio-exact/project-05.png",
+        "metric": "4.8x ROAS"
+      },
+      {
+        "id": "project-06",
+        "num": "Project 06",
+        "title": "Innovation Builds Tomorrow",
+        "category": "branding",
+        "desc": "A corporate website with professional design and strong brand identity.",
+        "img": "/assets/portfolio-exact/project-06.png",
+        "metric": "Brand Identity"
+      },
+      {
+        "id": "project-07",
+        "num": "Project 07",
+        "title": "Better Care Healthier Tomorrow",
+        "category": "web",
+        "desc": "A healthcare website with trust-focused design and easy access to services.",
+        "img": "/assets/portfolio-exact/project-07.png",
+        "metric": "#1 Google Rank"
+      },
+      {
+        "id": "project-08",
+        "num": "Project 08",
+        "title": "Learn Today Lead Tomorrow",
+        "category": "marketing",
+        "desc": "An education platform with clean design and simple navigation.",
+        "img": "/assets/portfolio-exact/project-08.png",
+        "metric": "10,000+ Enrollees"
+      },
+      {
+        "id": "project-09",
+        "num": "Project 09",
+        "title": "Powering Industrial Growth",
+        "category": "video",
+        "desc": "An industrial website with strong visuals and clear service information.",
+        "img": "/assets/portfolio-exact/project-09.png",
+        "metric": "+ Supply RFQs"
+      }
+    ],
+    "cta": {
+      "badge": "Let's Build Something Great",
+      "title": "Ready to Start Your",
+      "accentTitle": "Next Project?",
+      "subtitle": "Let's turn your ideas into digital success. Get in touch and let's create something amazing together.",
+      "btnPrimaryText": "Get a Free Consultation",
+      "btnSecondaryText": "View Our Services",
+      "chartImg": "/assets/portfolio-exact/cta-chart-hd.png"
+    }
   },
   "locations": {
     "dubai": {
@@ -174,5 +358,137 @@
       "email": "info@zaviroq.com",
       "address": "Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199"
     }
+  },
+  "about": {
+    "hero": {
+      "badge": "Our Agency Identity",
+      "title": "People. Strategy.",
+      "accentTitle": "Real Growth.",
+      "description": "We design, develop and market digital experiences that help businesses grow — in the UAE, Saudi Arabia and India.",
+      "founderImage": "/assets/images/why-img.avif",
+      "ctaPrimaryText": "Work With Us",
+      "ctaSecondaryText": "Explore Services"
+    },
+    "stats": [
+      {
+        "value": "360+",
+        "label": "Projects Delivered"
+      },
+      {
+        "value": "50+",
+        "label": "Happy Clients"
+      },
+      {
+        "value": "3x",
+        "label": "Average Growth"
+      },
+      {
+        "value": "100%",
+        "label": "Results Focused"
+      }
+    ],
+    "thinking": {
+      "badge": "Our Core Philosophy",
+      "title": "The Thinking Behind Zaviroq",
+      "subtitle": "We blend high-throughput computer engineering with aggressive search intent mapping and spatial aesthetics.",
+      "pillars": [
+        {
+          "title": "Architectural Engineering",
+          "desc": "Decoupled, zero-latency Next.js frameworks that outpace competitors in speed, security, and scalability.",
+          "tag": "Infrastructure"
+        },
+        {
+          "title": "Algorithmic Dominance",
+          "desc": "Deep semantic mapping that reverses Google algorithmic updates to capture the top commercial queries.",
+          "tag": "Search Science"
+        },
+        {
+          "title": "Obsessive Conversion Design",
+          "desc": "Bespoke UI/UX design systems crafted to maximize conversion rates and brand valuation in luxury markets.",
+          "tag": "Spatial Aesthetics"
+        }
+      ]
+    },
+    "values": {
+      "badge": "Execution Standards",
+      "title": "Uncompromising Principles",
+      "items": [
+        {
+          "title": "Total Code Ownership",
+          "desc": "Clients retain 100% intellectual property, repository access, and database credentials."
+        },
+        {
+          "title": "Zero Template Shortcuts",
+          "desc": "Every application is custom-coded in clean TypeScript with zero bloated drag-and-drop themes."
+        },
+        {
+          "title": "Radical Transparency",
+          "desc": "Real-time telemetry, transparent sprint reviews, and verified business revenue attribution."
+        },
+        {
+          "title": "Sub-Second Speeds",
+          "desc": "We optimize every deployment for 100/100 Google Core Web Vitals performance."
+        }
+      ]
+    }
+  },
+  "contact": {
+    "hero": {
+      "badge": "Executive Direct Desk",
+      "title": "Let's Architect Your",
+      "accentTitle": "Next Market Advantage.",
+      "subtitle": "Whether you're scaling an enterprise in Dubai, launching a venture in Riyadh, or engineering custom software in India, our senior technical team is ready to deploy."
+    },
+    "headquarters": {
+      "companyName": "Zaviroq Technologies & Digital Agency",
+      "building": "Jannath Complex",
+      "street": "Naringana, Konaje Proper",
+      "city": "Mangaluru",
+      "state": "Karnataka",
+      "postalCode": "574199",
+      "country": "India",
+      "fullAddress": "Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199"
+    },
+    "channels": {
+      "email": "info@zaviroq.com",
+      "phone": "+91 74 8383 0582",
+      "phoneTel": "+917483830582",
+      "whatsapp": "+91 74 8383 0582",
+      "whatsappLink": "https://wa.me/917483830582?text=Hello%20Zaviroq%2C%20I%20would%20like%20to%20discuss%20a%20project",
+      "workingHours": "Monday - Friday: 9:00 AM - 6:00 PM GST / IST"
+    },
+    "hubs": [
+      {
+        "city": "Dubai, UAE",
+        "address": "Downtown & Business Bay Hub",
+        "desc": "Direct client consultation & GCC regional representation."
+      },
+      {
+        "city": "Riyadh, Saudi Arabia",
+        "address": "King Fahd Road Tech Corridor",
+        "desc": "Commercial partnerships & enterprise digital transformation."
+      },
+      {
+        "city": "Mangaluru / Bangalore, India",
+        "address": "Jannath Complex, Naringana, Karnataka 574199",
+        "desc": "Primary Engineering Headquarters & Development Center."
+      }
+    ],
+    "inquiryTypes": [
+      "Next.js Web Application Development",
+      "Algorithmic SEO & Search Domination",
+      "Headless E-Commerce Architecture",
+      "Performance Marketing & Meta Ads Retainer",
+      "Enterprise Brand Identity & UI/UX"
+    ]
+  },
+  "legal": {
+    "effectiveDate": "November 2026",
+    "version": "3.2 Enterprise",
+    "headquarters": "Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199, India",
+    "contactEmail": "info@zaviroq.com",
+    "phone": "+91 74 8383 0582",
+    "termsIntro": "These Terms of Service govern all business engagements, custom software engineering deliverables, performance marketing retainers, and technical consultations with Zaviroq.",
+    "privacyIntro": "At Zaviroq, we operate under strict privacy-by-design standards across our web engineering, SEO analytics, and digital marketing retainers."
   }
 }

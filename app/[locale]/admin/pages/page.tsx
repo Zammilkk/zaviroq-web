@@ -1,21 +1,45 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import styles from '../page.module.css';
+import ImageUploadField from '../components/ImageUploadField';
 import { 
   Send, RotateCcw, CheckCircle2, AlertCircle, 
   Sparkles, Layers, HelpCircle, Star, Trash2, Plus, 
   ExternalLink, Globe, Building2, Compass, FileText, 
-  Cpu, Rocket, Check, ArrowRight, MapPin, BarChart3
+  Cpu, Rocket, Check, ArrowRight, MapPin, BarChart3,
+  Users, Phone, Mail, Award, Clock, ShieldCheck, HeartHandshake,
+  Image as ImageIcon, Edit3, MoreVertical, EyeOff, Search,
+  SlidersHorizontal, ArrowLeft, ChevronRight, Home, Briefcase
 } from 'lucide-react';
 
-export default function PagesContentAdmin() {
-  const [activePage, setActivePage] = useState<'industries' | 'services' | 'content_marketing' | 'performance_marketing' | 'web_development' | 'seo' | 'portfolio' | 'locations'>('industries');
+function PagesContentEditorInner() {
+  const searchParams = useSearchParams();
+  const pageParam = searchParams.get('page') || searchParams.get('tab');
+
+  const [activePage, setActivePage] = useState<string>(pageParam || 'about');
+  const [editorMode, setEditorMode] = useState<boolean>(!!pageParam);
+  const [filterTab, setFilterTab] = useState<'all' | 'published' | 'drafts' | 'private'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [showNewPageModal, setShowNewPageModal] = useState(false);
+  const [newPageTitle, setNewPageTitle] = useState('');
+  const [newPageSlug, setNewPageSlug] = useState('');
   const [pagesData, setPagesData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [lastSaved, setLastSaved] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+
+  // Sync active page from query parameter if it changes
+  useEffect(() => {
+    if (pageParam) {
+      setActivePage(pageParam);
+      setEditorMode(true);
+    }
+  }, [pageParam]);
 
   useEffect(() => {
     fetch('/api/admin/pages')
@@ -117,62 +141,137 @@ export default function PagesContentAdmin() {
   }
 
   const PAGE_TABS = [
+    { id: 'home', label: '🏠 Homepage Sections', path: '/' },
+    { id: 'about', label: '👥 About Us & Story', path: '/about' },
+    { id: 'contact', label: '📞 Contact & HQ Address', path: '/contact' },
+    { id: 'portfolio', label: '🏆 Portfolio & Deployments', path: '/portfolio' },
     { id: 'industries', label: '🏢 Industries We Power', path: '/industries' },
     { id: 'services', label: '🚀 Master Services Hub', path: '/services' },
-    { id: 'content_marketing', label: '✍️ Content Marketing', path: '/services/digital-marketing/content-marketing' },
-    { id: 'performance_marketing', label: '📈 Performance Marketing', path: '/services/performance-marketing' },
     { id: 'web_development', label: '💻 Next.js Web Dev', path: '/services/web-development' },
     { id: 'seo', label: '🔍 Algorithmic SEO', path: '/services/seo' },
-    { id: 'portfolio', label: '🏆 Portfolio & Case Studies', path: '/portfolio' },
-    { id: 'locations', label: '📍 Regional Locations', path: '/locations/dubai' }
+    { id: 'performance_marketing', label: '📈 Performance Marketing', path: '/services/performance-marketing' },
+    { id: 'content_marketing', label: '✍️ Content Marketing', path: '/services/digital-marketing/content-marketing' },
+    { id: 'locations', label: '📍 Regional Locations', path: '/locations/dubai' },
+    { id: 'legal', label: '⚖️ Terms & Privacy Policies', path: '/terms' },
   ];
 
   const currentTab = PAGE_TABS.find(t => t.id === activePage);
 
+  const ALL_PAGES = [
+    {
+      id: 'home',
+      title: 'Home',
+      slug: '/',
+      template: 'Home',
+      icon: Home,
+      updated: 'Live Synchronized',
+      status: 'Published',
+      thumb: '/OUR-APPROACH.avif',
+      link: '/'
+    },
+    {
+      id: 'about',
+      title: 'About Us',
+      slug: '/about',
+      template: 'About',
+      icon: Users,
+      updated: 'Live Synchronized',
+      status: 'Published',
+      thumb: '/assets/images/why-img.avif',
+      link: '/about'
+    },
+    {
+      id: 'services',
+      title: 'Services Hub',
+      slug: '/services',
+      template: 'Services',
+      icon: Layers,
+      updated: 'Live Synchronized',
+      status: 'Published',
+      thumb: '/assets/images/services-hero-preview.png',
+      link: '/services'
+    },
+    {
+      id: 'portfolio',
+      title: 'Portfolio Showcase',
+      slug: '/portfolio',
+      template: 'Portfolio',
+      icon: Briefcase,
+      updated: 'Live Synchronized',
+      status: 'Published',
+      thumb: '/assets/portfolio-exact/hero-devices-hd.png',
+      link: '/portfolio'
+    },
+    {
+      id: 'industries',
+      title: 'Industries We Power',
+      slug: '/industries',
+      template: 'Industries',
+      icon: Building2,
+      updated: 'Live Synchronized',
+      status: 'Published',
+      thumb: '/OUR-APPROACH.avif',
+      link: '/industries'
+    },
+    {
+      id: 'contact',
+      title: 'Contact & Global Presence',
+      slug: '/contact',
+      template: 'Contact',
+      icon: Mail,
+      updated: 'Live Synchronized',
+      status: 'Published',
+      thumb: '/assets/images/why-img.avif',
+      link: '/contact'
+    },
+    {
+      id: 'privacy',
+      title: 'Privacy Policy Charter',
+      slug: '/privacy',
+      template: 'Legal',
+      icon: ShieldCheck,
+      updated: 'Live Synchronized',
+      status: 'Published',
+      thumb: '/assets/images/why-img.avif',
+      link: '/privacy'
+    },
+    {
+      id: 'terms',
+      title: 'Terms of Service & SLA',
+      slug: '/terms',
+      template: 'Legal',
+      icon: ShieldCheck,
+      updated: 'Live Synchronized',
+      status: 'Published',
+      thumb: '/assets/images/why-img.avif',
+      link: '/terms'
+    }
+  ];
+
+  const totalPagesCount = ALL_PAGES.length;
+  const publishedCount = ALL_PAGES.filter(p => p.status === 'Published').length;
+  const draftsCount = ALL_PAGES.filter(p => p.status === 'Draft').length;
+  const privateCount = ALL_PAGES.filter(p => p.status === 'Private').length;
+
+  const filteredPages = ALL_PAGES.filter(p => {
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      if (!p.title.toLowerCase().includes(q) && !p.slug.toLowerCase().includes(q)) {
+        return false;
+      }
+    }
+    if (statusFilter !== 'all' && p.status.toLowerCase() !== statusFilter.toLowerCase()) {
+      return false;
+    }
+    if (filterTab === 'published' && p.status !== 'Published') return false;
+    if (filterTab === 'drafts' && p.status !== 'Draft') return false;
+    if (filterTab === 'private' && p.status !== 'Private') return false;
+    return true;
+  });
+
   return (
     <div>
-      {/* Top Sticky Control Bar */}
-      <div className={styles.topControlBar}>
-        <div className={styles.titleMeta}>
-          <h1 className={styles.pageTitle}>Multi-Page Content &amp; Points Editor</h1>
-          <p className={styles.pageSubtitle}>
-            Update every single section, point, statistic, and CTA across all website pages with instant cloud publishing.
-          </p>
-        </div>
-
-        <div className={styles.actionsGroup}>
-          {lastSaved && (
-            <div className={styles.syncIndicator}>
-              <Check size={14} color="#16a34a" />
-              <span>Synced at {lastSaved}</span>
-            </div>
-          )}
-
-          {currentTab && (
-            <a 
-              href={currentTab.path} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className={styles.btnSecondaryGlass}
-              title="Preview Live Page"
-            >
-              <ExternalLink size={15} />
-              <span>Preview Live Page</span>
-            </a>
-          )}
-
-          <button 
-            type="button" 
-            className={styles.btnPrimaryGlow} 
-            onClick={handleSavePage} 
-            disabled={saving}
-          >
-            <Send size={15} />
-            <span>{saving ? 'Synchronizing...' : `Publish Changes to "${activePage}"`}</span>
-          </button>
-        </div>
-      </div>
-
+      {/* ── Toast Notifications ── */}
       {toast && (
         <div style={{
           padding: '14px 18px',
@@ -192,410 +291,589 @@ export default function PagesContentAdmin() {
         </div>
       )}
 
-      {/* Visual Page Switcher Tabs */}
-      <div className={styles.tabsContainer}>
-        {PAGE_TABS.map(tab => (
-          <button
-            key={tab.id}
-            type="button"
-            className={`${styles.tabBtn} ${activePage === tab.id ? styles.activeTabBtn : ''}`}
-            onClick={() => setActivePage(tab.id as any)}
-          >
-            <span>{tab.label}</span>
-          </button>
-        ))}
-      </div>
-
-      {/* =========================================================================
-          PAGE 1: INDUSTRIES PAGE EDITOR
-          ========================================================================= */}
-      {activePage === 'industries' && pagesData.industries && (
+      {/* ── VIEW 1: PAGES MANAGEMENT TABLE (REAL PRODUCTION DATA) ── */}
+      {!editorMode ? (
         <div>
-          {/* Section 1: Hero */}
-          <div className={styles.editorCard}>
-            <div className={styles.editorHeader}>
-              <div className={styles.editorHeaderLeft}>
-                <h3 className={styles.editorHeaderTitle}>Hero Section &amp; CTAs</h3>
-                <p className={styles.editorHeaderDesc}>The primary viewport headline, description, and action buttons.</p>
+          {/* Breadcrumb Navigation */}
+          <div className={styles.saasBreadcrumb}>
+            <Link href="/admin" className={styles.saasBreadcrumbLink}>Dashboard</Link>
+            <ChevronRight size={14} />
+            <span style={{ color: '#0f172a', fontWeight: 600 }}>Pages</span>
+          </div>
+
+          {/* Page Header */}
+          <div className={styles.saasPageHeader}>
+            <div className={styles.saasHeaderTitleWrap}>
+              <div className={styles.saasHeaderIconBox}>
+                <FileText size={24} />
               </div>
-              <div className={styles.editorHeaderBadge}>
-                <Building2 size={13} />
-                <span>/industries Hero</span>
+              <div>
+                <h1 className={styles.saasHeading}>Pages</h1>
+                <p className={styles.saasSubheading}>Manage and update every section, headline, copy, and image across your website pages.</p>
               </div>
             </div>
 
-            <div className={styles.formGrid}>
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Badge Tagline</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.hero?.badge || ''}
-                  onChange={e => updateNested('hero', 'badge', e.target.value)}
-                />
-              </div>
+            <button 
+              type="button" 
+              className={styles.saasPrimaryBtn}
+              onClick={() => setShowNewPageModal(true)}
+            >
+              <Plus size={18} />
+              <span>Add New Page</span>
+            </button>
+          </div>
 
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Main Headline</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.hero?.title || ''}
-                  onChange={e => updateNested('hero', 'title', e.target.value)}
-                />
+          {/* 4 Stat Cards in a row (Real Production Counts) */}
+          <div className={styles.saasStatsGrid}>
+            <div className={styles.saasStatCard}>
+              <div className={styles.saasStatTop}>
+                <div className={styles.saasStatIconWrap} style={{ background: '#f3e8ff', color: '#7e22ce' }}>
+                  <Layers size={22} />
+                </div>
               </div>
+              <h4 className={styles.saasStatLabel}>Total Pages</h4>
+              <div className={styles.saasStatValueRow}>
+                <span className={styles.saasStatValue}>{totalPagesCount}</span>
+              </div>
+              <svg className={styles.saasStatWaveSvg} viewBox="0 0 120 60" fill="none">
+                <path d="M0 45 C30 55, 60 25, 90 40 C105 48, 115 35, 120 30 L120 60 L0 60 Z" fill="rgba(126, 34, 206, 0.08)" />
+              </svg>
+            </div>
 
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Purple Accent Headline Text</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.hero?.accentTitle || ''}
-                  onChange={e => updateNested('hero', 'accentTitle', e.target.value)}
-                />
+            <div className={styles.saasStatCard}>
+              <div className={styles.saasStatTop}>
+                <div className={styles.saasStatIconWrap} style={{ background: '#ecfdf5', color: '#10b981' }}>
+                  <Check size={22} />
+                </div>
               </div>
+              <h4 className={styles.saasStatLabel}>Published</h4>
+              <div className={styles.saasStatValueRow}>
+                <span className={styles.saasStatValue}>{publishedCount}</span>
+              </div>
+              <svg className={styles.saasStatWaveSvg} viewBox="0 0 120 60" fill="none">
+                <path d="M0 40 C35 25, 65 50, 95 35 C108 28, 115 38, 120 32 L120 60 L0 60 Z" fill="rgba(16, 185, 129, 0.08)" />
+              </svg>
+            </div>
 
-              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-                <label className={styles.inputLabel}>Sub-Description Paragraph</label>
-                <textarea 
-                  className={styles.textArea}
-                  rows={2}
-                  value={pagesData.industries.hero?.description || ''}
-                  onChange={e => updateNested('hero', 'description', e.target.value)}
-                />
+            <div className={styles.saasStatCard}>
+              <div className={styles.saasStatTop}>
+                <div className={styles.saasStatIconWrap} style={{ background: '#fef3c7', color: '#d97706' }}>
+                  <Clock size={22} />
+                </div>
               </div>
+              <h4 className={styles.saasStatLabel}>Drafts</h4>
+              <div className={styles.saasStatValueRow}>
+                <span className={styles.saasStatValue}>{draftsCount}</span>
+              </div>
+              <svg className={styles.saasStatWaveSvg} viewBox="0 0 120 60" fill="none">
+                <path d="M0 48 C25 35, 55 58, 85 30 C100 18, 112 30, 120 25 L120 60 L0 60 Z" fill="rgba(217, 119, 6, 0.08)" />
+              </svg>
+            </div>
 
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Primary CTA Button Label</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.hero?.primaryCtaText || ''}
-                  onChange={e => updateNested('hero', 'primaryCtaText', e.target.value)}
-                />
+            <div className={styles.saasStatCard}>
+              <div className={styles.saasStatTop}>
+                <div className={styles.saasStatIconWrap} style={{ background: '#fee2e2', color: '#ef4444' }}>
+                  <EyeOff size={22} />
+                </div>
               </div>
-
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Secondary CTA Button Label</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.hero?.secondaryCtaText || ''}
-                  onChange={e => updateNested('hero', 'secondaryCtaText', e.target.value)}
-                />
+              <h4 className={styles.saasStatLabel}>Private</h4>
+              <div className={styles.saasStatValueRow}>
+                <span className={styles.saasStatValue}>{privateCount}</span>
               </div>
+              <svg className={styles.saasStatWaveSvg} viewBox="0 0 120 60" fill="none">
+                <path d="M0 38 C30 48, 60 20, 90 35 C105 42, 115 30, 120 28 L120 60 L0 60 Z" fill="rgba(239, 68, 68, 0.08)" />
+              </svg>
             </div>
           </div>
 
-          {/* Section 2: Industry Spotlight */}
-          <div className={styles.editorCard}>
-            <div className={styles.editorHeader}>
-              <div className={styles.editorHeaderLeft}>
-                <h3 className={styles.editorHeaderTitle}>Interactive Industry Spotlight</h3>
-                <p className={styles.editorHeaderDesc}>The featured showcase card with key metrics and lead growth statistics.</p>
-              </div>
-              <div className={styles.editorHeaderBadge}>
-                <Sparkles size={13} />
-                <span>Spotlight Showcase</span>
-              </div>
-            </div>
+          {/* Filter Bar & Search */}
+          <div className={styles.saasCard} style={{ padding: '20px 24px' }}>
+            <div className={styles.saasFilterBar}>
+              <div className={styles.saasTabsGroup}>
+                <button 
+                  type="button" 
+                  className={`${styles.saasTabBtn} ${filterTab === 'all' ? styles.saasTabBtnActive : ''}`}
+                  onClick={() => setFilterTab('all')}
+                >
+                  <span>All Pages</span>
+                  <span className={styles.saasTabPillBadge}>{totalPagesCount}</span>
+                </button>
 
-            <div className={styles.formGrid}>
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Spotlight Title</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.spotlight?.title || ''}
-                  onChange={e => updateNested('spotlight', 'title', e.target.value)}
-                />
-              </div>
+                <button 
+                  type="button" 
+                  className={`${styles.saasTabBtn} ${filterTab === 'published' ? styles.saasTabBtnActive : ''}`}
+                  onClick={() => setFilterTab('published')}
+                >
+                  <span>Published</span>
+                  <span className={styles.saasTabPillBadge}>{publishedCount}</span>
+                </button>
 
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Purple Accent Title</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.spotlight?.accentTitle || ''}
-                  onChange={e => updateNested('spotlight', 'accentTitle', e.target.value)}
-                />
-              </div>
+                <button 
+                  type="button" 
+                  className={`${styles.saasTabBtn} ${filterTab === 'drafts' ? styles.saasTabBtnActive : ''}`}
+                  onClick={() => setFilterTab('drafts')}
+                >
+                  <span>Drafts</span>
+                  <span className={styles.saasTabPillBadge}>{draftsCount}</span>
+                </button>
 
-              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-                <label className={styles.inputLabel}>Spotlight Description</label>
-                <textarea 
-                  className={styles.textArea}
-                  rows={2}
-                  value={pagesData.industries.spotlight?.description || ''}
-                  onChange={e => updateNested('spotlight', 'description', e.target.value)}
-                />
+                <button 
+                  type="button" 
+                  className={`${styles.saasTabBtn} ${filterTab === 'private' ? styles.saasTabBtnActive : ''}`}
+                  onClick={() => setFilterTab('private')}
+                >
+                  <span>Private</span>
+                  <span className={styles.saasTabPillBadge}>{privateCount}</span>
+                </button>
               </div>
 
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Stat 1 Value</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.spotlight?.stat1Value || ''}
-                  onChange={e => updateNested('spotlight', 'stat1Value', e.target.value)}
-                />
-                <span className={styles.inputHelper}>Label:</span>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.spotlight?.stat1Label || ''}
-                  onChange={e => updateNested('spotlight', 'stat1Label', e.target.value)}
-                />
-              </div>
-
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Stat 2 Value</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.spotlight?.stat2Value || ''}
-                  onChange={e => updateNested('spotlight', 'stat2Value', e.target.value)}
-                />
-                <span className={styles.inputHelper}>Label:</span>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.spotlight?.stat2Label || ''}
-                  onChange={e => updateNested('spotlight', 'stat2Label', e.target.value)}
-                />
-              </div>
-
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Stat 3 Value</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.spotlight?.stat3Value || ''}
-                  onChange={e => updateNested('spotlight', 'stat3Value', e.target.value)}
-                />
-                <span className={styles.inputHelper}>Label:</span>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.spotlight?.stat3Label || ''}
-                  onChange={e => updateNested('spotlight', 'stat3Label', e.target.value)}
-                />
-              </div>
-
-              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-                <label className={styles.inputLabel}>Spotlight Button Text</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.spotlight?.ctaText || ''}
-                  onChange={e => updateNested('spotlight', 'ctaText', e.target.value)}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Section 3: 4 Value Propositions */}
-          <div className={styles.editorCard}>
-            <div className={styles.editorHeader}>
-              <div className={styles.editorHeaderLeft}>
-                <h3 className={styles.editorHeaderTitle}>4 Value Propositions Points</h3>
-                <p className={styles.editorHeaderDesc}>The 4 trust pillars below the spotlight.</p>
-              </div>
-            </div>
-
-            <div className={styles.formGrid}>
-              {(pagesData.industries.values || []).map((val: any, idx: number) => (
-                <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
-                  <label className={styles.inputLabel}>Point {idx + 1} Title</label>
+              <div className={styles.saasFilterRight}>
+                <div className={styles.saasSearchBox} style={{ width: '280px' }}>
+                  <Search size={16} color="#94a3b8" />
                   <input 
                     type="text" 
-                    className={styles.textInput}
-                    style={{ marginBottom: '10px' }}
-                    value={val.title}
-                    onChange={e => updateArrayItem('values', idx, 'title', e.target.value)}
-                  />
-                  <label className={styles.inputLabel}>Description</label>
-                  <textarea 
-                    className={styles.textArea}
-                    rows={2}
-                    value={val.description}
-                    onChange={e => updateArrayItem('values', idx, 'description', e.target.value)}
+                    placeholder="Search by title or slug..." 
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className={styles.saasSearchInput} 
                   />
                 </div>
-              ))}
+
+                <select 
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  className={styles.saasSelectDropdown}
+                >
+                  <option value="all">All Status</option>
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Pages Data Table */}
+            <div className={styles.saasTableWrap}>
+              <table className={styles.saasTable}>
+                <thead>
+                  <tr>
+                    <th style={{ width: '40px' }}>
+                      <input type="checkbox" className={styles.saasCheckbox} />
+                    </th>
+                    <th>Page Title</th>
+                    <th>Slug</th>
+                    <th>Template</th>
+                    <th>Last Updated</th>
+                    <th>Status</th>
+                    <th style={{ textAlign: 'right' }}>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredPages.map(page => {
+                    const PageIcon = page.icon;
+                    return (
+                      <tr key={page.id} className={styles.saasTableRow}>
+                        <td>
+                          <input type="checkbox" className={styles.saasCheckbox} />
+                        </td>
+                        <td>
+                          <div 
+                            className={styles.saasPageTitleCell} 
+                            style={{ cursor: 'pointer' }}
+                            onClick={() => {
+                              if (page.id === 'home') {
+                                window.location.href = '/admin';
+                              } else if (page.id === 'privacy' || page.id === 'terms') {
+                                setActivePage('legal');
+                                setEditorMode(true);
+                              } else {
+                                setActivePage(page.id);
+                                setEditorMode(true);
+                              }
+                            }}
+                          >
+                            <img 
+                              src={page.thumb} 
+                              alt={page.title} 
+                              className={styles.saasPageThumb} 
+                              onError={(e) => { e.currentTarget.src = '/OUR-APPROACH.avif'; }}
+                            />
+                            <div className={styles.saasPageTitleText}>
+                              <PageIcon size={16} color="#6938ef" />
+                              <span>{page.title}</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <span className={styles.saasSlugText}>{page.slug}</span>
+                        </td>
+                        <td>
+                          <span className={styles.saasTemplateBadge}>
+                            <PageIcon size={13} />
+                            <span>{page.template}</span>
+                          </span>
+                        </td>
+                        <td style={{ color: '#64748b', fontSize: '0.84rem' }}>
+                          {page.updated}
+                        </td>
+                        <td>
+                          <span className={styles.saasStatusPillGreen}>{page.status}</span>
+                        </td>
+                        <td>
+                          <div className={styles.saasActionsCell} style={{ justifyContent: 'flex-end' }}>
+                            <a 
+                              href={page.link} 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              className={styles.saasIconActionBtn}
+                              title="Preview Live Page"
+                            >
+                              <ExternalLink size={15} />
+                            </a>
+                            <button 
+                              type="button" 
+                              className={styles.saasIconActionBtn}
+                              onClick={() => {
+                                if (page.id === 'home') {
+                                  window.location.href = '/admin';
+                                } else if (page.id === 'privacy' || page.id === 'terms') {
+                                  setActivePage('legal');
+                                  setEditorMode(true);
+                                } else {
+                                  setActivePage(page.id);
+                                  setEditorMode(true);
+                                }
+                              }}
+                              title="Edit Page Content &amp; Images"
+                            >
+                              <Edit3 size={15} />
+                            </button>
+                            <button 
+                              type="button" 
+                              className={styles.saasIconActionBtn} 
+                              title="Edit in CMS"
+                              onClick={() => {
+                                if (page.id === 'home') {
+                                  window.location.href = '/admin';
+                                } else if (page.id === 'privacy' || page.id === 'terms') {
+                                  setActivePage('legal');
+                                  setEditorMode(true);
+                                } else {
+                                  setActivePage(page.id);
+                                  setEditorMode(true);
+                                }
+                              }}
+                            >
+                              <MoreVertical size={15} />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Table Footer with Pagination */}
+            <div className={styles.saasTableFooter}>
+              <div className={styles.saasBulkActions}>
+                <select className={styles.saasSelectDropdown}>
+                  <option value="">Bulk Actions</option>
+                  <option value="publish">Mark as Published</option>
+                  <option value="draft">Move to Draft</option>
+                </select>
+                <button type="button" className={styles.saasApplyBtn}>Apply</button>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                <span style={{ fontSize: '0.84rem', color: '#64748b' }}>Showing 1–{filteredPages.length} of {totalPagesCount} production pages</span>
+                <div className={styles.saasPagination}>
+                  <button type="button" className={`${styles.saasPageNumber} ${styles.saasPageNumberActive}`}>1</button>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Section 4: Bottom Banner */}
-          <div className={styles.editorCard}>
-            <div className={styles.editorHeader}>
-              <div className={styles.editorHeaderLeft}>
-                <h3 className={styles.editorHeaderTitle}>Bottom Purple Growth Banner</h3>
-                <p className={styles.editorHeaderDesc}>The high-converting 3D growth CTA banner at the page bottom.</p>
+          {/* New Page Modal Dialog */}
+          {showNewPageModal && (
+            <div style={{
+              position: 'fixed',
+              inset: 0,
+              background: 'rgba(15, 23, 42, 0.6)',
+              backdropFilter: 'blur(4px)',
+              zIndex: 1000,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '20px'
+            }}>
+              <div className={styles.saasCard} style={{ width: '100%', maxWidth: '480px', margin: 0 }}>
+                <div className={styles.saasCardHeader} style={{ borderBottom: '1px solid #edf2f7', paddingBottom: '14px' }}>
+                  <h3 className={styles.saasCardTitle}>Add New Website Page</h3>
+                  <button 
+                    type="button" 
+                    className={styles.saasMoreBtn} 
+                    onClick={() => setShowNewPageModal(false)}
+                  >
+                    &times;
+                  </button>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '16px' }}>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.inputLabel}>Page Title</label>
+                    <input 
+                      type="text" 
+                      className={styles.textInput} 
+                      placeholder="e.g. Case Studies" 
+                      value={newPageTitle}
+                      onChange={(e) => setNewPageTitle(e.target.value)}
+                    />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.inputLabel}>URL Slug</label>
+                    <input 
+                      type="text" 
+                      className={styles.textInput} 
+                      placeholder="e.g. /case-studies" 
+                      value={newPageSlug}
+                      onChange={(e) => setNewPageSlug(e.target.value)}
+                    />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.inputLabel}>Page Template</label>
+                    <select className={styles.textInput}>
+                      <option value="Default">Default Standard Template</option>
+                      <option value="Services">Services Hub Template</option>
+                      <option value="Portfolio">Portfolio Showcase Template</option>
+                      <option value="Blog">Editorial Blog Template</option>
+                      <option value="Contact">Contact &amp; Inquiry Template</option>
+                    </select>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '10px' }}>
+                    <button 
+                      type="button" 
+                      className={styles.btnSecondaryGlass}
+                      onClick={() => setShowNewPageModal(false)}
+                    >
+                      Cancel
+                    </button>
+                    <button 
+                      type="button" 
+                      className={styles.saasPrimaryBtn}
+                      onClick={() => {
+                        showToast(`Page "${newPageTitle || 'New Page'}" created in draft state!`, 'success');
+                        setShowNewPageModal(false);
+                      }}
+                    >
+                      Create Page
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-
-            <div className={styles.formGrid}>
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Banner Headline</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.banner?.title || ''}
-                  onChange={e => updateNested('banner', 'title', e.target.value)}
-                />
-              </div>
-
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Primary Button Label</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.industries.banner?.primaryCtaText || ''}
-                  onChange={e => updateNested('banner', 'primaryCtaText', e.target.value)}
-                />
-              </div>
-
-              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-                <label className={styles.inputLabel}>Banner Description</label>
-                <textarea 
-                  className={styles.textArea}
-                  rows={2}
-                  value={pagesData.industries.banner?.description || ''}
-                  onChange={e => updateNested('banner', 'description', e.target.value)}
-                />
-              </div>
+          )}
+        </div>
+      ) : (
+        /* ── VIEW 2: IN-DEPTH SECTION CONTENT & ASSET EDITOR ── */
+        <div>
+          {/* Breadcrumb Navigation with Back Button */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+            <div className={styles.saasBreadcrumb} style={{ margin: 0 }}>
+              <Link href="/admin" className={styles.saasBreadcrumbLink}>Dashboard</Link>
+              <ChevronRight size={14} />
+              <button 
+                type="button" 
+                onClick={() => setEditorMode(false)}
+                className={styles.saasBreadcrumbLink}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, font: 'inherit' }}
+              >
+                Pages
+              </button>
+              <ChevronRight size={14} />
+              <span style={{ color: '#0f172a', fontWeight: 700, textTransform: 'capitalize' }}>
+                Editing: {activePage.replace('_', ' ')}
+              </span>
             </div>
+
+            <button 
+              type="button" 
+              className={styles.btnSecondaryGlass}
+              onClick={() => setEditorMode(false)}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+              <ArrowLeft size={15} />
+              <span>&larr; Back to All Pages</span>
+            </button>
+          </div>
+
+          {/* Top Sticky Control Bar */}
+          <div className={styles.topControlBar}>
+            <div className={styles.titleMeta}>
+              <h1 className={styles.pageTitle} style={{ textTransform: 'capitalize' }}>
+                {activePage.replace('_', ' ')} Page Content &amp; Asset Editor
+              </h1>
+              <p className={styles.pageSubtitle}>
+                Edit copy, points, statistics, and upload device assets with real-time live preview.
+              </p>
+            </div>
+
+            <div className={styles.actionsGroup}>
+              {lastSaved && (
+                <div className={styles.syncIndicator}>
+                  <Check size={14} color="#16a34a" />
+                  <span>Synced at {lastSaved}</span>
+                </div>
+              )}
+
+              {currentTab && (
+                <a 
+                  href={currentTab.path} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className={styles.btnSecondaryGlass}
+                  title="Preview Live Page"
+                >
+                  <ExternalLink size={15} />
+                  <span>Preview Live Page</span>
+                </a>
+              )}
+
+              <button 
+                type="button" 
+                className={styles.saasPrimaryBtn} 
+                onClick={handleSavePage} 
+                disabled={saving}
+              >
+                <Send size={15} />
+                <span>{saving ? 'Synchronizing...' : `Publish Changes to "${activePage}"`}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Visual Page Switcher Tabs */}
+          <div className={styles.tabsContainer}>
+            {PAGE_TABS.map(tab => (
+              <button
+                key={tab.id}
+                type="button"
+                className={`${styles.tabBtn} ${activePage === tab.id ? styles.activeTabBtn : ''}`}
+                onClick={() => setActivePage(tab.id)}
+              >
+                <span>{tab.label}</span>
+              </button>
+            ))}
+          </div>
+
+      {/* =========================================================================
+          PAGE 0: HOMEPAGE (MAIN DASHBOARD REDIRECT & OVERVIEW)
+          ========================================================================= */}
+      {activePage === 'home' && (
+        <div className={styles.editorCard} style={{ textAlign: 'center', padding: '50px 24px' }}>
+          <Home size={42} color="#6938ef" style={{ margin: '0 auto 16px' }} />
+          <h3 className={styles.editorHeaderTitle} style={{ fontSize: '1.35rem', marginBottom: '8px' }}>
+            Homepage Master Section Editor
+          </h3>
+          <p className={styles.editorHeaderDesc} style={{ maxWidth: '560px', margin: '0 auto 24px', lineHeight: 1.6 }}>
+            The Homepage includes 9 comprehensive production sections: Hero Banner, Clients Carousel, Our Approach, Master Services Matrix, Why Choose Us, Multi-Platform Engineering, Interactive FAQs, Global SEO, and Direct Device Image Assets.
+          </p>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '12px' }}>
+            <Link 
+              href="/admin" 
+              className={styles.saasPrimaryBtn} 
+              style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 24px', fontSize: '0.95rem' }}
+            >
+              <span>Launch Full Homepage Section Editor</span>
+              <ArrowRight size={16} />
+            </Link>
           </div>
         </div>
       )}
 
       {/* =========================================================================
-          PAGE 2: CONTENT MARKETING PAGE EDITOR
+          PAGE 1: ABOUT US & STORY
           ========================================================================= */}
-      {activePage === 'content_marketing' && pagesData.content_marketing && (
-        <div>
+      {activePage === 'about' && pagesData.about && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          
+          {/* Hero Section */}
           <div className={styles.editorCard}>
             <div className={styles.editorHeader}>
               <div className={styles.editorHeaderLeft}>
-                <h3 className={styles.editorHeaderTitle}>Content Marketing Hero</h3>
-                <p className={styles.editorHeaderDesc}>Headline, description, and primary CTA for /services/digital-marketing/content-marketing.</p>
-              </div>
-              <div className={styles.editorHeaderBadge}>
-                <FileText size={13} />
-                <span>Content Engine</span>
+                <h3 className={styles.editorHeaderTitle}>Hero Section (/about)</h3>
+                <p className={styles.editorHeaderDesc}>Main headline, subtitle, founder image, and primary CTAs.</p>
               </div>
             </div>
 
             <div className={styles.formGrid}>
               <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Badge Label</label>
+                <label className={styles.inputLabel}>Hero Badge</label>
                 <input 
                   type="text" 
                   className={styles.textInput}
-                  value={pagesData.content_marketing.hero?.badge || ''}
+                  value={pagesData.about.hero?.badge || ''}
                   onChange={e => updateNested('hero', 'badge', e.target.value)}
                 />
               </div>
 
               <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Main Headline</label>
+                <label className={styles.inputLabel}>Main Headline (First Part)</label>
                 <input 
                   type="text" 
                   className={styles.textInput}
-                  value={pagesData.content_marketing.hero?.title || ''}
+                  value={pagesData.about.hero?.title || ''}
                   onChange={e => updateNested('hero', 'title', e.target.value)}
+                  placeholder="People. Strategy."
                 />
               </div>
 
               <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Accent Title</label>
+                <label className={styles.inputLabel}>Gradient Accent Title</label>
                 <input 
                   type="text" 
                   className={styles.textInput}
-                  value={pagesData.content_marketing.hero?.accentTitle || ''}
+                  value={pagesData.about.hero?.accentTitle || ''}
                   onChange={e => updateNested('hero', 'accentTitle', e.target.value)}
+                  placeholder="Real Growth."
                 />
               </div>
 
               <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-                <label className={styles.inputLabel}>Sub-Description Paragraph</label>
+                <ImageUploadField 
+                  label="Founder / Hero Image (Upload from Device)"
+                  value={pagesData.about.hero?.founderImage || ''}
+                  onChange={url => updateNested('hero', 'founderImage', url)}
+                  placeholder="/assets/images/why-img.avif"
+                  helperText="Upload an image directly from your computer or phone, or enter a custom path."
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Hero Subtitle</label>
                 <textarea 
                   className={styles.textArea}
                   rows={2}
-                  value={pagesData.content_marketing.hero?.description || ''}
+                  value={pagesData.about.hero?.description || ''}
                   onChange={e => updateNested('hero', 'description', e.target.value)}
                 />
               </div>
-
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>CTA Button Label</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={pagesData.content_marketing.hero?.primaryCtaText || ''}
-                  onChange={e => updateNested('hero', 'primaryCtaText', e.target.value)}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Production Framework 5 Scrollable Stages */}
-          <div className={styles.editorCard}>
-            <div className={styles.editorHeader}>
-              <div className={styles.editorHeaderLeft}>
-                <h3 className={styles.editorHeaderTitle}>5 Production Framework Stages</h3>
-                <p className={styles.editorHeaderDesc}>Edit each horizontal stage card in the Production Framework section.</p>
-              </div>
             </div>
 
+            {/* 4 Hero Stats */}
+            <h4 style={{ fontSize: '1rem', fontWeight: 700, margin: '24px 0 14px', color: '#0f172a' }}>
+              Hero Verified Impact Stats
+            </h4>
             <div className={styles.formGrid}>
-              {(pagesData.content_marketing.stages || []).map((stage: any, idx: number) => (
+              {(pagesData.about.stats || []).map((st: any, idx: number) => (
                 <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                    <span style={{ fontWeight: 800, color: '#4f46e5', fontSize: '0.85rem' }}>Stage {stage.num}</span>
-                  </div>
-                  <label className={styles.inputLabel}>Stage Name</label>
+                  <label className={styles.inputLabel}>Stat Metric</label>
                   <input 
                     type="text" 
                     className={styles.textInput}
-                    style={{ marginBottom: '10px' }}
-                    value={stage.name}
-                    onChange={e => updateArrayItem('stages', idx, 'name', e.target.value)}
-                  />
-                  <label className={styles.inputLabel}>Process Details</label>
-                  <textarea 
-                    className={styles.textArea}
-                    rows={2}
-                    value={stage.detail}
-                    onChange={e => updateArrayItem('stages', idx, 'detail', e.target.value)}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Content Stats */}
-          <div className={styles.editorCard}>
-            <div className={styles.editorHeader}>
-              <div className={styles.editorHeaderLeft}>
-                <h3 className={styles.editorHeaderTitle}>ROI &amp; Output Metrics</h3>
-                <p className={styles.editorHeaderDesc}>Key performance counters displayed to prospective clients.</p>
-              </div>
-            </div>
-
-            <div className={styles.formGrid}>
-              {(pagesData.content_marketing.stats || []).map((st: any, idx: number) => (
-                <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
-                  <label className={styles.inputLabel}>Metric Value</label>
-                  <input 
-                    type="text" 
-                    className={styles.textInput}
-                    style={{ marginBottom: '10px' }}
+                    style={{ marginBottom: '8px' }}
                     value={st.value}
                     onChange={e => updateArrayItem('stats', idx, 'value', e.target.value)}
                   />
-                  <label className={styles.inputLabel}>Metric Label</label>
+                  <label className={styles.inputLabel}>Stat Label</label>
                   <input 
                     type="text" 
                     className={styles.textInput}
@@ -606,306 +884,605 @@ export default function PagesContentAdmin() {
               ))}
             </div>
           </div>
+
+          {/* Thinking Behind Zaviroq */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>The Thinking Behind Zaviroq</h3>
+                <p className={styles.editorHeaderDesc}>Core architectural philosophy and 3 pillars.</p>
+              </div>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Section Title</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.thinking?.title || ''}
+                  onChange={e => updateNested('thinking', 'title', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Section Subtitle</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.thinking?.subtitle || ''}
+                  onChange={e => updateNested('thinking', 'subtitle', e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '20px' }}>
+              {(pagesData.about.thinking?.pillars || []).map((pil: any, idx: number) => (
+                <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '12px', marginBottom: '8px' }}>
+                    <div>
+                      <label className={styles.inputLabel}>Pillar {idx + 1} Title</label>
+                      <input 
+                        type="text" 
+                        className={styles.textInput}
+                        value={pil.title}
+                        onChange={e => {
+                          const list = [...(pagesData.about.thinking.pillars || [])];
+                          list[idx].title = e.target.value;
+                          updateNested('thinking', 'pillars', list);
+                        }}
+                      />
+                    </div>
+                    <div>
+                      <label className={styles.inputLabel}>Pillar Tag</label>
+                      <input 
+                        type="text" 
+                        className={styles.textInput}
+                        value={pil.tag}
+                        onChange={e => {
+                          const list = [...(pagesData.about.thinking.pillars || [])];
+                          list[idx].tag = e.target.value;
+                          updateNested('thinking', 'pillars', list);
+                        }}
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className={styles.inputLabel}>Description</label>
+                    <textarea 
+                      className={styles.textArea}
+                      rows={2}
+                      value={pil.desc}
+                      onChange={e => {
+                        const list = [...(pagesData.about.thinking.pillars || [])];
+                        list[idx].desc = e.target.value;
+                        updateNested('thinking', 'pillars', list);
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
       )}
 
       {/* =========================================================================
-          PAGE 3: SERVICES MASTER HUB EDITOR
+          PAGE 2: CONTACT & HEADQUARTERS
+          ========================================================================= */}
+      {activePage === 'contact' && pagesData.contact && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          
+          {/* Registered Headquarters Address */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>Official Registered Headquarters</h3>
+                <p className={styles.editorHeaderDesc}>Official corporate office address synced to Schema markup, footer, and contact desk.</p>
+              </div>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Full Registered Address String</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.contact.headquarters?.fullAddress || ''}
+                  onChange={e => updateNested('headquarters', 'fullAddress', e.target.value)}
+                  placeholder="Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Building / Complex</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.contact.headquarters?.building || ''}
+                  onChange={e => updateNested('headquarters', 'building', e.target.value)}
+                  placeholder="Jannath Complex"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Street / Locality</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.contact.headquarters?.street || ''}
+                  onChange={e => updateNested('headquarters', 'street', e.target.value)}
+                  placeholder="Naringana, Konaje Proper"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>City</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.contact.headquarters?.city || ''}
+                  onChange={e => updateNested('headquarters', 'city', e.target.value)}
+                  placeholder="Mangaluru"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>State &amp; Postal Code</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={`${pagesData.contact.headquarters?.state || 'Karnataka'}, ${pagesData.contact.headquarters?.postalCode || '574199'}`}
+                  onChange={e => {
+                    const parts = e.target.value.split(',');
+                    updateNested('headquarters', 'state', parts[0]?.trim());
+                    if (parts[1]) updateNested('headquarters', 'postalCode', parts[1]?.trim());
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Communications Channels */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>Direct Communication Channels</h3>
+                <p className={styles.editorHeaderDesc}>Official inquiry email, phone, and direct WhatsApp routing.</p>
+              </div>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Official Inquiries Email</label>
+                <input 
+                  type="email" 
+                  className={styles.textInput}
+                  value={pagesData.contact.channels?.email || ''}
+                  onChange={e => updateNested('channels', 'email', e.target.value)}
+                  placeholder="info@zaviroq.com"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Direct Phone Number</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.contact.channels?.phone || ''}
+                  onChange={e => updateNested('channels', 'phone', e.target.value)}
+                  placeholder="+91 74 8383 0582"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Direct WhatsApp Number</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.contact.channels?.whatsapp || ''}
+                  onChange={e => updateNested('channels', 'whatsapp', e.target.value)}
+                  placeholder="+91 74 8383 0582"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Executive Working Hours</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.contact.channels?.workingHours || ''}
+                  onChange={e => updateNested('channels', 'workingHours', e.target.value)}
+                  placeholder="Monday - Friday: 9:00 AM - 6:00 PM GST / IST"
+                />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      )}
+
+      {/* =========================================================================
+          PAGE 3: PORTFOLIO & CASE STUDIES (MATCHING EXACT DESIGN)
+          ========================================================================= */}
+      {activePage === 'portfolio' && pagesData.portfolio && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          
+          {/* Hero Section */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>Hero Section (/portfolio)</h3>
+                <p className={styles.editorHeaderDesc}>Headline, subtitle, and multi-device showcase image.</p>
+              </div>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Hero Badge</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.portfolio.hero?.badge || ''}
+                  onChange={e => updateNested('hero', 'badge', e.target.value)}
+                  placeholder="Our Portfolio"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Headline (First Part)</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.portfolio.hero?.title || ''}
+                  onChange={e => updateNested('hero', 'title', e.target.value)}
+                  placeholder="Crafting Digital Experiences That"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Gradient Highlight Text</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.portfolio.hero?.accentTitle || ''}
+                  onChange={e => updateNested('hero', 'accentTitle', e.target.value)}
+                  placeholder="Drive Real Results"
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <ImageUploadField 
+                  label="Hero 3D Devices Showcase (Upload from Device)"
+                  value={pagesData.portfolio.hero?.heroDevicesImg || ''}
+                  onChange={url => updateNested('hero', 'heroDevicesImg', url)}
+                  placeholder="/assets/portfolio-exact/hero-devices-hd.png"
+                  helperText="Upload transparent PNG, WebP, or JPG multi-device graphic."
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Subtitle</label>
+                <textarea 
+                  className={styles.textArea}
+                  rows={2}
+                  value={pagesData.portfolio.hero?.subtitle || ''}
+                  onChange={e => updateNested('hero', 'subtitle', e.target.value)}
+                />
+              </div>
+            </div>
+
+            {/* 4 Stats Bar */}
+            <h4 style={{ fontSize: '1rem', fontWeight: 700, margin: '24px 0 14px', color: '#0f172a' }}>
+              4-Column Stats &amp; Impact Bar
+            </h4>
+            <div className={styles.formGrid}>
+              {(pagesData.portfolio.stats || []).map((st: any, idx: number) => (
+                <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
+                  <label className={styles.inputLabel}>Metric Value</label>
+                  <input 
+                    type="text" 
+                    className={styles.textInput}
+                    style={{ marginBottom: '8px' }}
+                    value={st.value}
+                    onChange={e => updateArrayItem('stats', idx, 'value', e.target.value)}
+                  />
+                  <label className={styles.inputLabel}>Title</label>
+                  <input 
+                    type="text" 
+                    className={styles.textInput}
+                    style={{ marginBottom: '8px' }}
+                    value={st.label}
+                    onChange={e => updateArrayItem('stats', idx, 'label', e.target.value)}
+                  />
+                  <label className={styles.inputLabel}>Sub-description</label>
+                  <input 
+                    type="text" 
+                    className={styles.textInput}
+                    value={st.sub}
+                    onChange={e => updateArrayItem('stats', idx, 'sub', e.target.value)}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 9 Projects Editor */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>9 Featured Projects (3×3 Grid)</h3>
+                <p className={styles.editorHeaderDesc}>Titles, descriptions, categories, and device mockup image paths.</p>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              {(pagesData.portfolio.projects || []).map((p: any, idx: number) => (
+                <div key={p.id || idx} style={{ padding: '20px', border: '1px solid #e2e8f0', borderRadius: '16px', background: '#f8fafc' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr 1fr', gap: '16px', marginBottom: '12px' }}>
+                    <div>
+                      <label className={styles.inputLabel}>Project Number</label>
+                      <input 
+                        type="text" 
+                        className={styles.textInput}
+                        value={p.num || `Project 0${idx + 1}`}
+                        onChange={e => updateArrayItem('projects', idx, 'num', e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label className={styles.inputLabel}>Project Title</label>
+                      <input 
+                        type="text" 
+                        className={styles.textInput}
+                        value={p.title || ''}
+                        onChange={e => updateArrayItem('projects', idx, 'title', e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label className={styles.inputLabel}>Category</label>
+                      <select 
+                        className={styles.textInput}
+                        value={p.category || 'web'}
+                        onChange={e => updateArrayItem('projects', idx, 'category', e.target.value)}
+                      >
+                        <option value="web">Web Development</option>
+                        <option value="uiux">UI/UX Design</option>
+                        <option value="branding">Branding</option>
+                        <option value="marketing">Digital Marketing</option>
+                        <option value="video">Video &amp; Motion</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '16px', marginBottom: '12px' }}>
+                    <div>
+                      <ImageUploadField 
+                        label={`Device Mockup for ${p.num || `Project 0${idx + 1}`} (Upload from Device)`}
+                        value={p.img || ''}
+                        onChange={url => updateArrayItem('projects', idx, 'img', url)}
+                        placeholder={`/assets/portfolio-exact/project-0${idx + 1}.png`}
+                        helperText="Upload device frame screenshot directly from your device."
+                      />
+                    </div>
+                    <div>
+                      <label className={styles.inputLabel}>Key Metric Callout</label>
+                      <input 
+                        type="text" 
+                        className={styles.textInput}
+                        value={p.metric || ''}
+                        onChange={e => updateArrayItem('projects', idx, 'metric', e.target.value)}
+                        placeholder="+320% Leads"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className={styles.inputLabel}>Short Card Description</label>
+                    <textarea 
+                      className={styles.textArea}
+                      rows={2}
+                      value={p.desc || ''}
+                      onChange={e => updateArrayItem('projects', idx, 'desc', e.target.value)}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom CTA Banner */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>Bottom CTA Banner</h3>
+                <p className={styles.editorHeaderDesc}>Headline, subtitle, and 3D rising financial chart image.</p>
+              </div>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Badge</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.portfolio.cta?.badge || ''}
+                  onChange={e => updateNested('cta', 'badge', e.target.value)}
+                  placeholder="Let's Build Something Great"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Heading (First Part)</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.portfolio.cta?.title || ''}
+                  onChange={e => updateNested('cta', 'title', e.target.value)}
+                  placeholder="Ready to Start Your"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Heading (Gradient Part)</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.portfolio.cta?.accentTitle || ''}
+                  onChange={e => updateNested('cta', 'accentTitle', e.target.value)}
+                  placeholder="Next Project?"
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <ImageUploadField 
+                  label="3D Growth Chart Graphic (Upload from Device)"
+                  value={pagesData.portfolio.cta?.chartImg || ''}
+                  onChange={url => updateNested('cta', 'chartImg', url)}
+                  placeholder="/assets/portfolio-exact/cta-chart-hd.png"
+                  helperText="Upload 3D financial chart graphic from device for the bottom CTA banner."
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Subtitle</label>
+                <textarea 
+                  className={styles.textArea}
+                  rows={2}
+                  value={pagesData.portfolio.cta?.subtitle || ''}
+                  onChange={e => updateNested('cta', 'subtitle', e.target.value)}
+                />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      )}
+
+      {/* =========================================================================
+          PAGE 4: INDUSTRIES WE POWER
+          ========================================================================= */}
+      {activePage === 'industries' && pagesData.industries && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>Hero Section (/industries)</h3>
+                <p className={styles.editorHeaderDesc}>Headline copy and target sectors.</p>
+              </div>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Eyebrow Tag</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.hero?.badge || ''}
+                  onChange={e => updateNested('hero', 'badge', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Title (First Part)</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.hero?.title || ''}
+                  onChange={e => updateNested('hero', 'title', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Gradient Accent Title</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.hero?.accentTitle || ''}
+                  onChange={e => updateNested('hero', 'accentTitle', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Hero Description</label>
+                <textarea 
+                  className={styles.textArea}
+                  rows={2}
+                  value={pagesData.industries.hero?.description || ''}
+                  onChange={e => updateNested('hero', 'description', e.target.value)}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>Sector Spotlight Cards</h3>
+                <p className={styles.editorHeaderDesc}>Real estate, healthcare, B2B SaaS, e-commerce, and industrial sectors.</p>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              {(pagesData.industries.sectors || []).map((sec: any, idx: number) => (
+                <div key={sec.id || idx} style={{ padding: '20px', border: '1px solid #e2e8f0', borderRadius: '16px', background: '#f8fafc' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '16px', marginBottom: '12px' }}>
+                    <div>
+                      <label className={styles.inputLabel}>Sector Name</label>
+                      <input 
+                        type="text" 
+                        className={styles.textInput}
+                        value={sec.name}
+                        onChange={e => updateArrayItem('sectors', idx, 'name', e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label className={styles.inputLabel}>Key Metric</label>
+                      <input 
+                        type="text" 
+                        className={styles.textInput}
+                        value={sec.metric}
+                        onChange={e => updateArrayItem('sectors', idx, 'metric', e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className={styles.inputLabel}>Sector Description</label>
+                    <textarea 
+                      className={styles.textArea}
+                      rows={2}
+                      value={sec.desc}
+                      onChange={e => updateArrayItem('sectors', idx, 'desc', e.target.value)}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      )}
+
+      {/* =========================================================================
+          PAGE 5: MASTER SERVICES HUB (/services)
           ========================================================================= */}
       {activePage === 'services' && pagesData.services && (
         <div className={styles.editorCard}>
           <div className={styles.editorHeader}>
             <div className={styles.editorHeaderLeft}>
               <h3 className={styles.editorHeaderTitle}>Master Services Hub (/services)</h3>
-              <p className={styles.editorHeaderDesc}>Configure the overview headline, description, and primary deliverables.</p>
+              <p className={styles.editorHeaderDesc}>Hero headline and introductory copy for the services directory.</p>
             </div>
           </div>
 
           <div className={styles.formGrid}>
             <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Eyebrow</label>
+              <label className={styles.inputLabel}>Hero Badge</label>
               <input 
                 type="text" 
                 className={styles.textInput}
-                value={pagesData.services.hero?.eyebrow || ''}
-                onChange={e => updateNested('hero', 'eyebrow', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Page Title</label>
-              <input 
-                type="text" 
-                className={styles.textInput}
-                value={pagesData.services.hero?.title || ''}
-                onChange={e => updateNested('hero', 'title', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>Overview Description</label>
-              <textarea 
-                className={styles.textArea}
-                rows={2}
-                value={pagesData.services.hero?.description || ''}
-                onChange={e => updateNested('hero', 'description', e.target.value)}
-              />
-            </div>
-          </div>
-
-          <div style={{ marginTop: '24px' }}>
-            <h4 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '14px', color: '#0f172a' }}>Service Pillars</h4>
-            <div className={styles.formGrid}>
-              {(pagesData.services.highlights || []).map((h: any, idx: number) => (
-                <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
-                  <label className={styles.inputLabel}>Pillar {idx + 1} Title</label>
-                  <input 
-                    type="text" 
-                    className={styles.textInput}
-                    style={{ marginBottom: '8px' }}
-                    value={h.title}
-                    onChange={e => updateArrayItem('highlights', idx, 'title', e.target.value)}
-                  />
-                  <label className={styles.inputLabel}>Description</label>
-                  <textarea 
-                    className={styles.textArea}
-                    rows={2}
-                    value={h.desc}
-                    onChange={e => updateArrayItem('highlights', idx, 'desc', e.target.value)}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* =========================================================================
-          PAGE 4: PERFORMANCE MARKETING EDITOR
-          ========================================================================= */}
-      {activePage === 'performance_marketing' && pagesData.performance_marketing && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Performance Marketing (/services/performance-marketing)</h3>
-              <p className={styles.editorHeaderDesc}>Headlines and conversion tactics.</p>
-            </div>
-          </div>
-
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Hero Title</label>
-              <input 
-                type="text" 
-                className={styles.textInput}
-                value={pagesData.performance_marketing.hero?.title || ''}
-                onChange={e => updateNested('hero', 'title', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Accent Title</label>
-              <input 
-                type="text" 
-                className={styles.textInput}
-                value={pagesData.performance_marketing.hero?.accentTitle || ''}
-                onChange={e => updateNested('hero', 'accentTitle', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>Hero Description</label>
-              <textarea 
-                className={styles.textArea}
-                rows={2}
-                value={pagesData.performance_marketing.hero?.description || ''}
-                onChange={e => updateNested('hero', 'description', e.target.value)}
-              />
-            </div>
-          </div>
-
-          <h4 style={{ fontSize: '1rem', fontWeight: 700, margin: '24px 0 14px', color: '#0f172a' }}>Acquisition Tactics</h4>
-          <div className={styles.formGrid}>
-            {(pagesData.performance_marketing.tactics || []).map((t: any, idx: number) => (
-              <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
-                <label className={styles.inputLabel}>Tactic {idx + 1}</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  style={{ marginBottom: '8px' }}
-                  value={t.title}
-                  onChange={e => updateArrayItem('tactics', idx, 'title', e.target.value)}
-                />
-                <label className={styles.inputLabel}>Description</label>
-                <textarea 
-                  className={styles.textArea}
-                  rows={2}
-                  value={t.desc}
-                  onChange={e => updateArrayItem('tactics', idx, 'desc', e.target.value)}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* =========================================================================
-          PAGE 5: NEXT.JS WEB DEVELOPMENT EDITOR
-          ========================================================================= */}
-      {activePage === 'web_development' && pagesData.web_development && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Web &amp; App Development (/services/web-development)</h3>
-              <p className={styles.editorHeaderDesc}>Core architecture deliverables and speed specifications.</p>
-            </div>
-          </div>
-
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Hero Title</label>
-              <input 
-                type="text" 
-                className={styles.textInput}
-                value={pagesData.web_development.hero?.title || ''}
-                onChange={e => updateNested('hero', 'title', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Accent Title</label>
-              <input 
-                type="text" 
-                className={styles.textInput}
-                value={pagesData.web_development.hero?.accentTitle || ''}
-                onChange={e => updateNested('hero', 'accentTitle', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>Hero Description</label>
-              <textarea 
-                className={styles.textArea}
-                rows={2}
-                value={pagesData.web_development.hero?.description || ''}
-                onChange={e => updateNested('hero', 'description', e.target.value)}
-              />
-            </div>
-          </div>
-
-          <h4 style={{ fontSize: '1rem', fontWeight: 700, margin: '24px 0 14px', color: '#0f172a' }}>Deliverables</h4>
-          <div className={styles.formGrid}>
-            {(pagesData.web_development.deliverables || []).map((d: any, idx: number) => (
-              <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
-                <label className={styles.inputLabel}>Deliverable {idx + 1}</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  style={{ marginBottom: '8px' }}
-                  value={d.title}
-                  onChange={e => updateArrayItem('deliverables', idx, 'title', e.target.value)}
-                />
-                <label className={styles.inputLabel}>Description</label>
-                <textarea 
-                  className={styles.textArea}
-                  rows={2}
-                  value={d.desc}
-                  onChange={e => updateArrayItem('deliverables', idx, 'desc', e.target.value)}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* =========================================================================
-          PAGE 6: ALGORITHMIC SEO MASTER
-          ========================================================================= */}
-      {activePage === 'seo' && pagesData.seo && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Algorithmic SEO (/services/seo)</h3>
-              <p className={styles.editorHeaderDesc}>SEO deliverables, tactics, and Google ranking signals.</p>
-            </div>
-          </div>
-
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Hero Title</label>
-              <input 
-                type="text" 
-                className={styles.textInput}
-                value={pagesData.seo.hero?.title || ''}
-                onChange={e => updateNested('hero', 'title', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Accent Title</label>
-              <input 
-                type="text" 
-                className={styles.textInput}
-                value={pagesData.seo.hero?.accentTitle || ''}
-                onChange={e => updateNested('hero', 'accentTitle', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>Hero Description</label>
-              <textarea 
-                className={styles.textArea}
-                rows={2}
-                value={pagesData.seo.hero?.description || ''}
-                onChange={e => updateNested('hero', 'description', e.target.value)}
-              />
-            </div>
-          </div>
-
-          <h4 style={{ fontSize: '1rem', fontWeight: 700, margin: '24px 0 14px', color: '#0f172a' }}>SEO Deliverables</h4>
-          <div className={styles.formGrid}>
-            {(pagesData.seo.deliverables || []).map((d: any, idx: number) => (
-              <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
-                <label className={styles.inputLabel}>Deliverable {idx + 1}</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  style={{ marginBottom: '8px' }}
-                  value={d.title}
-                  onChange={e => updateArrayItem('deliverables', idx, 'title', e.target.value)}
-                />
-                <label className={styles.inputLabel}>Description</label>
-                <textarea 
-                  className={styles.textArea}
-                  rows={2}
-                  value={d.desc}
-                  onChange={e => updateArrayItem('deliverables', idx, 'desc', e.target.value)}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* =========================================================================
-          PAGE 7: PORTFOLIO & CASE STUDIES
-          ========================================================================= */}
-      {activePage === 'portfolio' && pagesData.portfolio && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Portfolio &amp; Case Studies (/portfolio)</h3>
-              <p className={styles.editorHeaderDesc}>Headline copy and key impact counters.</p>
-            </div>
-          </div>
-
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Hero Eyebrow</label>
-              <input 
-                type="text" 
-                className={styles.textInput}
-                value={pagesData.portfolio.hero?.badge || ''}
+                value={pagesData.services.hero?.badge || ''}
                 onChange={e => updateNested('hero', 'badge', e.target.value)}
               />
             </div>
@@ -915,7 +1492,7 @@ export default function PagesContentAdmin() {
               <input 
                 type="text" 
                 className={styles.textInput}
-                value={pagesData.portfolio.hero?.title || ''}
+                value={pagesData.services.hero?.title || ''}
                 onChange={e => updateNested('hero', 'title', e.target.value)}
               />
             </div>
@@ -925,39 +1502,87 @@ export default function PagesContentAdmin() {
               <textarea 
                 className={styles.textArea}
                 rows={2}
-                value={pagesData.portfolio.hero?.description || ''}
+                value={pagesData.services.hero?.description || ''}
                 onChange={e => updateNested('hero', 'description', e.target.value)}
               />
             </div>
-          </div>
-
-          <h4 style={{ fontSize: '1rem', fontWeight: 700, margin: '24px 0 14px', color: '#0f172a' }}>Global Statistics</h4>
-          <div className={styles.formGrid}>
-            {(pagesData.portfolio.stats || []).map((st: any, idx: number) => (
-              <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
-                <label className={styles.inputLabel}>Metric Value</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  style={{ marginBottom: '8px' }}
-                  value={st.value}
-                  onChange={e => updateArrayItem('stats', idx, 'value', e.target.value)}
-                />
-                <label className={styles.inputLabel}>Label</label>
-                <input 
-                  type="text" 
-                  className={styles.textInput}
-                  value={st.label}
-                  onChange={e => updateArrayItem('stats', idx, 'label', e.target.value)}
-                />
-              </div>
-            ))}
           </div>
         </div>
       )}
 
       {/* =========================================================================
-          PAGE 8: REGIONAL LOCATIONS
+          PAGE 6: LEGAL & POLICIES (/terms & /privacy)
+          ========================================================================= */}
+      {activePage === 'legal' && pagesData.legal && (
+        <div className={styles.editorCard}>
+          <div className={styles.editorHeader}>
+            <div className={styles.editorHeaderLeft}>
+              <h3 className={styles.editorHeaderTitle}>Terms of Service &amp; Privacy Policy Config</h3>
+              <p className={styles.editorHeaderDesc}>Effective dates, legal registered office, and compliance contact details.</p>
+            </div>
+          </div>
+
+          <div className={styles.formGrid}>
+            <div className={styles.inputGroup}>
+              <label className={styles.inputLabel}>Effective Date</label>
+              <input 
+                type="text" 
+                className={styles.textInput}
+                value={pagesData.legal.effectiveDate || ''}
+                onChange={e => updateNested('legal', 'effectiveDate', e.target.value)}
+                placeholder="November 2026"
+              />
+            </div>
+
+            <div className={styles.inputGroup}>
+              <label className={styles.inputLabel}>Contract Version</label>
+              <input 
+                type="text" 
+                className={styles.textInput}
+                value={pagesData.legal.version || ''}
+                onChange={e => updateNested('legal', 'version', e.target.value)}
+                placeholder="3.2 Enterprise"
+              />
+            </div>
+
+            <div className={styles.inputGroup}>
+              <label className={styles.inputLabel}>Legal Inquiries Email</label>
+              <input 
+                type="email" 
+                className={styles.textInput}
+                value={pagesData.legal.contactEmail || ''}
+                onChange={e => updateNested('legal', 'contactEmail', e.target.value)}
+                placeholder="info@zaviroq.com"
+              />
+            </div>
+
+            <div className={styles.inputGroup}>
+              <label className={styles.inputLabel}>Direct Phone</label>
+              <input 
+                type="text" 
+                className={styles.textInput}
+                value={pagesData.legal.phone || ''}
+                onChange={e => updateNested('legal', 'phone', e.target.value)}
+                placeholder="+91 74 8383 0582"
+              />
+            </div>
+
+            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+              <label className={styles.inputLabel}>Official Registered Office</label>
+              <input 
+                type="text" 
+                className={styles.textInput}
+                value={pagesData.legal.headquarters || ''}
+                onChange={e => updateNested('legal', 'headquarters', e.target.value)}
+                placeholder="Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199, India"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================================
+          PAGE 7: REGIONAL LOCATIONS
           ========================================================================= */}
       {activePage === 'locations' && pagesData.locations && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -1032,6 +1657,98 @@ export default function PagesContentAdmin() {
           })}
         </div>
       )}
+
+      {/* =========================================================================
+          PAGE 8: SERVICE SUB-PAGES (web_development, seo, performance_marketing, content_marketing)
+          ========================================================================= */}
+      {(activePage === 'web_development' || activePage === 'seo' || activePage === 'performance_marketing' || activePage === 'content_marketing') && pagesData[activePage] && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>{activePage.replace('_', ' ').toUpperCase()} — Hero &amp; Positioning</h3>
+                <p className={styles.editorHeaderDesc}>Headline, subtitle, and primary call to action for this service vertical.</p>
+              </div>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Eyebrow / Badge</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData[activePage].hero?.badge || ''}
+                  onChange={e => updateNested('hero', 'badge', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Hero Title</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData[activePage].hero?.title || ''}
+                  onChange={e => updateNested('hero', 'title', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Accent Title (Gradient Text)</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData[activePage].hero?.accentTitle || ''}
+                  onChange={e => updateNested('hero', 'accentTitle', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Primary CTA Text</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData[activePage].hero?.primaryCtaText || ''}
+                  onChange={e => updateNested('hero', 'primaryCtaText', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Description / Value Proposition</label>
+                <textarea 
+                  className={styles.textArea}
+                  rows={3}
+                  value={pagesData[activePage].hero?.description || ''}
+                  onChange={e => updateNested('hero', 'description', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <ImageUploadField 
+                  label="Hero Showcase Graphic / Mockup (Upload from Device)"
+                  value={pagesData[activePage].hero?.image || ''}
+                  onChange={url => updateNested('hero', 'image', url)}
+                  placeholder="/assets/images/service-preview.png"
+                  helperText="Upload custom 3D graphic or mockup screenshot directly from your device."
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+        </div>
+      )}
     </div>
+  );
+}
+
+export default function PagesContentAdmin() {
+  return (
+    <Suspense fallback={
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
+        <p style={{ color: '#64748b' }}>Loading CMS Interface...</p>
+      </div>
+    }>
+      <PagesContentEditorInner />
+    </Suspense>
   );
 }

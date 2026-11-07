@@ -1225,25 +1225,1263 @@
   color: #64748b;
 }
 
-/* Responsive adjustments */
-@media (max-width: 900px) {
-  .adminContainer {
-    flex-direction: column;
+/* ==========================================================================
+   SERVICES & COMPONENT CMS MODAL & FORMS
+   ========================================================================== */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modalContent {
+  width: 100%;
+  max-width: 820px;
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+.modalCloseBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: none;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modalCloseBtn:hover {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.formRow {
+  width: 100%;
+}
+
+.formLabel {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.formInput, .formTextarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  color: #0f172a;
+  background: #f8fafc;
+  transition: all 0.2s;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.formInput:focus, .formTextarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.btnPrimarySave {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #ffffff;
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+  transition: all 0.2s;
+}
+
+.btnPrimarySave:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+.categoryTabsNav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.sectionCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   NEW MODERN SAAS DASHBOARD & PAGES DESIGN SYSTEM (MATCHING UI REFERENCE)
+   ========================================================================== */
+
+.saasAdminRoot {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f6f8fd;
+  color: #0f172a;
+  font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  position: relative;
+}
+
+/* Sidebar Styling */
+.saasSidebar {
+  width: 260px;
+  background: #ffffff;
+  border-right: 1px solid #eef2f6;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  z-index: 100;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+
+.saasBrand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 24px;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 20px;
+}
+
+.saasBrandLogo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #703bf7 0%, #6938ef 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(112, 59, 247, 0.3);
+}
+
+.saasBrandName {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+.saasNavGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.saasNavItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: #475569;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.saasNavItem:hover {
+  background: #f8fafc;
+  color: #6938ef;
+}
+
+.saasNavItemActive {
+  background: #6938ef !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(105, 56, 239, 0.25);
+}
+
+.saasNavItemActive .saasNavIcon {
+  color: #ffffff !important;
+}
+
+.saasNavLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.saasNavIcon {
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.saasSubNav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0 6px 36px;
+}
+
+.saasSubNavItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #64748b;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.saasSubNavItem:hover {
+  color: #6938ef;
+  background: #f4f3ff;
+}
+
+.saasSubNavActive {
+  color: #6938ef !important;
+  font-weight: 700 !important;
+  background: #f4f3ff !important;
+}
+
+.saasBadgePill {
+  background: #6938ef;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 100px;
+}
+
+.saasPromoCard {
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  border: 1px solid rgba(105, 56, 239, 0.15);
+  border-radius: 16px;
+  padding: 18px 16px;
+  margin-top: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.saasPromoCard::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(105, 56, 239, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.saasPromoCube {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6938ef;
+  box-shadow: 0 4px 10px rgba(105, 56, 239, 0.15);
+  margin-bottom: 12px;
+}
+
+.saasPromoTitle {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.saasPromoDesc {
+  font-size: 0.78rem;
+  color: #64748b;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Main Content Layout */
+.saasMainArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* SaaS Topbar */
+.saasTopbar {
+  height: 72px;
+  background: #ffffff;
+  border-bottom: 1px solid #eef2f6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.saasTopbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.saasMenuBtn {
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.saasMenuBtn:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.saasSearchBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 14px;
+  width: 320px;
+  transition: all 0.2s ease;
+}
+
+.saasSearchBox:focus-within {
+  border-color: #6938ef;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(105, 56, 239, 0.1);
+}
+
+.saasSearchInput {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.88rem;
+  color: #0f172a;
+  width: 100%;
+}
+
+.saasSearchKbd {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-family: inherit;
+}
+
+.saasTopbarRight {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.saasNotifBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.saasNotifBtn:hover {
+  background: #f8fafc;
+  color: #6938ef;
+}
+
+.saasNotifDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6938ef;
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  border: 2px solid #ffffff;
+}
+
+.saasProfileWrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+  position: relative;
+}
+
+.saasProfileWrap:hover {
+  background: #f8fafc;
+}
+
+.saasProfileAvatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #6938ef;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.saasProfileInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.saasProfileName {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.saasProfileRole {
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.saasDropdownMenu {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 220px;
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1000;
+}
+
+.saasDropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  color: #334155;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.saasDropdownItem:hover {
+  background: #f8fafc;
+  color: #6938ef;
+}
+
+/* Page Body */
+.saasContentContainer {
+  padding: 32px;
+  flex: 1;
+}
+
+.saasPageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 20px;
+}
+
+.saasBreadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.saasBreadcrumbLink {
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.saasBreadcrumbLink:hover {
+  color: #6938ef;
+}
+
+.saasHeaderTitleWrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.saasHeaderIconBox {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #f4f3ff;
+  color: #6938ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.saasHeading {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.saasSubheading {
+  font-size: 0.92rem;
+  color: #64748b;
+  margin: 4px 0 0;
+}
+
+/* SaaS Stat Cards (4-Grid) */
+.saasStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.saasStatCard {
+  background: #ffffff;
+  border: 1px solid #edf2f7;
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.saasStatCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -4px rgba(0, 0, 0, 0.06);
+}
+
+.saasStatTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.saasStatIconWrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.saasStatLabel {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0 0 6px;
+}
+
+.saasStatValueRow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.saasStatValue {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.saasStatTrend {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #10b981;
+}
+
+.saasStatWaveSvg {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 120px;
+  height: 60px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Two-Column Middle Grid (Image 1) */
+.saasGridMid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.saasCard {
+  background: #ffffff;
+  border: 1px solid #edf2f7;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+.saasCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.saasCardTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.saasCardActionLink {
+  color: #6938ef;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.saasCardActionLink:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.saasSelectDropdown {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #475569;
+  outline: none;
+  cursor: pointer;
+}
+
+/* SVG Chart Area */
+.saasChartWrap {
+  width: 100%;
+  height: 240px;
+  position: relative;
+}
+
+.saasTooltipBadge {
+  position: absolute;
+  top: 72px;
+  left: 60%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.saasTooltipDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6938ef;
+}
+
+/* Recent Content List */
+.saasRecentList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.saasRecentItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+
+.saasRecentItem:hover {
+  background: #f8fafc;
+}
+
+.saasRecentThumb {
+  width: 60px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.saasRecentInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.saasRecentTitle {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #0f172a;
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saasRecentTime {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.saasStatusPillGreen {
+  background: #ecfdf5;
+  color: #10b981;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 100px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.saasMoreBtn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.saasMoreBtn:hover {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+
+/* Bottom Grid (Image 1) */
+.saasGridBottom {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+/* Quick Actions Grid */
+.saasQuickActionsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  height: 100%;
+}
+
+.saasQuickActionBtn {
+  background: #f8fafc;
+  border: 1px solid #edf2f7;
+  border-radius: 16px;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.86rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-align: center;
+}
+
+.saasQuickActionBtn:hover {
+  background: #ffffff;
+  border-color: #6938ef;
+  color: #6938ef;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(105, 56, 239, 0.12);
+}
+
+.saasQuickActionIcon {
+  color: #6938ef;
+}
+
+/* Table Design (Matches Image 1 & Image 2) */
+.saasTableWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.saasTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.saasTable th {
+  padding: 12px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.saasTable td {
+  padding: 14px;
+  font-size: 0.88rem;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.saasTableRow:hover {
+  background: #f8fafc;
+}
+
+.saasCheckbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  accent-color: #6938ef;
+  cursor: pointer;
+}
+
+.saasPageTitleCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.saasPageThumb {
+  width: 48px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #e2e8f0;
+}
+
+.saasPageTitleText {
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.saasSlugText {
+  font-family: monospace;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.saasTemplateBadge {
+  background: #f4f3ff;
+  color: #6938ef;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.saasActionsCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.saasIconActionBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.saasIconActionBtn:hover {
+  border-color: #6938ef;
+  color: #6938ef;
+  background: #f4f3ff;
+}
+
+/* Pages Screen Controls (Image 2) */
+.saasPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #6938ef;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(105, 56, 239, 0.28);
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.saasPrimaryBtn:hover {
+  background: #5b2ee5;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(105, 56, 239, 0.4);
+}
+
+.saasFilterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.saasTabsGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #edf2f7;
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.saasTabBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #475569;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.saasTabBtnActive {
+  background: #6938ef !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(105, 56, 239, 0.25);
+}
+
+.saasTabPillBadge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 100px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.saasTabBtnActive .saasTabPillBadge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.saasFilterRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Table Footer / Pagination */
+.saasTableFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  border-top: 1px solid #edf2f7;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.saasBulkActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.saasApplyBtn {
+  background: #f4f3ff;
+  border: 1px solid rgba(105, 56, 239, 0.2);
+  color: #6938ef;
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 6px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.saasApplyBtn:hover {
+  background: #6938ef;
+  color: #ffffff;
+}
+
+.saasPagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.saasPageNumber {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #475569;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.saasPageNumber:hover {
+  background: #f1f5f9;
+}
+
+.saasPageNumberActive {
+  background: #6938ef !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+/* Subservice Tier-2 Sub-Navigation */
+.saasSubTierWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-top: 12px;
+  margin-bottom: 20px;
+}
+
+.saasSubTierLabel {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 6px;
+}
+
+.saasSubTierPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.saasSubTierPill:hover {
+  border-color: #6938ef;
+  color: #6938ef;
+  background: #f4f3ff;
+}
+
+.saasSubTierPillActive {
+  background: #6938ef !important;
+  color: #ffffff !important;
+  border-color: #6938ef !important;
+  box-shadow: 0 2px 6px rgba(105, 56, 239, 0.25);
+}
+
+.saasSubTierPillActive span:last-child {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.saasCategoryBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.saasCategoryBadgeMaster {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid rgba(180, 83, 9, 0.2);
+}
+
+.saasCategoryBadgeSub {
+  background: #eef2ff;
+  color: #4f46e5;
+  border: 1px solid rgba(79, 70, 229, 0.2);
+}
+
+/* Mobile & Tablet Responsiveness */
+@media (max-width: 1024px) {
+  .saasStatsGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .sidebar {
-    width: 100%;
-    height: auto;
-    position: relative;
-    padding: 20px 0;
-  }
-  .contentArea {
-    padding: 24px;
-    height: auto;
-  }
-  .itemsGrid {
+  .saasGridMid, .saasGridBottom {
     grid-template-columns: 1fr;
   }
-  .authCornerStatusLeft, .authCornerStatusRight {
-    display: none;
+}
+
+@media (max-width: 768px) {
+  .saasSidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    transition: left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .saasSidebarOpen {
+    left: 0;
+  }
+  .saasStatsGrid {
+    grid-template-columns: 1fr;
+  }
+  .saasSearchBox {
+    width: 200px;
+  }
+  .saasTopbar {
+    padding: 0 16px;
+  }
+  .saasContentContainer {
+    padding: 16px;
   }
 }
+

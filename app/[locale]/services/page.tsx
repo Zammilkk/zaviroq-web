@@ -3,6 +3,13 @@ import RevealOnScroll from '../RevealOnScroll';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import ServicesGrid from '../../components/ServicesGrid';
+import { servicesMasterData } from '@/data/servicesMasterData';
+import { getLiveServicesCatalog } from '@/lib/servicesCatalog';
+import { getPageData } from '@/lib/pagesData';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export const metadata: Metadata = {
   title: 'Digital Marketing & Web Development Services | Zaviroq',
   description: 'Comprehensive digital agency services: SEO, web development, Google Ads, performance marketing, and branding in Mangalore, India, the UAE, and Saudi Arabia.',
@@ -24,46 +31,32 @@ export const metadata: Metadata = {
   },
 };
 
-import { servicesMasterData } from '@/data/servicesMasterData';
-
-const categoryColors: Record<string, string> = {
-  'digital-marketing': '#8b5cf6',
-  'seo': '#9d96ff',
-  'paid-advertising': '#ff6b6b',
-  'social-media-marketing': '#ec4899',
-  'website-design': '#6366f1',
-  'website-development': '#3B8BD4',
-  'ecommerce-development': '#b88bff',
-  'branding': '#ffd93d',
-  'video-production': '#f97316',
-  'email-marketing': '#06b6d4',
-  'ai-automation': '#10b981',
-  'business-software': '#a855f7',
-};
-
-const categoriesMeta = servicesMasterData.map(cat => ({
-  key: cat.slug,
-  label: cat.title,
-  icon: cat.iconName,
-  badge: cat.eyebrow.split(' ')[0] || 'Premium',
-  desc: cat.tagline,
-  services: cat.subservices.map(sub => ({
-    slug: `${cat.slug}/${sub.slug}`,
-    title: sub.title
-  })),
-  locations: [
-    { path: `/services/${cat.slug}`, title: `${cat.shortTitle} Mangalore` },
-  ]
-}));
-
 export default async function ServicesPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  
-  const totalServices = categoriesMeta.reduce((acc, cat) => acc + cat.services.length + cat.locations.length, 0);
+  const servicesData = getPageData<any>('services', {});
+  const hero = servicesData?.hero || {};
+
+  const liveCatalog = getLiveServicesCatalog();
+  const catalogSource = liveCatalog.length > 0 ? liveCatalog : servicesMasterData;
+
+  const categoriesMeta = catalogSource.map(cat => ({
+    key: cat.slug,
+    label: cat.title,
+    icon: cat.iconName,
+    badge: cat.eyebrow ? cat.eyebrow.split(' ')[0] : 'Premium',
+    desc: cat.tagline,
+    services: cat.subservices.map(sub => ({
+      slug: `${cat.slug}/${sub.slug}`,
+      title: sub.title
+    })),
+    locations: [
+      { path: `/services/${cat.slug}`, title: `${cat.shortTitle} Mangalore` },
+    ]
+  }));
 
   return (
     <div className={styles.page}>
@@ -72,7 +65,7 @@ export default async function ServicesPage({
       <div className={styles.bgGlow3} />
       <div className={styles.gridPattern} />
 
-      {/* Layer 2: Abstract fluid wave / contour background layer - fills from the very top of the page */}
+      {/* Layer 2: Abstract fluid wave / contour background layer */}
       <div className={styles.heroBgLayer} aria-hidden="true" />
 
       {/* Header atmospheric glow filling behind topbar & navbar */}
@@ -101,20 +94,26 @@ export default async function ServicesPage({
           <div className={styles.heroLeft}>
             <RevealOnScroll align="flex-start">
               <div className={styles.heroEyebrow}>
-                <span className={styles.eyebrowLine}></span> OUR SERVICES
+                <span className={styles.eyebrowLine}></span> {hero.eyebrow || 'OUR SERVICES'}
               </div>
               
               <h1 className={styles.heroTitle}>
-                Digital Solutions<br />
-                That Drive <span className={styles.heroHighlight}>Real Growth.</span>
+                {hero.title ? (
+                  hero.title
+                ) : (
+                  <>
+                    Digital Solutions<br />
+                    That Drive <span className={styles.heroHighlight}>Real Growth.</span>
+                  </>
+                )}
               </h1>
               
               <p className={styles.heroSub}>
-                From websites to marketing, we deliver end-to-end digital solutions to help businesses build a stronger online presence, attract the right audience, and achieve measurable growth.
+                {hero.description || 'From websites to marketing, we deliver end-to-end digital solutions to help businesses build a stronger online presence, attract the right audience, and achieve measurable growth.'}
               </p>
               
-              <Link href="/services#all" className={styles.btnExplore}>
-                Explore Our Services →
+              <Link href={hero.primaryCtaLink || '/services#all'} className={styles.btnExplore}>
+                {hero.primaryCtaText || 'Explore Our Services →'}
               </Link>
               
               <div className={styles.heroStatsRow}>
@@ -146,7 +145,7 @@ export default async function ServicesPage({
               {/* 3D Mockup Container with smooth levitation */}
               <div className={styles.heroImageContainer}>
                 <img 
-                  src="/assets/images/services-bg.png" 
+                  src={hero.image || '/assets/images/services-bg.png'} 
                   alt="Zaviroq Digital Solutions & Marketing Ecosystem" 
                   className={styles.heroImage} 
                 />
@@ -157,8 +156,6 @@ export default async function ServicesPage({
       </section>
 
       <ServicesGrid categories={categoriesMeta} locale={locale} />
-
-
     </div>
   );
 }

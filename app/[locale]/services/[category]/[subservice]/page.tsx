@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { servicesMasterData, SubServiceItem, ParentCategoryItem } from '@/data/servicesMasterData';
+import { getLiveServicesCatalog } from '@/lib/servicesCatalog';
 import { routing } from '@/i18n/routing';
 import RevealOnScroll from '../../../RevealOnScroll';
 import { CategoryFaqAccordion, CategoryDiagnosticMatrix } from '../CategoryInteractiveWidgets';
@@ -22,6 +23,10 @@ import {
   Scale,
   Rocket
 } from 'lucide-react';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+export const dynamicParams = true;
 
 type Props = {
   params: Promise<{ locale: string; category: string; subservice: string }>;
@@ -43,10 +48,11 @@ export async function generateStaticParams() {
 // Sub-Service Dynamic Metadata
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, subservice } = await params;
-  const parent = servicesMasterData.find((c) => c.slug === category);
+  const liveCatalog = getLiveServicesCatalog();
+  const parent = liveCatalog.find((c) => c.slug === category) || servicesMasterData.find((c) => c.slug === category);
   if (!parent) return { title: 'Service | Zaviroq' };
 
-  const sub = parent.subservices.find((s) => s.slug === subservice);
+  const sub = parent.subservices?.find((s) => s.slug === subservice) || parent.subservices?.[0];
   if (!sub) return { title: 'Service | Zaviroq' };
 
   const canonicalUrl = `https://www.zaviroq.com/services/${parent.slug}/${sub.slug}`;
@@ -552,7 +558,8 @@ function getDiagnosticComparisonRows(parentSlug: string) {
 
 export default async function SubServicePage({ params }: Props) {
   const { category, subservice } = await params;
-  const parent = servicesMasterData.find((c) => c.slug === category);
+  const liveCatalog = getLiveServicesCatalog();
+  const parent = liveCatalog.find((c) => c.slug === category) || servicesMasterData.find((c) => c.slug === category);
   if (!parent) notFound();
 
   const sub = parent.subservices.find((s) => s.slug === subservice);
@@ -639,12 +646,14 @@ export default async function SubServicePage({ params }: Props) {
     })),
   };
 
-  const deliverableCards: DeliverableCardData[] = sub.deliverables.map((item, idx) => ({
-    title: item,
-    phase: `Phase ${String(idx + 1).padStart(2, '0')} • Production`,
-    desc: `Engineered according to rigorous industry benchmarks, conversion funnels, and enterprise quality assurance standards.`,
-    specs: getDetailedDeliverableSpecs(item, idx),
-  }));
+  const deliverableCards: DeliverableCardData[] = (sub as any).deliverableCards && (sub as any).deliverableCards.length > 0
+    ? (sub as any).deliverableCards
+    : sub.deliverables.map((item, idx) => ({
+        title: item,
+        phase: `Phase ${String(idx + 1).padStart(2, '0')} • Production`,
+        desc: `Engineered according to rigorous industry benchmarks, conversion funnels, and enterprise quality assurance standards.`,
+        specs: (sub as any).specs && (sub as any).specs.length > 0 ? (sub as any).specs : getDetailedDeliverableSpecs(item, idx),
+      }));
 
   const executionSteps = [
     { 
@@ -669,8 +678,10 @@ export default async function SubServicePage({ params }: Props) {
     },
   ];
 
-  const subStats = getSubserviceStats(parent.slug);
-  const floatingMetric = getSubserviceFloatingMetric(parent.slug);
+  const subStats = (sub as any).stats && (sub as any).stats.length > 0 ? (sub as any).stats : getSubserviceStats(parent.slug);
+  const floatingMetric = (sub as any).floatingMetric && (sub as any).floatingMetric.val ? (sub as any).floatingMetric : getSubserviceFloatingMetric(parent.slug);
+  const finalExecutionSteps = (sub as any).process && (sub as any).process.length > 0 ? (sub as any).process : executionSteps;
+  const finalComparisonRows = (sub as any).comparisonRows && (sub as any).comparisonRows.length > 0 ? (sub as any).comparisonRows : getDiagnosticComparisonRows(parent.slug);
 
   return (
     <div className={styles.container}>
@@ -706,12 +717,12 @@ export default async function SubServicePage({ params }: Props) {
           <div className={styles.heroEyebrowRow}>
             <div className={styles.eyebrowPill}>
               <Sparkles size={14} />
-              <span>{getSubserviceEyebrow(sub.slug, sub.shortDesc)}</span>
+              <span>{(sub as any).eyebrow || getSubserviceEyebrow(sub.slug, sub.shortDesc)}</span>
             </div>
 
             <div className={styles.eyebrowPill}>
               <Crosshair size={14} />
-              <span>#1 RATED {sub.title.toUpperCase()} IN MANGALORE &amp; KARNATAKA</span>
+              <span>{(sub as any).eyebrowBadge || `#1 RATED ${sub.title.toUpperCase()} IN MANGALORE & KARNATAKA`}</span>
             </div>
           </div>
 
@@ -719,7 +730,7 @@ export default async function SubServicePage({ params }: Props) {
           <div className={styles.heroGridTwoCol}>
             <div className={styles.heroContentLeft}>
               <h1 className={styles.heroTitleTwoCol}>
-                {getSubserviceHeadline(sub.slug, sub.title)}
+                {(sub as any).headline ? (sub as any).headline : getSubserviceHeadline(sub.slug, sub.title)}
               </h1>
 
               <p className={styles.heroSubTwoCol}>
@@ -742,7 +753,7 @@ export default async function SubServicePage({ params }: Props) {
             <div className={styles.heroVisualContainer}>
               <div className={styles.heroVisualGlow} />
               <img 
-                src={getSubserviceHeroGraphic(parent.slug)}
+                src={(sub as any).image || getSubserviceHeroGraphic(parent.slug)}
                 alt={`Zaviroq ${sub.title} Framework Mangalore`}
                 className={styles.funnelImg}
               />
@@ -755,7 +766,7 @@ export default async function SubServicePage({ params }: Props) {
 
           {/* 4 Impact Statistics Floating Bar */}
           <div className={styles.statsFloatingBar}>
-            {subStats.map((stat, i) => {
+            {subStats.map((stat: any, i: number) => {
               const getStatIcon = (index: number) => {
                 switch (index) {
                   case 0: return <BarChart3 size={22} />;
@@ -825,7 +836,7 @@ export default async function SubServicePage({ params }: Props) {
         </section>
 
         <div className={styles.processStrip}>
-          {executionSteps.map((step, idx) => (
+          {finalExecutionSteps.map((step: any, idx: number) => (
             <div key={idx} className={styles.processStep}>
               <div className={styles.processNum}>{step.num}</div>
               <h3 className={styles.processStepTitle}>{step.title}</h3>
@@ -854,7 +865,7 @@ export default async function SubServicePage({ params }: Props) {
         </section>
 
         <div className={styles.matrixWrapper}>
-          <CategoryDiagnosticMatrix rows={getDiagnosticComparisonRows(parent.slug)} />
+          <CategoryDiagnosticMatrix rows={finalComparisonRows} />
         </div>
       </RevealOnScroll>
 
@@ -879,7 +890,7 @@ export default async function SubServicePage({ params }: Props) {
         <div className={styles.faqTwoColWrapper}>
           <div className={styles.faqGraphicLeftCol}>
             <img 
-              src="/assets/images/digital-marketing-faq-3d.png" 
+              src={(sub as any).faqImage || "/assets/images/digital-marketing-faq-3d.png"} 
               alt={`${sub.title} FAQ Strategy Zaviroq`} 
               className={styles.faq3dBubbleImg}
             />
@@ -897,23 +908,23 @@ export default async function SubServicePage({ params }: Props) {
             <div className={styles.ctaBannerLeft}>
               <div className={styles.ctaBannerEyebrow}>
                 <Rocket size={14} />
-                <span>TAKE THE NEXT STEP</span>
+                <span>{(sub as any).ctaEyebrow || 'TAKE THE NEXT STEP'}</span>
               </div>
               <h2 className={styles.ctaBannerTitle}>
-                Ready to Deploy {sub.title} for Your Business?
+                {(sub as any).ctaTitle || `Ready to Deploy ${sub.title} for Your Business?`}
               </h2>
               <p className={styles.ctaBannerText}>
-                Speak directly with our senior technical consultants in Mangalore. We will analyze your current digital presence, identify key growth opportunities, and provide a clear execution roadmap.
+                {(sub as any).ctaDesc || 'Speak directly with our senior technical consultants in Mangalore. We will analyze your current digital presence, identify key growth opportunities, and provide a clear execution roadmap.'}
               </p>
               <Link href="/contact" className={styles.ctaBannerButton}>
-                <span>Request Your Strategic Consultation</span>
+                <span>{(sub as any).ctaButtonText || 'Request Your Strategic Consultation'}</span>
                 <ArrowRight size={16} />
               </Link>
             </div>
 
             <div className={styles.ctaBannerRight}>
               <img 
-                src="/assets/images/digital-marketing-cta-stage-3d.png" 
+                src={(sub as any).ctaImage || "/assets/images/digital-marketing-cta-stage-3d.png"} 
                 alt="Accelerate Commercial Growth Zaviroq" 
                 className={styles.ctaStageGraphic}
               />

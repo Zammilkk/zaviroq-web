@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import styles from './page.module.css';
 import RevealOnScroll from '../../components/RevealOnScroll';
 import { Mail, Phone, Globe, ArrowRight, Lock, MapPin } from 'lucide-react';
@@ -11,6 +11,32 @@ export default function ContactPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState('');
+  const [contactData, setContactData] = useState<any>({
+    hero: {
+      badge: "STRATEGIC PARTNERSHIP",
+      title: "Initialize Your",
+      accentTitle: "Project.",
+      subtitle: "Submit your parameters below. Our engineering and marketing directors will map out an aggressive scaling pipeline within 24 hours."
+    },
+    channels: {
+      email: "info@zaviroq.com",
+      phone: "+91 74 8383 0582",
+    },
+    headquarters: {
+      fullAddress: "Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199"
+    }
+  });
+
+  useEffect(() => {
+    fetch('/api/admin/pages')
+      .then(res => res.json())
+      .then((res: any) => {
+        if (res.success && res.data?.contact) {
+          setContactData(res.data.contact);
+        }
+      })
+      .catch(err => console.error('Failed to load contact data:', err));
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,16 +72,16 @@ export default function ContactPage() {
           <div className={styles.heroTopLeft}>
             <RevealOnScroll>
               <div className={styles.heroEyebrow}>
-                <span className={styles.eyebrowLine}></span> STRATEGIC PARTNERSHIP
+                <span className={styles.eyebrowLine}></span> {contactData.hero?.badge || "STRATEGIC PARTNERSHIP"}
               </div>
               
               <h1 className={styles.heroTopTitle}>
-                Initialize Your<br />
-                <span className={styles.heroHighlight}>Project.</span>
+                {contactData.hero?.title || "Initialize Your"}<br />
+                <span className={styles.heroHighlight}>{contactData.hero?.accentTitle || "Project."}</span>
               </h1>
               
               <p className={styles.heroTopSub}>
-                Submit your parameters below. Our engineering and marketing directors will map out an aggressive scaling pipeline within 24 hours.
+                {contactData.hero?.subtitle || "Submit your parameters below. Our engineering and marketing directors will map out an aggressive scaling pipeline within 24 hours."}
               </p>
             </RevealOnScroll>
           </div>
@@ -93,7 +119,7 @@ export default function ContactPage() {
                   <div className={styles.cardIconBox}><Mail size={20} /></div>
                   <div className={styles.cardInfo}>
                     <h4>Email Us</h4>
-                    <p>info@zaviroq.com</p>
+                    <p>{contactData.channels?.email || "info@zaviroq.com"}</p>
                   </div>
                   <div className={styles.cardArrow}>→</div>
                 </div>
@@ -102,7 +128,7 @@ export default function ContactPage() {
                   <div className={styles.cardIconBox}><Phone size={20} /></div>
                   <div className={styles.cardInfo}>
                     <h4>Call Us</h4>
-                    <p>+91 74 8383 0582</p>
+                    <p>{contactData.channels?.phone || "+91 74 8383 0582"}</p>
                   </div>
                   <div className={styles.cardArrow}>→</div>
                 </div>
@@ -111,7 +137,7 @@ export default function ContactPage() {
                   <div className={styles.cardIconBox}><MapPin size={20} /></div>
                   <div className={styles.cardInfo}>
                     <h4>Office Headquarters</h4>
-                    <p>Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199</p>
+                    <p>{contactData.headquarters?.fullAddress || "Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199"}</p>
                   </div>
                   <div className={styles.cardArrow}>→</div>
                 </div>

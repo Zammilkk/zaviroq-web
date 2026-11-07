@@ -5,6 +5,7 @@ import {
   FileText, ShieldCheck, CheckCircle2, ChevronRight, 
   MapPin, Phone, Mail, Globe, Lock, Scale, Award, Terminal
 } from 'lucide-react';
+import { getPageData } from '@/lib/pagesData';
 
 export const metadata: Metadata = {
   title: 'Terms of Service & Agency Engagement Charter | Zaviroq',
@@ -26,6 +27,13 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
+  const legalData = getPageData('legal') || {};
+  const effectiveDate = legalData.effectiveDate || 'November 2026';
+  const version = legalData.version || '3.2 Enterprise';
+  const contactEmail = legalData.contactEmail || 'info@zaviroq.com';
+  const phone = legalData.phone || '+91 74 8383 0582';
+  const headquarters = legalData.headquarters || 'Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199, India';
+
   const tableOfContents = [
     { id: 'section-1', title: '1. Agreement & Authority' },
     { id: 'section-2', title: '2. Scopes of Work (SOW)' },
@@ -69,12 +77,12 @@ export default function TermsPage() {
           <div className={styles.metaStrip}>
             <div className={styles.metaItem}>
               <strong>Effective Date:</strong>
-              <span>November 2026</span>
+              <span>{effectiveDate}</span>
             </div>
             <span className={styles.metaDot}>•</span>
             <div className={styles.metaItem}>
               <strong>Version:</strong>
-              <span>3.2 Enterprise</span>
+              <span>{version}</span>
             </div>
             <span className={styles.metaDot}>•</span>
             <div className={styles.metaItem}>
@@ -290,7 +298,7 @@ export default function TermsPage() {
                     <MapPin size={18} className={styles.officeIcon} />
                     <div>
                       <strong>Registered Headquarters:</strong>
-                      <span>Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199, India</span>
+                      <span>{headquarters}</span>
                     </div>
                   </div>
 
@@ -298,7 +306,7 @@ export default function TermsPage() {
                     <Mail size={18} className={styles.officeIcon} />
                     <div>
                       <strong>Commercial Inquiries:</strong>
-                      <a href="mailto:info@zaviroq.com">info@zaviroq.com</a>
+                      <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
                     </div>
                   </div>
 
@@ -306,7 +314,7 @@ export default function TermsPage() {
                     <Phone size={18} className={styles.officeIcon} />
                     <div>
                       <strong>Direct Phone:</strong>
-                      <a href="tel:+917483830582">+91 74 8383 0582</a>
+                      <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a>
                     </div>
                   </div>
 

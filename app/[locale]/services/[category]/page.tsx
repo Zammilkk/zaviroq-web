@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { servicesMasterData, ParentCategoryItem } from '@/data/servicesMasterData';
+import { getLiveServicesCatalog } from '@/lib/servicesCatalog';
 import { categoryEnhancedData } from '@/data/categoryEnhancedData';
 import { routing } from '@/i18n/routing';
 import { 
@@ -36,6 +37,10 @@ import {
   Crown,
   Megaphone
 } from 'lucide-react';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+export const dynamicParams = true;
 
 type Props = {
   params: Promise<{ locale: string; category: string }>;
@@ -236,7 +241,8 @@ export async function generateStaticParams() {
 // Search-optimized Dynamic Metadata for Google & AI Overviews (SGE)
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
-  const categoryData = servicesMasterData.find((c) => c.slug === category);
+  const liveCatalog = getLiveServicesCatalog();
+  const categoryData = liveCatalog.find((c) => c.slug === category) || servicesMasterData.find((c) => c.slug === category);
 
   if (!categoryData) {
     return { title: 'Service | Zaviroq' };
@@ -287,7 +293,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CategoryPage({ params }: Props) {
   const { category } = await params;
-  const data: ParentCategoryItem | undefined = servicesMasterData.find((c) => c.slug === category);
+  const liveCatalog = getLiveServicesCatalog();
+  const data: ParentCategoryItem | undefined = liveCatalog.find((c) => c.slug === category) || servicesMasterData.find((c) => c.slug === category);
 
   if (!data) {
     notFound();
@@ -440,7 +447,7 @@ export default async function CategoryPage({ params }: Props) {
           <div className={styles.heroEyebrowRow}>
             <div className={styles.eyebrowPill}>
               <Sparkles size={14} />
-              <span>{getCategoryAgencyPill(data.slug)}</span>
+              <span>{(data as any).agencyPill || getCategoryAgencyPill(data.slug)}</span>
             </div>
 
             <div className={styles.eyebrowPill}>
@@ -453,7 +460,7 @@ export default async function CategoryPage({ params }: Props) {
           <div className={styles.heroGridTwoCol}>
             <div className={styles.heroContentLeft}>
               <h1 className={styles.heroTitleTwoCol}>
-                {getCategoryHeadline(data.slug, data.tagline)}
+                {(data as any).headline ? (data as any).headline : getCategoryHeadline(data.slug, data.tagline)}
               </h1>
 
               <p className={styles.heroSubTwoCol}>
@@ -476,7 +483,7 @@ export default async function CategoryPage({ params }: Props) {
             <div className={styles.heroVisualContainer}>
               <div className={styles.heroVisualGlow} />
               <img 
-                src={getCategoryHeroGraphic(data.slug)}
+                src={(data as any).image || getCategoryHeroGraphic(data.slug)}
                 alt={`Zaviroq ${data.shortTitle} Architecture Mangalore`}
                 className={styles.funnelImg}
               />
@@ -518,11 +525,11 @@ export default async function CategoryPage({ params }: Props) {
       {/* ── GOOGLE AI OVERVIEW / ENTERPRISE-GRADE OVERVIEW CARD ── */}
       <RevealOnScroll delay={80} yOffset={30}>
         <CategoryAiOverviewBox 
-          definition={enhanced.sgeDirectAnswer}
+          definition={(data as any).sgeDirectAnswer || enhanced.sgeDirectAnswer}
           serviceTitle={data.shortTitle}
-          keyTakeaways={enhanced.keyTakeaways}
-          overviewFeatures={enhanced.overviewFeatures}
-          graphicUrl="/assets/images/digital-marketing-laptop-3d.png"
+          keyTakeaways={(data as any).keyTakeaways || enhanced.keyTakeaways}
+          overviewFeatures={(data as any).overviewFeatures || enhanced.overviewFeatures}
+          graphicUrl={(data as any).aiOverviewImage || "/assets/images/digital-marketing-laptop-3d.png"}
         />
       </RevealOnScroll>
 
@@ -545,7 +552,7 @@ export default async function CategoryPage({ params }: Props) {
           </p>
         </section>
 
-        <CategoryPillarsTabs pillars={enhanced.pillars} serviceTitle={data.shortTitle} />
+        <CategoryPillarsTabs pillars={(data as any).pillars || enhanced.pillars} serviceTitle={data.shortTitle} />
       </RevealOnScroll>
 
       {/* ── SUB-SERVICES CAROUSEL (Matches User Mockup) ── */}
@@ -601,7 +608,7 @@ export default async function CategoryPage({ params }: Props) {
           </p>
         </section>
 
-        <CategoryDiagnosticMatrix rows={enhanced.comparisonRows} />
+        <CategoryDiagnosticMatrix rows={(data as any).comparisonRows || enhanced.comparisonRows} />
       </RevealOnScroll>
 
       {/* ── OUTCOMES: ENGINEERED FOR REVENUE (Matches Image 2) ── */}
@@ -658,7 +665,7 @@ export default async function CategoryPage({ params }: Props) {
             <div className={styles.dartboardConnectorRightTop} />
             <div className={styles.dartboardConnectorRightBottom} />
             <img 
-              src="/assets/images/digital-marketing-dartboard-3d.png" 
+              src={(data as any).outcomesImage || "/assets/images/digital-marketing-dartboard-3d.png"} 
               alt="Engineered for Revenue Target Zaviroq" 
               className={styles.dartboardImg}
             />
@@ -713,7 +720,7 @@ export default async function CategoryPage({ params }: Props) {
         <div className={styles.faqTwoColWrapper}>
           <div className={styles.faqGraphicLeftCol}>
             <img 
-              src="/assets/images/digital-marketing-faq-3d.png" 
+              src={(data as any).faqImage || "/assets/images/digital-marketing-faq-3d.png"} 
               alt="FAQ Strategy Help Zaviroq" 
               className={styles.faq3dBubbleImg}
             />
@@ -731,23 +738,23 @@ export default async function CategoryPage({ params }: Props) {
             <div className={styles.ctaBannerLeft}>
               <div className={styles.ctaBannerEyebrow}>
                 <Rocket size={14} />
-                <span>TAKE THE NEXT STEP</span>
+                <span>{(data as any).ctaEyebrow || 'TAKE THE NEXT STEP'}</span>
               </div>
               <h2 className={styles.ctaBannerTitle}>
-                Ready to Accelerate Your Commercial Growth?
+                {(data as any).ctaTitle || 'Ready to Accelerate Your Commercial Growth?'}
               </h2>
               <p className={styles.ctaBannerText}>
-                Speak directly with our strategy team in Mangalore. We&apos;ll analyse your current digital footprint, identify growth opportunities, and design a clear execution roadmap tailored to your business.
+                {(data as any).ctaDesc || 'Speak directly with our strategy team in Mangalore. We\'ll analyse your current digital footprint, identify growth opportunities, and design a clear execution roadmap tailored to your business.'}
               </p>
               <Link href="/contact" className={styles.ctaBannerButton}>
-                <span>Request Your Strategic Consultation</span>
+                <span>{(data as any).ctaButtonText || 'Request Your Strategic Consultation'}</span>
                 <ArrowRight size={16} />
               </Link>
             </div>
 
             <div className={styles.ctaBannerRight}>
               <img 
-                src="/assets/images/digital-marketing-cta-stage-3d.png" 
+                src={(data as any).ctaImage || "/assets/images/digital-marketing-cta-stage-3d.png"} 
                 alt="Accelerate Commercial Growth Zaviroq" 
                 className={styles.ctaStageGraphic}
               />

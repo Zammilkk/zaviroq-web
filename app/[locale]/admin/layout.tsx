@@ -1,14 +1,15 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import styles from './page.module.css';
 import { 
-  ShieldCheck, LayoutDashboard, Users, Search, 
-  Database, ExternalLink, LogOut, Lock, User, ArrowRight, 
-  ChevronRight, Rocket, Eye, EyeOff, AlertCircle, ArrowLeft,
-  Sparkles, Terminal, Activity, FileText
+  ShieldCheck, Home, FileText, FileEdit, Briefcase, 
+  Layers, Mail, UploadCloud, Settings, ChevronDown, 
+  Menu, Search, Bell, ExternalLink, 
+  LogOut, Box, Lock, AlertCircle, ArrowLeft, ArrowRight,
+  Terminal
 } from 'lucide-react';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -18,8 +19,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [adminUser, setAdminUser] = useState('zaviroq');
+  const [adminUser, setAdminUser] = useState('Admin');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+  const [pagesSubmenuOpen, setPagesSubmenuOpen] = useState(true);
+  const [blogSubmenuOpen, setBlogSubmenuOpen] = useState(false);
+  const [servicesSubmenuOpen, setServicesSubmenuOpen] = useState(false);
+  const [settingsSubmenuOpen, setSettingsSubmenuOpen] = useState(false);
+  
   const pathname = usePathname();
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -32,6 +41,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     }
   }, []);
 
+  // Close profile dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setProfileDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -41,8 +61,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       // Required credentials: username "zaviroq", password "Zaviroq@2026</>"
       if (cleanUser === 'zaviroq' && password === 'Zaviroq@2026</>') {
         sessionStorage.setItem('zaviroq_admin', 'true');
-        sessionStorage.setItem('zaviroq_admin_user', 'zaviroq');
-        setAdminUser('zaviroq');
+        sessionStorage.setItem('zaviroq_admin_user', 'Admin');
+        setAdminUser('Admin');
         setIsAuthenticated(true);
         setErrorMsg('');
       } else {
@@ -58,6 +78,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     setIsAuthenticated(false);
     setUsername('');
     setPassword('');
+    setProfileDropdownOpen(false);
   };
 
   if (!isAuthenticated) {
@@ -98,54 +119,35 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 Administrator Identifier
               </label>
               <div className={styles.authInputWrap}>
-                <input 
+                <input
                   id="admin-username"
-                  type="text" 
-                  placeholder="Enter administrator username" 
-                  className={styles.authInput} 
-                  value={username}
-                  onChange={e => {
-                    setUsername(e.target.value);
-                    if (errorMsg) setErrorMsg('');
-                  }}
+                  type="text"
                   required
-                  autoFocus
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Enter administrator identifier"
+                  className={styles.authInput}
+                  disabled={isSubmitting}
                 />
-                <User size={16} className={styles.authInputIcon} />
               </div>
             </div>
 
             {/* Password Input */}
             <div className={styles.authFormGroup}>
               <label className={styles.authLabel} htmlFor="admin-password">
-                Master Security Passphrase
+                Cryptographic Key
               </label>
               <div className={styles.authInputWrap}>
-                <input 
+                <input
                   id="admin-password"
-                  type={showPassword ? "text" : "password"} 
-                  placeholder="Enter executive passphrase" 
-                  className={styles.authInput} 
-                  value={password}
-                  onChange={e => {
-                    setPassword(e.target.value);
-                    if (errorMsg) setErrorMsg('');
-                  }}
+                  type={showPassword ? 'text' : 'password'}
                   required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter secret passkey"
+                  className={styles.authInput}
+                  disabled={isSubmitting}
                 />
-                <Lock size={16} className={styles.authInputIcon} />
-                <button 
-                  type="button" 
-                  className={styles.authEyeBtn}
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  tabIndex={-1}
-                >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
               </div>
             </div>
 
@@ -168,7 +170,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </button>
           </form>
 
-          {/* Secure Trust Footer (Zero Leaked Credentials) */}
+          {/* Secure Trust Footer */}
           <div className={styles.authFooterMeta}>
             <div className={styles.authTrustRow}>
               <Lock size={12} color="#64748b" />
@@ -190,89 +192,421 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const localeMatch = pathname.match(/^\/(en|ar)(\/|$)/);
   const localePrefix = localeMatch ? `/${localeMatch[1]}` : '';
 
-  const navItems = [
-    { name: 'Homepage CMS', path: `${localePrefix}/admin`, icon: LayoutDashboard },
-    { name: 'All Pages Content', path: `${localePrefix}/admin/pages`, icon: FileText },
-    { name: 'Per-Page SEO Engine', path: `${localePrefix}/admin/seo`, icon: Search },
-    { name: 'Incoming Leads', path: `${localePrefix}/admin/leads`, icon: Users },
-    { name: 'Supabase Data Matrix', path: `${localePrefix}/admin/notes`, icon: Database },
-  ];
+  const isDashboardActive = pathname === `${localePrefix}/admin` || pathname === `/admin`;
+  const isPagesActive = pathname.startsWith(`${localePrefix}/admin/pages`) || pathname.startsWith(`/admin/pages`);
+  const isServicesActive = pathname.startsWith(`${localePrefix}/admin/services`) || pathname.startsWith(`/admin/services`);
+  const isLeadsActive = pathname.startsWith(`${localePrefix}/admin/leads`) || pathname.startsWith(`/admin/leads`);
+  const isSeoActive = pathname.startsWith(`${localePrefix}/admin/seo`) || pathname.startsWith(`/admin/seo`);
 
   return (
-    <div className={styles.adminContainer}>
-      <aside className={styles.sidebar}>
-        <div className={styles.brand}>
-          <div className={styles.brandLogoRow}>
-            <div className={styles.brandLogoBadge}>Z</div>
-            <h2>ZAVIROQ</h2>
-          </div>
-          <div className={styles.brandMeta}>
-            <span className={styles.brandBadge}>Executive Core</span>
-            <span style={{ fontSize: '0.72rem', color: '#64748b' }}>v2.6 Enterprise</span>
-          </div>
+    <div className={styles.saasAdminRoot}>
+      {/* ── Left Sidebar (Exact Design Setup) ── */}
+      <aside className={`${styles.saasSidebar} ${sidebarOpen ? styles.saasSidebarOpen : ''}`}>
+        {/* Brand Header */}
+        <div className={styles.saasBrand}>
+          <div className={styles.saasBrandLogo}>Z</div>
+          <h2 className={styles.saasBrandName}>Zaviroq CMS</h2>
         </div>
 
-        {/* Operator Profile Card */}
-        <div className={styles.operatorProfileCard}>
-          <div className={styles.operatorAvatar}>
-            {adminUser.slice(0, 2).toUpperCase()}
-          </div>
-          <div className={styles.operatorInfo}>
-            <span className={styles.operatorName}>
-              {adminUser}
-              <span className={styles.statusDotPulse} style={{ width: '6px', height: '6px' }} />
-            </span>
-            <span className={styles.operatorRole}>Executive SuperAdmin</span>
-          </div>
-        </div>
-
-        <div className={styles.dbStatusPill}>
-          <span className={styles.statusDotPulse}></span>
-          <span>Supabase Postgres Live</span>
-        </div>
-
-        <nav className={styles.navLinks}>
-          {navItems.map(item => {
-            const Icon = item.icon;
-            const isActive = pathname === item.path || (item.path.endsWith('/admin') && pathname === `${localePrefix}/admin`);
-            return (
-              <Link 
-                key={item.name} 
-                href={item.path} 
-                className={`${styles.navItem} ${isActive ? styles.navActive : ''}`}
-              >
-                <div className={styles.navItemLeft}>
-                  <span className={styles.iconWrap}><Icon size={18} /></span>
-                  <span>{item.name}</span>
-                </div>
-                {isActive && <ChevronRight size={16} />}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className={styles.sidebarFooter}>
-          <a 
-            href="/" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className={styles.viewSiteBtn}
-            title="Open Live Public Site in New Tab"
+        {/* Navigation Groups */}
+        <div className={styles.saasNavGroup}>
+          {/* 1. Dashboard */}
+          <Link 
+            href={`${localePrefix}/admin`}
+            className={`${styles.saasNavItem} ${isDashboardActive ? styles.saasNavItemActive : ''}`}
+            onClick={() => setSidebarOpen(false)}
           >
-            <Rocket size={15} color="#4f46e5" />
-            <span>Live Website</span>
-            <ExternalLink size={13} style={{ marginLeft: 'auto', color: '#94a3b8' }} />
-          </a>
-          <button className={styles.logoutBtn} onClick={handleLogout}>
-            <LogOut size={14} />
-            <span>Terminate Session</span>
-          </button>
+            <div className={styles.saasNavLeft}>
+              <span className={styles.saasNavIcon}><Home size={18} /></span>
+              <span>Dashboard</span>
+            </div>
+          </Link>
+
+          {/* 2. Pages (with submenu) */}
+          <div>
+            <div 
+              className={`${styles.saasNavItem} ${isPagesActive ? styles.saasNavItemActive : ''}`}
+              onClick={() => setPagesSubmenuOpen(!pagesSubmenuOpen)}
+            >
+              <div className={styles.saasNavLeft}>
+                <span className={styles.saasNavIcon}><FileText size={18} /></span>
+                <span>Pages</span>
+              </div>
+              <ChevronDown 
+                size={16} 
+                style={{ 
+                  transform: pagesSubmenuOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.2s ease',
+                  opacity: 0.7 
+                }} 
+              />
+            </div>
+            {pagesSubmenuOpen && (
+              <div className={styles.saasSubNav}>
+                <Link 
+                  href={`${localePrefix}/admin/pages`}
+                  className={`${styles.saasSubNavItem} ${pathname === `${localePrefix}/admin/pages` ? styles.saasSubNavActive : ''}`}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• All Pages</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/pages?action=new`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• Add New Page</span>
+                </Link>
+              </div>
+            )}
+          </div>
+
+          {/* 3. Blog */}
+          <div>
+            <div 
+              className={styles.saasNavItem}
+              onClick={() => setBlogSubmenuOpen(!blogSubmenuOpen)}
+            >
+              <div className={styles.saasNavLeft}>
+                <span className={styles.saasNavIcon}><FileEdit size={18} /></span>
+                <span>Blog</span>
+              </div>
+              <ChevronDown 
+                size={16} 
+                style={{ 
+                  transform: blogSubmenuOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.2s ease',
+                  opacity: 0.7 
+                }} 
+              />
+            </div>
+            {blogSubmenuOpen && (
+              <div className={styles.saasSubNav}>
+                <Link 
+                  href={`${localePrefix}/admin/pages?tab=blog`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• All Posts</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/pages?tab=blog&action=new`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• Write Post</span>
+                </Link>
+              </div>
+            )}
+          </div>
+
+          {/* 4. Portfolio */}
+          <Link 
+            href={`${localePrefix}/admin/pages?page=portfolio`}
+            className={`${styles.saasNavItem} ${pathname.includes('portfolio') ? styles.saasNavItemActive : ''}`}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <div className={styles.saasNavLeft}>
+              <span className={styles.saasNavIcon}><Briefcase size={18} /></span>
+              <span>Portfolio</span>
+            </div>
+          </Link>
+
+          {/* 5. Services */}
+          <div>
+            <div 
+              className={`${styles.saasNavItem} ${isServicesActive ? styles.saasNavItemActive : ''}`}
+              onClick={() => setServicesSubmenuOpen(!servicesSubmenuOpen)}
+            >
+              <div className={styles.saasNavLeft}>
+                <span className={styles.saasNavIcon}><Layers size={18} /></span>
+                <span>Services</span>
+              </div>
+              <ChevronDown 
+                size={16} 
+                style={{ 
+                  transform: servicesSubmenuOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.2s ease',
+                  opacity: 0.7 
+                }} 
+              />
+            </div>
+            {servicesSubmenuOpen && (
+              <div className={styles.saasSubNav}>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=all`}
+                  className={`${styles.saasSubNavItem} ${pathname === `${localePrefix}/admin/services` ? styles.saasSubNavActive : ''}`}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• All Services (76)</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=master`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• 👑 12 Master Hubs</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=digital-marketing`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• 📢 Digital Marketing (5)</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=seo`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• 🔍 SEO Services (8)</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=paid-advertising`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• 🎯 Google &amp; Paid Ads (6)</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=social-media-marketing`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• 📱 Social Media (6)</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=website-design`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• 🎨 Website Design (5)</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=website-development`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• 💻 Web Development (7)</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=ecommerce-development`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• 🛍️ E-Commerce (4)</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=branding`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• 🏷️ Branding &amp; Creative (7)</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=video-production`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• 🎬 Video Production (5)</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=email-marketing`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• ✉️ Email Marketing (4)</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=ai-automation`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• 🤖 AI Automation (4)</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?group=business-software`}
+                  className={styles.saasSubNavItem}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• 💼 Business Software (3)</span>
+                </Link>
+                <Link 
+                  href={`${localePrefix}/admin/services?action=new`}
+                  className={styles.saasSubNavItem}
+                  style={{ color: '#6938ef', fontWeight: 700 }}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>+ Add New Service</span>
+                </Link>
+              </div>
+            )}
+          </div>
+
+          {/* 6. Enquiries */}
+          <Link 
+            href={`${localePrefix}/admin/leads`}
+            className={`${styles.saasNavItem} ${isLeadsActive ? styles.saasNavItemActive : ''}`}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <div className={styles.saasNavLeft}>
+              <span className={styles.saasNavIcon}><Mail size={18} /></span>
+              <span>Enquiries</span>
+            </div>
+            <span className={styles.saasBadgePill}>12</span>
+          </Link>
+
+          {/* 7. Media Library */}
+          <Link 
+            href={`${localePrefix}/admin/pages?tab=images`}
+            className={styles.saasNavItem}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <div className={styles.saasNavLeft}>
+              <span className={styles.saasNavIcon}><UploadCloud size={18} /></span>
+              <span>Media Library</span>
+            </div>
+          </Link>
+
+          {/* 8. Settings */}
+          <div>
+            <div 
+              className={`${styles.saasNavItem} ${isSeoActive ? styles.saasNavItemActive : ''}`}
+              onClick={() => setSettingsSubmenuOpen(!settingsSubmenuOpen)}
+            >
+              <div className={styles.saasNavLeft}>
+                <span className={styles.saasNavIcon}><Settings size={18} /></span>
+                <span>Settings</span>
+              </div>
+              <ChevronDown 
+                size={16} 
+                style={{ 
+                  transform: settingsSubmenuOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.2s ease',
+                  opacity: 0.7 
+                }} 
+              />
+            </div>
+            {settingsSubmenuOpen && (
+              <div className={styles.saasSubNav}>
+                <Link 
+                  href={`${localePrefix}/admin/seo`}
+                  className={`${styles.saasSubNavItem} ${isSeoActive ? styles.saasSubNavActive : ''}`}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span>• Per-Page SEO</span>
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Bottom Promo Card (Isometric Cube Graphic) */}
+        <div className={styles.saasPromoCard}>
+          <div className={styles.saasPromoCube}>
+            <Box size={20} />
+          </div>
+          <h4 className={styles.saasPromoTitle}>Website CMS</h4>
+          <p className={styles.saasPromoDesc}>Manage your website content, pages, and more in one place.</p>
         </div>
       </aside>
 
-      <main className={styles.contentArea}>
-        {children}
-      </main>
+      {/* ── Main Work Area ── */}
+      <div className={styles.saasMainArea}>
+        {/* SaaS Sticky Topbar */}
+        <header className={styles.saasTopbar}>
+          <div className={styles.saasTopbarLeft}>
+            <button 
+              type="button" 
+              className={styles.saasMenuBtn} 
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              title="Toggle Sidebar"
+            >
+              <Menu size={18} />
+            </button>
+
+            <div className={styles.saasSearchBox}>
+              <Search size={16} color="#94a3b8" />
+              <input 
+                type="text" 
+                placeholder="Search anything..." 
+                className={styles.saasSearchInput} 
+              />
+              <kbd className={styles.saasSearchKbd}>⌘ K</kbd>
+            </div>
+          </div>
+
+          <div className={styles.saasTopbarRight}>
+            <button type="button" className={styles.saasNotifBtn} title="Notifications">
+              <Bell size={18} />
+              <span className={styles.saasNotifDot} />
+            </button>
+
+            <div 
+              ref={dropdownRef}
+              className={styles.saasProfileWrap} 
+              onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+            >
+              <div className={styles.saasProfileAvatar}>A</div>
+              <div className={styles.saasProfileInfo}>
+                <span className={styles.saasProfileName}>{adminUser}</span>
+                <span className={styles.saasProfileRole}>Super Admin</span>
+              </div>
+              <ChevronDown size={14} color="#64748b" />
+
+              {profileDropdownOpen && (
+                <div className={styles.saasDropdownMenu}>
+                  <a 
+                    href="/" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className={styles.saasDropdownItem}
+                  >
+                    <ExternalLink size={15} color="#6938ef" />
+                    <span>View Public Website</span>
+                  </a>
+                  <Link 
+                    href={`${localePrefix}/admin/pages`} 
+                    className={styles.saasDropdownItem}
+                  >
+                    <FileText size={15} color="#6938ef" />
+                    <span>All Pages CMS</span>
+                  </Link>
+                  <Link 
+                    href={`${localePrefix}/admin/services`} 
+                    className={styles.saasDropdownItem}
+                  >
+                    <Layers size={15} color="#6938ef" />
+                    <span>Services Manager</span>
+                  </Link>
+                  <Link 
+                    href={`${localePrefix}/admin/seo`} 
+                    className={styles.saasDropdownItem}
+                  >
+                    <Settings size={15} color="#6938ef" />
+                    <span>Per-Page SEO</span>
+                  </Link>
+                  <div style={{ height: '1px', background: '#f1f5f9', margin: '4px 0' }} />
+                  <button 
+                    type="button" 
+                    className={styles.saasDropdownItem} 
+                    onClick={handleLogout}
+                    style={{ color: '#ef4444' }}
+                  >
+                    <LogOut size={15} />
+                    <span>Terminate Session</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </header>
+
+        {/* Content Container */}
+        <div className={styles.saasContentContainer}>
+          {children}
+        </div>
+      </div>
     </div>
   );
 }

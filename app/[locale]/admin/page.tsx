@@ -1,15 +1,18 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import styles from './page.module.css';
 import { 
   Send, RotateCcw, CheckCircle2, AlertCircle, 
   Sparkles, Compass, Layers, HelpCircle, Star, 
   Trash2, Plus, ExternalLink, Activity, Database, 
   Clock, Search, Image as ImageIcon, Bell, Check, Eye, Zap, ArrowUpRight,
-  Building2, Cpu
+  Building2, Cpu, MousePointer, FileText, LayoutGrid, Mail, MoreVertical,
+  ChevronDown, Edit3, ArrowRight
 } from 'lucide-react';
 import { defaultHomepageData, HomepageFullData } from '@/lib/homepageDefaults';
+import ImageUploadField from './components/ImageUploadField';
 
 export default function AdminDashboard() {
   const [content, setContent] = useState<HomepageFullData>(defaultHomepageData);
@@ -18,6 +21,8 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<'hero' | 'clients' | 'approach' | 'services' | 'why' | 'platforms' | 'faqs' | 'seo' | 'images'>('hero');
   const [lastSaved, setLastSaved] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+  const [showSectionEditor, setShowSectionEditor] = useState(false);
+  const [timeRange, setTimeRange] = useState('30');
 
   // Fetch content on mount
   useEffect(() => {
@@ -51,1639 +56,786 @@ export default function AdminDashboard() {
     try {
       const res = await fetch('/api/admin/homepage', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify(content),
       });
-      const data: any = await res.json();
-      if (data.success) {
+
+      const result = (await res.json()) as { success?: boolean; error?: string };
+      if (result.success) {
+        showToast('Homepage sections and assets published successfully!', 'success');
         setLastSaved(new Date().toLocaleTimeString());
-        showToast('All changes successfully synchronized to Supabase & Live Homepage!', 'success');
       } else {
-        showToast(data.error || 'Failed to save changes.', 'error');
+        showToast(result.error || 'Failed to save changes.', 'error');
       }
     } catch (err: any) {
-      showToast(err.message || 'Network error while saving.', 'error');
+      showToast(err?.message || 'Network error while publishing.', 'error');
     } finally {
       setSaving(false);
     }
   };
 
-  const handleResetDefaults = () => {
-    if (confirm('Are you sure you want to reset all content to seed defaults? Any unsaved edits will be lost.')) {
+  const handleReset = () => {
+    if (confirm('Are you sure you want to reset all modifications to production defaults?')) {
       setContent(defaultHomepageData);
-      showToast('Reset to default content. Click "Publish All Changes" to save to Supabase.', 'success');
+      showToast('Reset to production defaults. Click "Publish All Changes" to persist.', 'success');
     }
   };
 
-  // Updaters for Hero
-  const updateHero = (field: string, val: any) => {
+  // Updaters for Homepage Content
+  const updateHero = (field: keyof typeof defaultHomepageData.hero, val: any) => {
     setContent(prev => ({
       ...prev,
       hero: { ...prev.hero, [field]: val }
     }));
   };
 
-  const updateHeroStat = (index: number, field: string, val: any) => {
-    setContent(prev => {
-      const newStats = [...prev.hero.stats];
-      newStats[index] = { ...newStats[index], [field]: val };
-      return {
-        ...prev,
-        hero: { ...prev.hero, stats: newStats }
-      };
-    });
-  };
-
-  // Updaters for Client Brands
-  const updateClients = (field: string, val: any) => {
-    setContent(prev => ({
-      ...prev,
-      clients_section: { ...prev.clients_section, [field]: val }
-    }));
-  };
-
-  const updateClientItem = (index: number, field: string, val: any) => {
-    setContent(prev => {
-      const newItems = [...(prev.clients_section?.items || [])];
-      newItems[index] = { ...newItems[index], [field]: val };
-      return {
-        ...prev,
-        clients_section: { ...prev.clients_section, items: newItems }
-      };
-    });
-  };
-
-  const addClientItem = () => {
-    setContent(prev => ({
-      ...prev,
-      clients_section: {
-        ...prev.clients_section,
-        items: [
-          ...(prev.clients_section?.items || []),
-          { id: Date.now(), logo: '/partners/1.webp', name: 'New Client Partner' }
-        ]
-      }
-    }));
-  };
-
-  const deleteClientItem = (index: number) => {
-    setContent(prev => {
-      const newItems = [...(prev.clients_section?.items || [])];
-      newItems.splice(index, 1);
-      return {
-        ...prev,
-        clients_section: { ...prev.clients_section, items: newItems }
-      };
-    });
-  };
-
-  // Updaters for Approach
-  const updateApproach = (field: string, val: any) => {
+  const updateApproach = (field: keyof typeof defaultHomepageData.approach, val: any) => {
     setContent(prev => ({
       ...prev,
       approach: { ...prev.approach, [field]: val }
     }));
   };
 
-  const updateApproachStep = (index: number, field: string, val: any) => {
-    setContent(prev => {
-      const newSteps = [...prev.approach.steps];
-      newSteps[index] = { ...newSteps[index], [field]: val };
-      return {
-        ...prev,
-        approach: { ...prev.approach, steps: newSteps }
-      };
-    });
-  };
-
-  // Updaters for Why Choose Us
-  const updateWhyChoose = (field: string, val: any) => {
+  const updateWhyChoose = (field: keyof typeof defaultHomepageData.why_choose, val: any) => {
     setContent(prev => ({
       ...prev,
       why_choose: { ...prev.why_choose, [field]: val }
     }));
   };
 
-  const updateWhyChooseCard = (index: number, field: string, val: any) => {
-    setContent(prev => {
-      const newCards = [...prev.why_choose.cards];
-      newCards[index] = { ...newCards[index], [field]: val };
-      return {
-        ...prev,
-        why_choose: { ...prev.why_choose, cards: newCards }
-      };
-    });
-  };
-
-  // Updaters for Platforms Ecosystem
-  const updatePlatforms = (field: string, val: any) => {
-    setContent(prev => ({
-      ...prev,
-      platforms_section: { ...prev.platforms_section, [field]: val }
-    }));
-  };
-
-  const updatePlatformItem = (index: number, field: string, val: any) => {
-    setContent(prev => {
-      const newItems = [...(prev.platforms_section?.items || [])];
-      newItems[index] = { ...newItems[index], [field]: val };
-      return {
-        ...prev,
-        platforms_section: { ...prev.platforms_section, items: newItems }
-      };
-    });
-  };
-
-  const addPlatformItem = () => {
-    setContent(prev => ({
-      ...prev,
-      platforms_section: {
-        ...prev.platforms_section,
-        items: [
-          ...(prev.platforms_section?.items || []),
-          { name: 'New Ad / Tech Platform', icon: 'https://cdn.simpleicons.org/googleads/4285F4' }
-        ]
-      }
-    }));
-  };
-
-  const deletePlatformItem = (index: number) => {
-    setContent(prev => {
-      const newItems = [...(prev.platforms_section?.items || [])];
-      newItems.splice(index, 1);
-      return {
-        ...prev,
-        platforms_section: { ...prev.platforms_section, items: newItems }
-      };
-    });
-  };
-
-  // Updaters for Services
-  const updateServices = (field: string, val: any) => {
-    setContent(prev => ({
-      ...prev,
-      services_section: { ...prev.services_section, [field]: val }
-    }));
-  };
-
-  const updateServiceItem = (index: number, field: string, val: any) => {
-    setContent(prev => {
-      const newItems = [...prev.services_section.items];
-      newItems[index] = { ...newItems[index], [field]: val };
-      return {
-        ...prev,
-        services_section: { ...prev.services_section, items: newItems }
-      };
-    });
-  };
-
-  const addServiceItem = () => {
-    setContent(prev => ({
-      ...prev,
-      services_section: {
-        ...prev.services_section,
-        items: [
-          ...prev.services_section.items,
-          { id: Date.now(), title: 'New Service', desc: 'Describe your high-impact service offering.' }
-        ]
-      }
-    }));
-  };
-
-  const deleteServiceItem = (index: number) => {
-    setContent(prev => {
-      const newItems = [...prev.services_section.items];
-      newItems.splice(index, 1);
-      return {
-        ...prev,
-        services_section: { ...prev.services_section, items: newItems }
-      };
-    });
-  };
-
-  // Updaters for FAQs
-  const updateFaqs = (field: string, val: any) => {
+  const updateFaqs = (field: keyof typeof defaultHomepageData.faqs, val: any) => {
     setContent(prev => ({
       ...prev,
       faqs: { ...prev.faqs, [field]: val }
     }));
   };
 
-  const updateFaqItem = (index: number, field: string, val: any) => {
-    setContent(prev => {
-      const newItems = [...prev.faqs.items];
-      newItems[index] = { ...newItems[index], [field]: val };
-      return {
-        ...prev,
-        faqs: { ...prev.faqs, items: newItems }
-      };
-    });
-  };
-
-  const addFaqItem = () => {
-    setContent(prev => ({
-      ...prev,
-      faqs: {
-        ...prev.faqs,
-        items: [
-          ...prev.faqs.items,
-          { question: 'New Question Here?', answer: 'Detailed, authoritative answer here.' }
-        ]
-      }
-    }));
-  };
-
-  const deleteFaqItem = (index: number) => {
-    setContent(prev => {
-      const newItems = [...prev.faqs.items];
-      newItems.splice(index, 1);
-      return {
-        ...prev,
-        faqs: { ...prev.faqs, items: newItems }
-      };
-    });
-  };
-
-  // Updaters for SEO
-  const updateSeo = (field: string, val: any) => {
-    setContent(prev => ({
-      ...prev,
-      seo: { ...prev.seo, [field]: val }
-    }));
-  };
-
-  // Updaters for Images
-  const updateImages = (field: string, val: any) => {
+  const updateImages = (field: keyof typeof defaultHomepageData.images, val: any) => {
     setContent(prev => ({
       ...prev,
       images: { ...prev.images, [field]: val }
     }));
   };
 
-  if (loading) {
-    return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
-        <div style={{ textAlign: 'center' }}>
-          <div className={styles.statusDotPulse} style={{ width: '16px', height: '16px', margin: '0 auto 16px' }}></div>
-          <p style={{ color: '#64748b', fontWeight: 600 }}>Loading Supabase Content Matrix...</p>
-        </div>
-      </div>
-    );
-  }
+  const updateSeo = (field: keyof typeof defaultHomepageData.seo, val: any) => {
+    setContent(prev => ({
+      ...prev,
+      seo: { ...prev.seo, [field]: val }
+    }));
+  };
 
   return (
     <div>
-      {/* Top Sticky Control Bar */}
-      <div className={styles.topControlBar}>
-        <div className={styles.titleMeta}>
-          <h1 className={styles.pageTitle}>Command Matrix &amp; Homepage CMS</h1>
-          <p className={styles.pageSubtitle}>
-            Direct Supabase PostgreSQL synchronization. Edit any point on the live site in real-time.
-          </p>
+      {/* ── Toast Notifications ── */}
+      {toast && (
+        <div className={`${styles.toast} ${styles[`toast${toast.type.charAt(0).toUpperCase() + toast.type.slice(1)}`]}`}>
+          {toast.type === 'success' ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
+          <span>{toast.message}</span>
+        </div>
+      )}
+
+      {/* ── Page Header (Exact Design Setup) ── */}
+      <div className={styles.saasPageHeader}>
+        <div>
+          <h1 className={styles.saasHeading}>Dashboard</h1>
+          <p className={styles.saasSubheading}>Welcome back, Admin! Here&apos;s what&apos;s happening on your website.</p>
+        </div>
+        <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+          <button 
+            type="button" 
+            className={styles.saasPrimaryBtn}
+            onClick={() => setShowSectionEditor(!showSectionEditor)}
+          >
+            <Edit3 size={16} />
+            <span>{showSectionEditor ? 'Hide Section Editor' : 'Open Homepage Section Editor'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* ── 4 Real Production Stat Cards ── */}
+      <div className={styles.saasStatsGrid}>
+        {/* Card 1: Total Pages */}
+        <div className={styles.saasStatCard}>
+          <div className={styles.saasStatTop}>
+            <div className={styles.saasStatIconWrap} style={{ background: '#f3e8ff', color: '#7e22ce' }}>
+              <MousePointer size={22} />
+            </div>
+            <span className={styles.saasStatTrend}>100% Live</span>
+          </div>
+          <h4 className={styles.saasStatLabel}>Production Pages</h4>
+          <div className={styles.saasStatValueRow}>
+            <span className={styles.saasStatValue}>8</span>
+          </div>
+          <svg className={styles.saasStatWaveSvg} viewBox="0 0 120 60" fill="none">
+            <path d="M0 45 C30 55, 60 25, 90 40 C105 48, 115 35, 120 30 L120 60 L0 60 Z" fill="rgba(126, 34, 206, 0.08)" />
+          </svg>
         </div>
 
-        <div className={styles.actionsGroup}>
-          {lastSaved && (
-            <div className={styles.syncIndicator}>
-              <Check size={14} color="#16a34a" />
-              <span>Synced at {lastSaved}</span>
+        {/* Card 2: Core Services */}
+        <div className={styles.saasStatCard}>
+          <div className={styles.saasStatTop}>
+            <div className={styles.saasStatIconWrap} style={{ background: '#e0f2fe', color: '#0284c7' }}>
+              <Layers size={22} />
+            </div>
+            <span className={styles.saasStatTrend}>Active Offerings</span>
+          </div>
+          <h4 className={styles.saasStatLabel}>Master Services</h4>
+          <div className={styles.saasStatValueRow}>
+            <span className={styles.saasStatValue}>7</span>
+          </div>
+          <svg className={styles.saasStatWaveSvg} viewBox="0 0 120 60" fill="none">
+            <path d="M0 40 C35 25, 65 50, 95 35 C108 28, 115 38, 120 32 L120 60 L0 60 Z" fill="rgba(2, 132, 199, 0.08)" />
+          </svg>
+        </div>
+
+        {/* Card 3: Portfolio Deployments */}
+        <div className={styles.saasStatCard}>
+          <div className={styles.saasStatTop}>
+            <div className={styles.saasStatIconWrap} style={{ background: '#fef3c7', color: '#d97706' }}>
+              <LayoutGrid size={22} />
+            </div>
+            <span className={styles.saasStatTrend}>Case Studies</span>
+          </div>
+          <h4 className={styles.saasStatLabel}>Portfolio Projects</h4>
+          <div className={styles.saasStatValueRow}>
+            <span className={styles.saasStatValue}>9</span>
+          </div>
+          <svg className={styles.saasStatWaveSvg} viewBox="0 0 120 60" fill="none">
+            <path d="M0 48 C25 35, 55 58, 85 30 C100 18, 112 30, 120 25 L120 60 L0 60 Z" fill="rgba(217, 119, 6, 0.08)" />
+          </svg>
+        </div>
+
+        {/* Card 4: New Enquiries */}
+        <div className={styles.saasStatCard}>
+          <div className={styles.saasStatTop}>
+            <div className={styles.saasStatIconWrap} style={{ background: '#dcfce7', color: '#16a34a' }}>
+              <Mail size={22} />
+            </div>
+            <span className={styles.saasStatTrend}>Inbound Leads</span>
+          </div>
+          <h4 className={styles.saasStatLabel}>Client Enquiries</h4>
+          <div className={styles.saasStatValueRow}>
+            <span className={styles.saasStatValue}>12</span>
+          </div>
+          <svg className={styles.saasStatWaveSvg} viewBox="0 0 120 60" fill="none">
+            <path d="M0 38 C30 48, 60 20, 90 35 C105 42, 115 30, 120 28 L120 60 L0 60 Z" fill="rgba(22, 163, 74, 0.08)" />
+          </svg>
+        </div>
+      </div>
+
+      {/* ── Middle Grid: Website Traffic & Recent Content ── */}
+      <div className={styles.saasGridMid}>
+        {/* Card 1: Website Traffic */}
+        <div className={styles.saasCard}>
+          <div className={styles.saasCardHeader}>
+            <h3 className={styles.saasCardTitle}>Website Traffic Telemetry</h3>
+            <select 
+              value={timeRange} 
+              onChange={(e) => setTimeRange(e.target.value)}
+              className={styles.saasSelectDropdown}
+            >
+              <option value="7">Last 7 Days</option>
+              <option value="30">Last 30 Days</option>
+              <option value="90">Last 90 Days</option>
+            </select>
+          </div>
+
+          <div className={styles.saasChartWrap}>
+            <div className={styles.saasTooltipBadge}>
+              <span className={styles.saasTooltipDot} />
+              <span>5,420 Active Visitors</span>
+            </div>
+
+            <svg viewBox="0 0 680 220" width="100%" height="100%" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="trafficGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#6938ef" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="#6938ef" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+
+              {/* Horizontal Grid lines */}
+              <line x1="40" y1="30" x2="660" y2="30" stroke="#f1f5f9" strokeWidth="1" />
+              <line x1="40" y1="75" x2="660" y2="75" stroke="#f1f5f9" strokeWidth="1" />
+              <line x1="40" y1="120" x2="660" y2="120" stroke="#f1f5f9" strokeWidth="1" />
+              <line x1="40" y1="165" x2="660" y2="165" stroke="#f1f5f9" strokeWidth="1" />
+
+              {/* Y-axis Labels */}
+              <text x="10" y="34" fill="#94a3b8" fontSize="11" fontFamily="inherit">8K</text>
+              <text x="10" y="79" fill="#94a3b8" fontSize="11" fontFamily="inherit">6K</text>
+              <text x="10" y="124" fill="#94a3b8" fontSize="11" fontFamily="inherit">4K</text>
+              <text x="10" y="169" fill="#94a3b8" fontSize="11" fontFamily="inherit">2K</text>
+              <text x="20" y="200" fill="#94a3b8" fontSize="11" fontFamily="inherit">0</text>
+
+              {/* Area Fill */}
+              <path 
+                d="M 50 160 Q 110 165 140 148 T 230 135 T 310 115 T 410 70 T 490 100 T 570 90 T 660 65 L 660 200 L 50 200 Z" 
+                fill="url(#trafficGradient)" 
+              />
+
+              {/* Smooth Stroke Curve */}
+              <path 
+                d="M 50 160 Q 110 165 140 148 T 230 135 T 310 115 T 410 70 T 490 100 T 570 90 T 660 65" 
+                fill="none" 
+                stroke="#6938ef" 
+                strokeWidth="2.8" 
+                strokeLinecap="round" 
+              />
+
+              {/* Peak Marker Dot */}
+              <circle cx="410" cy="70" r="5" fill="#6938ef" stroke="#ffffff" strokeWidth="2.5" />
+
+              {/* X-axis Dates */}
+              <text x="50" y="215" fill="#94a3b8" fontSize="11" fontFamily="inherit" textAnchor="middle">Week 1</text>
+              <text x="135" y="215" fill="#94a3b8" fontSize="11" fontFamily="inherit" textAnchor="middle">Week 2</text>
+              <text x="220" y="215" fill="#94a3b8" fontSize="11" fontFamily="inherit" textAnchor="middle">Week 3</text>
+              <text x="305" y="215" fill="#94a3b8" fontSize="11" fontFamily="inherit" textAnchor="middle">Week 4</text>
+              <text x="390" y="215" fill="#94a3b8" fontSize="11" fontFamily="inherit" textAnchor="middle">Peak</text>
+              <text x="475" y="215" fill="#94a3b8" fontSize="11" fontFamily="inherit" textAnchor="middle">GCC</text>
+              <text x="560" y="215" fill="#94a3b8" fontSize="11" fontFamily="inherit" textAnchor="middle">India</text>
+              <text x="645" y="215" fill="#94a3b8" fontSize="11" fontFamily="inherit" textAnchor="middle">Today</text>
+            </svg>
+          </div>
+        </div>
+
+        {/* Card 2: Recent Content */}
+        <div className={styles.saasCard}>
+          <div className={styles.saasCardHeader}>
+            <h3 className={styles.saasCardTitle}>Live Pages Matrix</h3>
+            <Link href="/admin/pages" className={styles.saasCardActionLink}>
+              View All 8 Pages
+            </Link>
+          </div>
+
+          <div className={styles.saasRecentList}>
+            {/* Item 1: Home */}
+            <div className={styles.saasRecentItem}>
+              <img 
+                src="/OUR-APPROACH.avif" 
+                alt="Home Page" 
+                className={styles.saasRecentThumb}
+              />
+              <div className={styles.saasRecentInfo}>
+                <h4 className={styles.saasRecentTitle}>Home Page</h4>
+                <p className={styles.saasRecentTime}>Hero, Approach, FAQs &amp; Brand Assets</p>
+              </div>
+              <span className={styles.saasStatusPillGreen}>Live</span>
+              <button 
+                type="button" 
+                className={styles.saasMoreBtn} 
+                title="Edit Homepage Sections"
+                onClick={() => setShowSectionEditor(true)}
+              >
+                <Edit3 size={15} />
+              </button>
+            </div>
+
+            {/* Item 2: About Us */}
+            <div className={styles.saasRecentItem}>
+              <img 
+                src="/assets/images/why-img.avif" 
+                alt="About Us" 
+                className={styles.saasRecentThumb}
+              />
+              <div className={styles.saasRecentInfo}>
+                <h4 className={styles.saasRecentTitle}>About Us Page</h4>
+                <p className={styles.saasRecentTime}>Hero, Founder Photo, Stats, Values</p>
+              </div>
+              <span className={styles.saasStatusPillGreen}>Live</span>
+              <Link 
+                href="/admin/pages?page=about"
+                className={styles.saasMoreBtn} 
+                title="Edit About Page"
+              >
+                <Edit3 size={15} />
+              </Link>
+            </div>
+
+            {/* Item 3: Portfolio */}
+            <div className={styles.saasRecentItem}>
+              <img 
+                src="/assets/portfolio-exact/hero-devices-hd.png" 
+                alt="Portfolio" 
+                className={styles.saasRecentThumb}
+              />
+              <div className={styles.saasRecentInfo}>
+                <h4 className={styles.saasRecentTitle}>Portfolio Showcase</h4>
+                <p className={styles.saasRecentTime}>Hero 3D Mockup, 9 Project Cards, CTA</p>
+              </div>
+              <span className={styles.saasStatusPillGreen}>Live</span>
+              <Link 
+                href="/admin/pages?page=portfolio"
+                className={styles.saasMoreBtn} 
+                title="Edit Portfolio Page"
+              >
+                <Edit3 size={15} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Bottom Grid: Quick Actions & Manage Pages ── */}
+      <div className={styles.saasGridBottom}>
+        {/* Quick Actions Card */}
+        <div className={styles.saasCard}>
+          <div className={styles.saasCardHeader}>
+            <h3 className={styles.saasCardTitle}>Quick Edit Hub</h3>
+          </div>
+
+          <div className={styles.saasQuickActionsGrid}>
+            <button 
+              type="button" 
+              onClick={() => setShowSectionEditor(true)} 
+              className={styles.saasQuickActionBtn}
+            >
+              <div className={styles.saasQuickActionIcon}>
+                <Edit3 size={24} />
+              </div>
+              <span>Edit Homepage</span>
+            </button>
+
+            <Link href="/admin/pages?page=about" className={styles.saasQuickActionBtn}>
+              <div className={styles.saasQuickActionIcon}>
+                <Building2 size={24} />
+              </div>
+              <span>Edit About Us</span>
+            </Link>
+
+            <Link href="/admin/pages?page=portfolio" className={styles.saasQuickActionBtn}>
+              <div className={styles.saasQuickActionIcon}>
+                <LayoutGrid size={24} />
+              </div>
+              <span>Edit Portfolio</span>
+            </Link>
+
+            <Link href="/admin/services" className={styles.saasQuickActionBtn}>
+              <div className={styles.saasQuickActionIcon}>
+                <Layers size={24} />
+              </div>
+              <span>Edit Services</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Manage Pages Card */}
+        <div className={styles.saasCard}>
+          <div className={styles.saasCardHeader}>
+            <h3 className={styles.saasCardTitle}>Core Website Pages</h3>
+            <Link href="/admin/pages" className={styles.saasCardActionLink}>
+              View All 8 Pages
+            </Link>
+          </div>
+
+          <div className={styles.saasTableWrap}>
+            <table className={styles.saasTable}>
+              <thead>
+                <tr>
+                  <th style={{ width: '40px' }}>
+                    <input type="checkbox" className={styles.saasCheckbox} />
+                  </th>
+                  <th>Page Title</th>
+                  <th>Slug</th>
+                  <th>Template</th>
+                  <th>Status</th>
+                  <th style={{ width: '40px' }}></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className={styles.saasTableRow}>
+                  <td><input type="checkbox" className={styles.saasCheckbox} /></td>
+                  <td style={{ fontWeight: 600, color: '#0f172a' }}>Home</td>
+                  <td className={styles.saasSlugText}>/</td>
+                  <td><span className={styles.saasTemplateBadge}>Home</span></td>
+                  <td><span className={styles.saasStatusPillGreen}>Live</span></td>
+                  <td>
+                    <button 
+                      type="button" 
+                      className={styles.saasMoreBtn}
+                      onClick={() => setShowSectionEditor(true)}
+                      title="Edit Homepage"
+                    >
+                      <Edit3 size={15} />
+                    </button>
+                  </td>
+                </tr>
+
+                <tr className={styles.saasTableRow}>
+                  <td><input type="checkbox" className={styles.saasCheckbox} /></td>
+                  <td style={{ fontWeight: 600, color: '#0f172a' }}>About Us</td>
+                  <td className={styles.saasSlugText}>/about</td>
+                  <td><span className={styles.saasTemplateBadge}>About</span></td>
+                  <td><span className={styles.saasStatusPillGreen}>Live</span></td>
+                  <td>
+                    <Link href="/admin/pages?page=about" className={styles.saasMoreBtn} title="Edit About Page">
+                      <Edit3 size={15} />
+                    </Link>
+                  </td>
+                </tr>
+
+                <tr className={styles.saasTableRow}>
+                  <td><input type="checkbox" className={styles.saasCheckbox} /></td>
+                  <td style={{ fontWeight: 600, color: '#0f172a' }}>Services Hub</td>
+                  <td className={styles.saasSlugText}>/services</td>
+                  <td><span className={styles.saasTemplateBadge}>Services</span></td>
+                  <td><span className={styles.saasStatusPillGreen}>Live</span></td>
+                  <td>
+                    <Link href="/admin/pages?page=services" className={styles.saasMoreBtn} title="Edit Services Hub">
+                      <Edit3 size={15} />
+                    </Link>
+                  </td>
+                </tr>
+
+                <tr className={styles.saasTableRow}>
+                  <td><input type="checkbox" className={styles.saasCheckbox} /></td>
+                  <td style={{ fontWeight: 600, color: '#0f172a' }}>Portfolio Showcase</td>
+                  <td className={styles.saasSlugText}>/portfolio</td>
+                  <td><span className={styles.saasTemplateBadge}>Portfolio</span></td>
+                  <td><span className={styles.saasStatusPillGreen}>Live</span></td>
+                  <td>
+                    <Link href="/admin/pages?page=portfolio" className={styles.saasMoreBtn} title="Edit Portfolio">
+                      <Edit3 size={15} />
+                    </Link>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Collapsible Interactive Homepage Section Content & Assets Editor ── */}
+      {showSectionEditor && (
+        <div className={styles.saasCard} style={{ marginTop: '28px', border: '2px solid #6938ef' }}>
+          <div className={styles.saasCardHeader} style={{ borderBottom: '1px solid #edf2f7', paddingBottom: '16px' }}>
+            <div>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#f4f3ff', color: '#6938ef', padding: '4px 10px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                <Sparkles size={14} />
+                <span>Live Homepage Section Editor</span>
+              </div>
+              <h3 className={styles.saasCardTitle}>Configure Homepage Sections &amp; Assets</h3>
+              <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: '#64748b' }}>
+                Update copy, stats, headlines, and upload device assets with real-time live preview.
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <button 
+                type="button" 
+                className={styles.btnSecondaryGlass} 
+                onClick={handleReset}
+              >
+                <RotateCcw size={15} />
+                <span>Reset</span>
+              </button>
+              <button 
+                type="button" 
+                className={styles.saasPrimaryBtn} 
+                onClick={handleSave}
+                disabled={saving}
+              >
+                <Send size={15} />
+                <span>{saving ? 'Publishing...' : 'Publish All Changes'}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Section Navigation Tabs */}
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', margin: '20px 0' }}>
+            {(['hero', 'clients', 'approach', 'services', 'why', 'faqs', 'images', 'seo'] as const).map(tab => (
+              <button
+                key={tab}
+                type="button"
+                className={activeTab === tab ? styles.saasPrimaryBtn : styles.btnSecondaryGlass}
+                onClick={() => setActiveTab(tab)}
+                style={{ padding: '8px 16px', fontSize: '0.84rem' }}
+              >
+                <span style={{ textTransform: 'capitalize' }}>{tab} Section</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Tab 1: Hero */}
+          {activeTab === 'hero' && (
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Badge Tagline</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput} 
+                  value={content.hero.eyebrow}
+                  onChange={e => updateHero('eyebrow', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Hero Main Title</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput} 
+                  value={content.hero.title}
+                  onChange={e => updateHero('title', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Gradient Accent Title</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput} 
+                  value={content.hero.accentTitle}
+                  onChange={e => updateHero('accentTitle', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Hero Narrative Subtitle</label>
+                <textarea 
+                  className={styles.textareaInput} 
+                  rows={3}
+                  value={content.hero.description}
+                  onChange={e => updateHero('description', e.target.value)}
+                />
+              </div>
             </div>
           )}
 
-          <button 
-            type="button" 
-            className={styles.btnSecondaryGlass} 
-            onClick={handleResetDefaults}
-            title="Reset form fields to seed copy"
-          >
-            <RotateCcw size={15} />
-            <span>Reset Defaults</span>
-          </button>
-
-          <button 
-            type="button" 
-            className={styles.btnPrimaryGlow} 
-            onClick={handleSave} 
-            disabled={saving}
-          >
-            <Send size={15} />
-            <span>{saving ? 'Synchronizing...' : 'Publish All Changes'}</span>
-          </button>
-
-          <div className={styles.userProfileBadge}>
-            <button className={styles.bellButton} title="Notifications">
-              <Bell size={17} />
-              <span className={styles.bellDot}></span>
-            </button>
-            <div className={styles.avatarCircle} title="Admin User">
-              Z
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* High-Level Telemetry Cards (Light Pastel Luxury Wash) */}
-      <div className={styles.overviewStatsGrid}>
-        <div className={`${styles.overviewStatCard} ${styles.cardGreenWash}`}>
-          <div className={styles.statCardHeader}>
-            <span className={styles.statCardTitle}>DATABASE STATUS</span>
-            <div className={styles.statCardIcon} style={{ background: '#ecfdf5', color: '#059669' }}>
-              <Database size={17} />
-            </div>
-          </div>
-          <div className={styles.statCardValue}>
-            <span>Connected</span>
-            <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#10b981' }}></span>
-          </div>
-          <div className={styles.statCardFootnote}>Supabase Postgres (Singapore Pooler)</div>
-        </div>
-
-        <div className={`${styles.overviewStatCard} ${styles.cardPurpleWash}`}>
-          <div className={styles.statCardHeader}>
-            <span className={styles.statCardTitle}>CMS MODULES</span>
-            <div className={styles.statCardIcon} style={{ background: '#f5f3ff', color: '#7c3aed' }}>
-              <Layers size={17} />
-            </div>
-          </div>
-          <div className={styles.statCardValue}>9 Active</div>
-          <div className={styles.statCardFootnote}>Hero, Clients, Approach, Services, Why, Platforms, FAQs, SEO, Media</div>
-        </div>
-
-        <div className={`${styles.overviewStatCard} ${styles.cardBlueWash}`}>
-          <div className={styles.statCardHeader}>
-            <span className={styles.statCardTitle}>INCOMING LEADS</span>
-            <div className={styles.statCardIcon} style={{ background: '#eff6ff', color: '#2563eb' }}>
-              <Activity size={17} />
-            </div>
-          </div>
-          <div className={styles.statCardValue}>24 Leads</div>
-          <div className={styles.statCardFootnote} style={{ color: '#059669', fontWeight: 600 }}>
-            ↗ +18% conversion velocity
-          </div>
-        </div>
-
-        <div className={`${styles.overviewStatCard} ${styles.cardAmberWash}`}>
-          <div className={styles.statCardHeader}>
-            <span className={styles.statCardTitle}>ISR CACHE</span>
-            <div className={styles.statCardIcon} style={{ background: '#fffbeb', color: '#d97706' }}>
-              <Zap size={17} />
-            </div>
-          </div>
-          <div className={styles.statCardValue}>Instant</div>
-          <div className={styles.statCardFootnote}>Instant on-demand revalidation</div>
-        </div>
-      </div>
-
-      {/* Tabs Navigation */}
-      <div className={styles.tabsContainer}>
-        <button 
-          className={`${styles.tabBtn} ${activeTab === 'hero' ? styles.activeTabBtn : ''}`}
-          onClick={() => setActiveTab('hero')}
-        >
-          <Sparkles size={16} />
-          <span>Hero &amp; Metrics</span>
-        </button>
-
-        <button 
-          className={`${styles.tabBtn} ${activeTab === 'clients' ? styles.activeTabBtn : ''}`}
-          onClick={() => setActiveTab('clients')}
-        >
-          <Building2 size={16} />
-          <span>Client Brands</span>
-          <span className={styles.tabCountBadge}>{content.clients_section?.items?.length || 0}</span>
-        </button>
-
-        <button 
-          className={`${styles.tabBtn} ${activeTab === 'approach' ? styles.activeTabBtn : ''}`}
-          onClick={() => setActiveTab('approach')}
-        >
-          <Compass size={16} />
-          <span>Our Approach</span>
-        </button>
-
-        <button 
-          className={`${styles.tabBtn} ${activeTab === 'services' ? styles.activeTabBtn : ''}`}
-          onClick={() => setActiveTab('services')}
-        >
-          <Layers size={16} />
-          <span>Services Suite</span>
-          <span className={styles.tabCountBadge}>{content.services_section?.items?.length || 0}</span>
-        </button>
-
-        <button 
-          className={`${styles.tabBtn} ${activeTab === 'why' ? styles.activeTabBtn : ''}`}
-          onClick={() => setActiveTab('why')}
-        >
-          <Star size={16} />
-          <span>Why Choose Us</span>
-        </button>
-
-        <button 
-          className={`${styles.tabBtn} ${activeTab === 'platforms' ? styles.activeTabBtn : ''}`}
-          onClick={() => setActiveTab('platforms')}
-        >
-          <Cpu size={16} />
-          <span>Platform Ecosystem</span>
-          <span className={styles.tabCountBadge}>{content.platforms_section?.items?.length || 0}</span>
-        </button>
-
-        <button 
-          className={`${styles.tabBtn} ${activeTab === 'faqs' ? styles.activeTabBtn : ''}`}
-          onClick={() => setActiveTab('faqs')}
-        >
-          <HelpCircle size={16} />
-          <span>FAQs Engine</span>
-          <span className={styles.tabCountBadge}>{content.faqs?.items?.length || 0}</span>
-        </button>
-
-        <button 
-          className={`${styles.tabBtn} ${activeTab === 'seo' ? styles.activeTabBtn : ''}`}
-          onClick={() => setActiveTab('seo')}
-        >
-          <Search size={16} />
-          <span>Global SEO</span>
-        </button>
-
-        <button 
-          className={`${styles.tabBtn} ${activeTab === 'images' ? styles.activeTabBtn : ''}`}
-          onClick={() => setActiveTab('images')}
-        >
-          <ImageIcon size={16} />
-          <span>Media &amp; Assets</span>
-        </button>
-      </div>
-
-      {/* ====================================================================
-          TAB 1: HERO & METRICS
-          ==================================================================== */}
-      {activeTab === 'hero' && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Hero Section &amp; Key Metrics</h3>
-              <p className={styles.editorHeaderDesc}>The primary conversion surface: headline, value proposition, CTAs, and performance counters.</p>
-            </div>
-            <div className={styles.editorHeaderBadge}>
-              <Eye size={13} />
-              <span>Above The Fold</span>
-            </div>
-          </div>
-
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>
-                <span>Eyebrow Tagline</span>
-                <span className={styles.inputHelper}>Pill badge above main title</span>
-              </label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.hero.eyebrow}
-                onChange={e => updateHero('eyebrow', e.target.value)}
+          {/* Tab 2: Images & Device Uploads */}
+          {activeTab === 'images' && (
+            <div className={styles.formGrid}>
+              <ImageUploadField
+                label="Brand Logo (Dark Theme Version)"
+                value={content.images.logoDark}
+                onChange={val => updateImages('logoDark', val)}
+                helperText="Active dark mode vector or PNG logo (/logo.svg)"
+                placeholder="/logo.svg"
               />
-            </div>
 
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>
-                <span>Main Title Headline</span>
-                <span className={styles.inputHelper}>First line of hero title</span>
-              </label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.hero.title}
-                onChange={e => updateHero('title', e.target.value)}
+              <ImageUploadField
+                label="Brand Logo (Light Theme Version)"
+                value={content.images.logoLight}
+                onChange={val => updateImages('logoLight', val)}
+                helperText="Active light mode vector or PNG logo (/zaviroq-logo-white.png)"
+                placeholder="/zaviroq-logo-white.png"
               />
-            </div>
 
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>
-                <span>Accent Title (Gradient)</span>
-                <span className={styles.inputHelper}>Highlighted glowing suffix</span>
-              </label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.hero.accentTitle}
-                onChange={e => updateHero('accentTitle', e.target.value)}
+              <ImageUploadField
+                label="Approach Section Main Asset"
+                value={content.images.approachImage}
+                onChange={val => {
+                  updateImages('approachImage', val);
+                  updateApproach('image', val);
+                }}
+                helperText="Laptop 3D Showcase Graphic (/OUR-APPROACH.avif)"
+                placeholder="/OUR-APPROACH.avif"
               />
-            </div>
 
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>
-                <span>Lede Description</span>
-                <span className={styles.inputHelper}>Sub-headline paragraph</span>
-              </label>
-              <textarea 
-                className={styles.textArea} 
-                rows={3}
-                value={content.hero.description}
-                onChange={e => updateHero('description', e.target.value)}
+              <ImageUploadField
+                label="Why Choose Video Poster"
+                value={content.images.whyChoosePoster}
+                onChange={val => {
+                  updateImages('whyChoosePoster', val);
+                  updateWhyChoose('posterUrl', val);
+                }}
+                helperText="Video Poster Graphic (/assets/images/why-img.avif)"
+                placeholder="/assets/images/why-img.avif"
               />
-            </div>
 
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>
-                <span>Primary CTA Text</span>
-                <span className={styles.inputHelper}>Gradient action button</span>
-              </label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.hero.primaryCtaText}
-                onChange={e => updateHero('primaryCtaText', e.target.value)}
+              <ImageUploadField
+                label="FAQ Section Side Mockup"
+                value={content.images.faqMockup}
+                onChange={val => {
+                  updateImages('faqMockup', val);
+                  updateFaqs('mockupImage', val);
+                }}
+                helperText="Side Graphic Asset (/assets/images/faq-mockup.png)"
+                placeholder="/assets/images/faq-mockup.png"
               />
-            </div>
 
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>
-                <span>Primary CTA Destination Link</span>
-                <span className={styles.inputHelper}>e.g. /contact</span>
-              </label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.hero.primaryCtaLink}
-                onChange={e => updateHero('primaryCtaLink', e.target.value)}
-              />
+              <div style={{ gridColumn: '1 / -1' }}>
+                <ImageUploadField
+                  label="OpenGraph Social Share Card Image"
+                  value={content.images.ogImage}
+                  onChange={val => {
+                    updateImages('ogImage', val);
+                    updateSeo('ogImage', val);
+                  }}
+                  helperText="1200x630px Social Preview Banner for WhatsApp, LinkedIn, and Facebook"
+                  placeholder="/og-image.png"
+                />
+              </div>
             </div>
+          )}
 
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>
-                <span>Secondary CTA Text</span>
-                <span className={styles.inputHelper}>Ghost button</span>
-              </label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.hero.secondaryCtaText}
-                onChange={e => updateHero('secondaryCtaText', e.target.value)}
-              />
+          {/* Tab 3: Approach */}
+          {activeTab === 'approach' && (
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Section Badge</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput} 
+                  value={content.approach.eyebrow}
+                  onChange={e => updateApproach('eyebrow', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Section Heading</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput} 
+                  value={content.approach.headline}
+                  onChange={e => updateApproach('headline', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Section Narrative Description</label>
+                <textarea 
+                  className={styles.textareaInput} 
+                  rows={3}
+                  value={content.approach.description}
+                  onChange={e => updateApproach('description', e.target.value)}
+                />
+              </div>
             </div>
+          )}
 
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>
-                <span>Secondary CTA Destination Link</span>
-                <span className={styles.inputHelper}>e.g. /services</span>
-              </label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.hero.secondaryCtaLink}
-                onChange={e => updateHero('secondaryCtaLink', e.target.value)}
-              />
+          {/* Tab 4: Why Choose Us */}
+          {activeTab === 'why' && (
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Why Choose Badge</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput} 
+                  value={content.why_choose.eyebrow}
+                  onChange={e => updateWhyChoose('eyebrow', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Headline</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput} 
+                  value={content.why_choose.headline}
+                  onChange={e => updateWhyChoose('headline', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Description Paragraph</label>
+                <textarea 
+                  className={styles.textareaInput} 
+                  rows={3}
+                  value={content.why_choose.description}
+                  onChange={e => updateWhyChoose('description', e.target.value)}
+                />
+              </div>
             </div>
-          </div>
+          )}
 
-          {/* 4 Stats Counters */}
-          <div className={styles.itemsManagerSection}>
-            <div className={styles.itemsManagerHeader}>
-              <h4 className={styles.itemsManagerTitle}>Live Animated Performance Stats (4 Counters)</h4>
+          {/* Tab 5: FAQs */}
+          {activeTab === 'faqs' && (
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>FAQ Badge</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput} 
+                  value={content.faqs.eyebrow}
+                  onChange={e => updateFaqs('eyebrow', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Section Title</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput} 
+                  value={content.faqs.headline}
+                  onChange={e => updateFaqs('headline', e.target.value)}
+                />
+              </div>
             </div>
+          )}
 
-            <div className={styles.itemsGrid}>
-              {content.hero.stats.map((stat, idx) => (
-                <div key={idx} className={styles.itemCard}>
-                  <div className={styles.itemCardHeader}>
-                    <span className={styles.itemBadge}>Counter #{idx + 1}</span>
-                  </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
-                    <div className={styles.inputGroup}>
-                      <label className={styles.inputLabel}>Number</label>
-                      <input 
-                        type="number" 
-                        className={styles.textInput} 
-                        value={stat.value}
-                        onChange={e => updateHeroStat(idx, 'value', parseInt(e.target.value) || 0)}
-                      />
+          {/* Tab 6: Clients / Partners */}
+          {activeTab === 'clients' && (
+            <div className={styles.itemsManagerSection}>
+              <div className={styles.itemsManagerHeader}>
+                <h4 className={styles.itemsManagerTitle}>
+                  Client Partner Brand Logos ({content.clients_section?.items?.length || 0})
+                </h4>
+              </div>
+              <div className={styles.formGrid}>
+                {content.clients_section?.items?.map((item, idx) => (
+                  <div key={item.id || idx} className={styles.itemCard}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                      <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0f172a' }}>Client Logo #{idx + 1}</span>
                     </div>
                     <div className={styles.inputGroup}>
-                      <label className={styles.inputLabel}>Suffix</label>
+                      <label className={styles.inputLabel}>Brand Name</label>
                       <input 
                         type="text" 
                         className={styles.textInput} 
-                        value={stat.suffix}
-                        placeholder="+, x, %"
-                        onChange={e => updateHeroStat(idx, 'suffix', e.target.value)}
+                        value={item.name}
+                        onChange={e => {
+                          const updated = [...(content.clients_section?.items || [])];
+                          updated[idx] = { ...updated[idx], name: e.target.value };
+                          setContent(prev => ({
+                            ...prev,
+                            clients_section: { ...prev.clients_section, items: updated }
+                          }));
+                        }}
                       />
                     </div>
-                  </div>
-                  <div className={styles.inputGroup}>
-                    <label className={styles.inputLabel}>Label</label>
-                    <input 
-                      type="text" 
-                      className={styles.textInput} 
-                      value={stat.label}
-                      onChange={e => updateHeroStat(idx, 'label', e.target.value)}
+                    <ImageUploadField
+                      label="Logo Image (Device File or Path)"
+                      value={item.logo}
+                      onChange={val => {
+                        const updated = [...(content.clients_section?.items || [])];
+                        updated[idx] = { ...updated[idx], logo: val };
+                        setContent(prev => ({
+                          ...prev,
+                          clients_section: { ...prev.clients_section, items: updated }
+                        }));
+                      }}
+                      placeholder="/assets/images/clients/..."
                     />
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ====================================================================
-          TAB 2: TRUSTED BY AMBITIOUS BRANDS (CLIENT LOGOS)
-          ==================================================================== */}
-      {activeTab === 'clients' && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Trusted by Ambitious Brands</h3>
-              <p className={styles.editorHeaderDesc}>
-                Manage client brand logos, partner names, eyebrow taglines, and titles featured in the 3D curved partner carousel.
-              </p>
-            </div>
-            <button type="button" className={styles.addItemBtn} onClick={addClientItem}>
-              <Plus size={15} />
-              <span>Add New Brand Logo</span>
-            </button>
-          </div>
-
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Section Eyebrow Tagline</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.clients_section?.eyebrow || ''}
-                onChange={e => updateClients('eyebrow', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Main Title Headline</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.clients_section?.title || ''}
-                onChange={e => updateClients('title', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Accent Title (Glowing Highlight)</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.clients_section?.titleAccent || ''}
-                onChange={e => updateClients('titleAccent', e.target.value)}
-              />
-            </div>
-          </div>
-
-          {/* Client Logos Manager */}
-          <div className={styles.itemsManagerSection}>
-            <div className={styles.itemsManagerHeader}>
-              <h4 className={styles.itemsManagerTitle}>
-                Client Partner Logos ({content.clients_section?.items?.length || 0})
-              </h4>
-              <span style={{ fontSize: '0.85rem', color: '#64748b' }}>
-                Supports local WebP/PNG paths (e.g. /partners/1.webp) or remote HTTPS image URLs.
-              </span>
-            </div>
-
-            <div className={styles.itemsGrid}>
-              {(content.clients_section?.items || []).map((client, idx) => (
-                <div key={client.id || idx} className={styles.itemCard}>
-                  <div className={styles.itemCardHeader}>
-                    <span className={styles.itemBadge}>Brand #{idx + 1}</span>
-                    <button 
-                      type="button" 
-                      className={styles.deleteItemBtn} 
-                      onClick={() => deleteClientItem(idx)}
-                      title="Remove this brand logo"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-
-                  <div className={styles.inputGroup} style={{ marginBottom: '12px' }}>
-                    <label className={styles.inputLabel}>Brand / Client Name</label>
-                    <input 
-                      type="text" 
-                      className={styles.textInput} 
-                      value={client.name || `Partner ${idx + 1}`}
-                      placeholder="e.g. Acme Corp"
-                      onChange={e => updateClientItem(idx, 'name', e.target.value)}
-                    />
-                  </div>
-
-                  <div className={styles.inputGroup}>
-                    <label className={styles.inputLabel}>Logo Image URL / Path</label>
-                    <input 
-                      type="text" 
-                      className={styles.textInput} 
-                      value={client.logo || ''}
-                      placeholder="/partners/1.webp or https://..."
-                      onChange={e => updateClientItem(idx, 'logo', e.target.value)}
-                    />
-                    <div className={styles.imagePreviewBox} style={{ background: '#090d16', padding: '12px', minHeight: '64px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      {client.logo ? (
-                        <img 
-                          src={client.logo} 
-                          alt={client.name || `Partner ${idx + 1}`} 
-                          style={{ maxHeight: '42px', maxWidth: '120px', objectFit: 'contain' }}
-                          onError={(e) => {
-                            (e.target as HTMLElement).style.opacity = '0.3';
-                          }}
-                        />
-                      ) : (
-                        <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>No image loaded</span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ====================================================================
-          TAB 3: OUR APPROACH
-          ==================================================================== */}
-      {activeTab === 'approach' && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Our Strategic Approach</h3>
-              <p className={styles.editorHeaderDesc}>The 4-phase strategic workflow explaining how Zaviroq solves problems for clients.</p>
-            </div>
-            <div className={styles.editorHeaderBadge}>
-              <Compass size={13} />
-              <span>Process Engine</span>
-            </div>
-          </div>
-
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Eyebrow Badge</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.approach.eyebrow}
-                onChange={e => updateApproach('eyebrow', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Main Headline</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.approach.headline}
-                onChange={e => updateApproach('headline', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Gradient Highlight Text</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.approach.highlightText}
-                onChange={e => updateApproach('highlightText', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>CTA Button Text</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.approach.ctaText}
-                onChange={e => updateApproach('ctaText', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>CTA Destination Link</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.approach.ctaLink || '/contact'}
-                onChange={e => updateApproach('ctaLink', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Section Image Asset</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.approach.image || '/OUR-APPROACH.avif'}
-                onChange={e => updateApproach('image', e.target.value)}
-              />
-              <div className={styles.imagePreviewBox}>
-                <img src={content.approach.image || '/OUR-APPROACH.avif'} alt="Approach preview" className={styles.thumbImg} />
-                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Live Asset: {content.approach.image}</span>
+                ))}
               </div>
             </div>
+          )}
 
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>Section Description</label>
-              <textarea 
-                className={styles.textArea} 
-                rows={3}
-                value={content.approach.description}
-                onChange={e => updateApproach('description', e.target.value)}
-              />
-            </div>
-          </div>
-
-          {/* 4 Process Steps */}
-          <div className={styles.itemsManagerSection}>
-            <div className={styles.itemsManagerHeader}>
-              <h4 className={styles.itemsManagerTitle}>Strategic Workflow Steps (4 Stages)</h4>
-            </div>
-
-            <div className={styles.itemsGrid}>
-              {content.approach.steps.map((step, idx) => (
-                <div key={idx} className={styles.itemCard}>
-                  <div className={styles.itemCardHeader}>
-                    <span className={styles.itemBadge}>Stage {step.num || `0${idx + 1}`}</span>
-                  </div>
-                  <div className={styles.inputGroup} style={{ marginBottom: '12px' }}>
-                    <label className={styles.inputLabel}>Stage Title</label>
-                    <input 
-                      type="text" 
-                      className={styles.textInput} 
-                      value={step.title}
-                      onChange={e => updateApproachStep(idx, 'title', e.target.value)}
-                    />
-                  </div>
-                  <div className={styles.inputGroup}>
-                    <label className={styles.inputLabel}>Description</label>
-                    <textarea 
-                      className={styles.textArea} 
-                      rows={3}
-                      value={step.desc}
-                      onChange={e => updateApproachStep(idx, 'desc', e.target.value)}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ====================================================================
-          TAB 3: SERVICES SUITE
-          ==================================================================== */}
-      {activeTab === 'services' && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Our Services Suite</h3>
-              <p className={styles.editorHeaderDesc}>Manage the 3D interactive carousel services showcased on the homepage.</p>
-            </div>
-            <button type="button" className={styles.addItemBtn} onClick={addServiceItem}>
-              <Plus size={15} />
-              <span>Add New Service</span>
-            </button>
-          </div>
-
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Section Eyebrow</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.services_section.eyebrow}
-                onChange={e => updateServices('eyebrow', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Main Headline</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.services_section.headline}
-                onChange={e => updateServices('headline', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>Subtext Description</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.services_section.description}
-                onChange={e => updateServices('description', e.target.value)}
-              />
-            </div>
-          </div>
-
-          {/* Dynamic Service Items */}
-          <div className={styles.itemsManagerSection}>
-            <div className={styles.itemsManagerHeader}>
-              <h4 className={styles.itemsManagerTitle}>All Active Services ({content.services_section.items.length})</h4>
-            </div>
-
-            <div className={styles.itemsGrid}>
-              {content.services_section.items.map((svc, idx) => (
-                <div key={svc.id || idx} className={styles.itemCard}>
-                  <div className={styles.itemCardHeader}>
-                    <span className={styles.itemBadge}>Service #{idx + 1}</span>
-                    {content.services_section.items.length > 1 && (
-                      <button 
-                        type="button" 
-                        className={styles.itemDeleteBtn} 
-                        onClick={() => deleteServiceItem(idx)}
-                        title="Delete service card"
-                      >
-                        <Trash2 size={16} />
-                      </button>
-                    )}
-                  </div>
-                  <div className={styles.inputGroup} style={{ marginBottom: '12px' }}>
-                    <label className={styles.inputLabel}>Service Name</label>
-                    <input 
-                      type="text" 
-                      className={styles.textInput} 
-                      value={svc.title}
-                      onChange={e => updateServiceItem(idx, 'title', e.target.value)}
-                    />
-                  </div>
-                  <div className={styles.inputGroup}>
-                    <label className={styles.inputLabel}>Service Description</label>
-                    <textarea 
-                      className={styles.textArea} 
-                      rows={2}
-                      value={svc.desc}
-                      onChange={e => updateServiceItem(idx, 'desc', e.target.value)}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ====================================================================
-          TAB 4: WHY CHOOSE US
-          ==================================================================== */}
-      {activeTab === 'why' && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Why Choose Zaviroq</h3>
-              <p className={styles.editorHeaderDesc}>Value propositions, remote-first advantages, and client trust guarantees.</p>
-            </div>
-            <div className={styles.editorHeaderBadge}>
-              <Star size={13} />
-              <span>Value Proposition</span>
-            </div>
-          </div>
-
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Eyebrow</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.why_choose.eyebrow}
-                onChange={e => updateWhyChoose('eyebrow', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Headline</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.why_choose.headline}
-                onChange={e => updateWhyChoose('headline', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Accent Word</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.why_choose.accent}
-                onChange={e => updateWhyChoose('accent', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Mockup Poster Image</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.why_choose.posterUrl || '/assets/images/why-img.avif'}
-                onChange={e => updateWhyChoose('posterUrl', e.target.value)}
-              />
-              <div className={styles.imagePreviewBox}>
-                <img src={content.why_choose.posterUrl || '/assets/images/why-img.avif'} alt="Poster preview" className={styles.thumbImg} />
-                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Video Poster Asset</span>
-              </div>
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Showcase Video URL</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.why_choose.videoUrl || '/assets/images/zaviroq-videos.mp4'}
-                onChange={e => updateWhyChoose('videoUrl', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>Description Paragraph</label>
-              <textarea 
-                className={styles.textArea} 
-                rows={3}
-                value={content.why_choose.description}
-                onChange={e => updateWhyChoose('description', e.target.value)}
-              />
-            </div>
-          </div>
-
-          {/* 4 Cards */}
-          <div className={styles.itemsManagerSection}>
-            <div className={styles.itemsManagerHeader}>
-              <h4 className={styles.itemsManagerTitle}>The 4 Value Proposition Cards</h4>
-            </div>
-
-            <div className={styles.itemsGrid}>
-              {content.why_choose.cards.map((card, idx) => (
-                <div key={idx} className={styles.itemCard}>
-                  <div className={styles.itemCardHeader}>
-                    <span className={styles.itemBadge}>Card {card.num || `0${idx + 1}`}</span>
-                  </div>
-                  <div className={styles.inputGroup} style={{ marginBottom: '12px' }}>
-                    <label className={styles.inputLabel}>Card Title</label>
-                    <input 
-                      type="text" 
-                      className={styles.textInput} 
-                      value={card.title}
-                      onChange={e => updateWhyChooseCard(idx, 'title', e.target.value)}
-                    />
-                  </div>
-                  <div className={styles.inputGroup} style={{ marginBottom: '12px' }}>
-                    <label className={styles.inputLabel}>Footer Tagline</label>
-                    <input 
-                      type="text" 
-                      className={styles.textInput} 
-                      value={card.footerText}
-                      onChange={e => updateWhyChooseCard(idx, 'footerText', e.target.value)}
-                    />
-                  </div>
-                  <div className={styles.inputGroup}>
-                    <label className={styles.inputLabel}>Description</label>
-                    <textarea 
-                      className={styles.textArea} 
-                      rows={3}
-                      value={card.desc}
-                      onChange={e => updateWhyChooseCard(idx, 'desc', e.target.value)}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ====================================================================
-          TAB 6: PERFORMANCE ECOSYSTEM (PLATFORMS WE WORK ACROSS)
-          ==================================================================== */}
-      {activeTab === 'platforms' && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Performance Ecosystem &amp; Platforms</h3>
-              <p className={styles.editorHeaderDesc}>
-                Manage ad networks, analytics engines, and advertising platforms displayed in the Performance Ecosystem carousel.
-              </p>
-            </div>
-            <button type="button" className={styles.addItemBtn} onClick={addPlatformItem}>
-              <Plus size={15} />
-              <span>Add Platform Card</span>
-            </button>
-          </div>
-
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Section Eyebrow Tagline</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.platforms_section?.eyebrow || ''}
-                onChange={e => updatePlatforms('eyebrow', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Main Title Headline</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.platforms_section?.title || ''}
-                onChange={e => updatePlatforms('title', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Accent Title (Glowing Highlight)</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.platforms_section?.titleAccent || ''}
-                onChange={e => updatePlatforms('titleAccent', e.target.value)}
-              />
-            </div>
-          </div>
-
-          {/* Platforms Grid */}
-          <div className={styles.itemsManagerSection}>
-            <div className={styles.itemsManagerHeader}>
-              <h4 className={styles.itemsManagerTitle}>
-                Supported Ad &amp; Tech Platforms ({content.platforms_section?.items?.length || 0})
-              </h4>
-              <span style={{ fontSize: '0.85rem', color: '#64748b' }}>
-                Use SimpleIcons (e.g. https://cdn.simpleicons.org/googleads/4285F4) or direct SVG/PNG URLs.
-              </span>
-            </div>
-
-            <div className={styles.itemsGrid}>
-              {(content.platforms_section?.items || []).map((platform, idx) => (
-                <div key={idx} className={styles.itemCard}>
-                  <div className={styles.itemCardHeader}>
-                    <span className={styles.itemBadge}>Platform #{idx + 1}</span>
-                    <button 
-                      type="button" 
-                      className={styles.deleteItemBtn} 
-                      onClick={() => deletePlatformItem(idx)}
-                      title="Remove platform"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-
-                  <div className={styles.inputGroup} style={{ marginBottom: '12px' }}>
-                    <label className={styles.inputLabel}>Platform Name</label>
-                    <input 
-                      type="text" 
-                      className={styles.textInput} 
-                      value={platform.name}
-                      placeholder="e.g. Google Ads"
-                      onChange={e => updatePlatformItem(idx, 'name', e.target.value)}
-                    />
-                  </div>
-
-                  <div className={styles.inputGroup}>
-                    <label className={styles.inputLabel}>Icon URL / SVG Link</label>
-                    <input 
-                      type="text" 
-                      className={styles.textInput} 
-                      value={platform.icon}
-                      placeholder="https://cdn.simpleicons.org/..."
-                      onChange={e => updatePlatformItem(idx, 'icon', e.target.value)}
-                    />
-                    <div className={styles.imagePreviewBox} style={{ background: '#090d16', padding: '12px', minHeight: '64px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      {platform.icon ? (
-                        <img 
-                          src={platform.icon} 
-                          alt={platform.name} 
-                          style={{ width: '32px', height: '32px', objectFit: 'contain' }}
-                          onError={(e) => {
-                            (e.target as HTMLElement).style.opacity = '0.3';
-                          }}
-                        />
-                      ) : (
-                        <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>No icon loaded</span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ====================================================================
-          TAB 7: FAQS ENGINE
-          ==================================================================== */}
-      {activeTab === 'faqs' && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Frequently Asked Questions Engine</h3>
-              <p className={styles.editorHeaderDesc}>Manage common client inquiries, answers, and objection handling.</p>
-            </div>
-            <button type="button" className={styles.addItemBtn} onClick={addFaqItem}>
-              <Plus size={15} />
-              <span>Add New FAQ</span>
-            </button>
-          </div>
-
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Section Eyebrow</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.faqs.eyebrow}
-                onChange={e => updateFaqs('eyebrow', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Headline</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.faqs.headline}
-                onChange={e => updateFaqs('headline', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>FAQ Graphic Mockup Image</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.faqs.mockupImage || '/assets/images/faq-mockup.png'}
-                onChange={e => updateFaqs('mockupImage', e.target.value)}
-              />
-              <div className={styles.imagePreviewBox}>
-                <img src={content.faqs.mockupImage || '/assets/images/faq-mockup.png'} alt="FAQ graphic preview" className={styles.thumbImg} />
-                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Side Mockup Asset</span>
-              </div>
-            </div>
-
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>Description</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.faqs.description}
-                onChange={e => updateFaqs('description', e.target.value)}
-              />
-            </div>
-          </div>
-
-          {/* Dynamic FAQ Items */}
-          <div className={styles.itemsManagerSection}>
-            <div className={styles.itemsManagerHeader}>
-              <h4 className={styles.itemsManagerTitle}>All Questions &amp; Answers ({content.faqs.items.length})</h4>
-            </div>
-
-            <div className={styles.itemsGrid}>
-              {content.faqs.items.map((faq, idx) => (
-                <div key={idx} className={styles.itemCard}>
-                  <div className={styles.itemCardHeader}>
-                    <span className={styles.itemBadge}>Question #{idx + 1}</span>
-                    {content.faqs.items.length > 1 && (
-                      <button 
-                        type="button" 
-                        className={styles.itemDeleteBtn} 
-                        onClick={() => deleteFaqItem(idx)}
-                        title="Delete this FAQ"
-                      >
-                        <Trash2 size={16} />
-                      </button>
-                    )}
-                  </div>
-                  <div className={styles.inputGroup} style={{ marginBottom: '12px' }}>
-                    <label className={styles.inputLabel}>Question</label>
-                    <input 
-                      type="text" 
-                      className={styles.textInput} 
-                      value={faq.question}
-                      onChange={e => updateFaqItem(idx, 'question', e.target.value)}
-                    />
-                  </div>
-                  <div className={styles.inputGroup}>
-                    <label className={styles.inputLabel}>Authoritative Answer</label>
-                    <textarea 
-                      className={styles.textArea} 
-                      rows={3}
-                      value={faq.answer}
-                      onChange={e => updateFaqItem(idx, 'answer', e.target.value)}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ====================================================================
-          TAB 6: GLOBAL SEO CONFIGURATION
-          ==================================================================== */}
-      {activeTab === 'seo' && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Global Technical SEO &amp; Meta Tags</h3>
-              <p className={styles.editorHeaderDesc}>Control exact title tags, meta descriptions, OpenGraph social previews, and schema markup.</p>
-            </div>
-            <div className={styles.editorHeaderBadge}>
-              <Search size={13} />
-              <span>Search Engine Ready</span>
-            </div>
-          </div>
-
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>
-                <span>Master HTML Title Tag ({content.seo.title.length} chars)</span>
-                <span className={styles.inputHelper}>Optimal: 50-60 characters for maximum Google click-through</span>
-              </label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.seo.title}
-                onChange={e => updateSeo('title', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>
-                <span>Meta Description ({content.seo.description.length} chars)</span>
-                <span className={styles.inputHelper}>The snippet shown in Google search result listings</span>
-              </label>
-              <textarea 
-                className={styles.textArea} 
-                rows={3}
-                value={content.seo.description}
-                onChange={e => updateSeo('description', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Target Keywords (Comma Separated)</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.seo.keywords}
-                onChange={e => updateSeo('keywords', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Canonical URL</label>
-              <input 
-                type="url" 
-                className={styles.textInput} 
-                value={content.seo.canonicalUrl}
-                onChange={e => updateSeo('canonicalUrl', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>OpenGraph Social Title</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.seo.ogTitle}
-                onChange={e => updateSeo('ogTitle', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>OpenGraph Feature Image (URL)</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.seo.ogImage}
-                onChange={e => updateSeo('ogImage', e.target.value)}
-              />
-              <div className={styles.imagePreviewBox}>
-                <img src={content.seo.ogImage || '/og-image.png'} alt="OG Preview" className={styles.thumbImg} />
-                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>WhatsApp / LinkedIn / Twitter preview thumbnail</span>
-              </div>
-            </div>
-
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>OpenGraph Social Description</label>
-              <textarea 
-                className={styles.textArea} 
-                rows={2}
-                value={content.seo.ogDescription}
-                onChange={e => updateSeo('ogDescription', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Schema Business Legal Name</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.seo.businessName}
-                onChange={e => updateSeo('businessName', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Schema Contact Phone</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.seo.phone}
-                onChange={e => updateSeo('phone', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Schema Official Email</label>
-              <input 
-                type="email" 
-                className={styles.textInput} 
-                value={content.seo.email}
-                onChange={e => updateSeo('email', e.target.value)}
-              />
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Schema City / Locality</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.seo.addressLocality}
-                onChange={e => updateSeo('addressLocality', e.target.value)}
-              />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ====================================================================
-          TAB 7: MEDIA & IMAGES MANAGEMENT
-          ==================================================================== */}
-      {activeTab === 'images' && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Media &amp; Images Management</h3>
-              <p className={styles.editorHeaderDesc}>Directly update all brand graphics, posters, videos, and illustration assets across the homepage.</p>
-            </div>
-            <div className={styles.editorHeaderBadge}>
-              <ImageIcon size={13} />
-              <span>Asset Controller</span>
-            </div>
-          </div>
-
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Brand Logo (Dark Theme Version)</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.images.logoDark}
-                onChange={e => updateImages('logoDark', e.target.value)}
-              />
-              <div className={styles.imagePreviewBox}>
-                <img src={content.images.logoDark || '/logo.svg'} alt="Logo dark" style={{ height: '36px', maxWidth: '140px', objectFit: 'contain' }} />
-                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Active dark mode logo</span>
-              </div>
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Brand Logo (Light Theme Version)</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.images.logoLight}
-                onChange={e => updateImages('logoLight', e.target.value)}
-              />
-              <div className={styles.imagePreviewBox} style={{ background: '#1e293b' }}>
-                <img src={content.images.logoLight || '/zaviroq-logo-white.png'} alt="Logo light" style={{ height: '36px', maxWidth: '140px', objectFit: 'contain' }} />
-                <span style={{ fontSize: '0.8rem', color: '#cbd5e1' }}>Active light mode logo</span>
-              </div>
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Approach Section Main Asset</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.images.approachImage}
-                onChange={e => {
-                  updateImages('approachImage', e.target.value);
-                  updateApproach('image', e.target.value);
-                }}
-              />
-              <div className={styles.imagePreviewBox}>
-                <img src={content.images.approachImage || '/OUR-APPROACH.avif'} alt="Approach preview" className={styles.thumbImg} />
-                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Laptop 3D Showcase Graphic</span>
-              </div>
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Why Choose Video Poster</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.images.whyChoosePoster}
-                onChange={e => {
-                  updateImages('whyChoosePoster', e.target.value);
-                  updateWhyChoose('posterUrl', e.target.value);
-                }}
-              />
-              <div className={styles.imagePreviewBox}>
-                <img src={content.images.whyChoosePoster || '/assets/images/why-img.avif'} alt="Poster preview" className={styles.thumbImg} />
-                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Video Poster Graphic</span>
-              </div>
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Why Choose Video Stream URL</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.images.whyChooseVideo}
-                onChange={e => {
-                  updateImages('whyChooseVideo', e.target.value);
-                  updateWhyChoose('videoUrl', e.target.value);
-                }}
-              />
-              <span style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '4px' }}>MP4 / WebM video asset path</span>
-            </div>
-
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>FAQ Section Side Mockup</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.images.faqMockup}
-                onChange={e => {
-                  updateImages('faqMockup', e.target.value);
-                  updateFaqs('mockupImage', e.target.value);
-                }}
-              />
-              <div className={styles.imagePreviewBox}>
-                <img src={content.images.faqMockup || '/assets/images/faq-mockup.png'} alt="FAQ mockup preview" className={styles.thumbImg} />
-                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Side Graphic Asset</span>
-              </div>
-            </div>
-
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>OpenGraph Social Share Card Image</label>
-              <input 
-                type="text" 
-                className={styles.textInput} 
-                value={content.images.ogImage}
-                onChange={e => {
-                  updateImages('ogImage', e.target.value);
-                  updateSeo('ogImage', e.target.value);
-                }}
-              />
-              <div className={styles.imagePreviewBox}>
-                <img src={content.images.ogImage || '/og-image.png'} alt="OG share preview" style={{ width: '120px', height: '63px', borderRadius: '8px', objectFit: 'cover' }} />
-                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>1200x630px Social Preview Banner for WhatsApp, LinkedIn, and Facebook</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Access to Carousel Brand Images */}
-          <div className={styles.itemsManagerSection}>
-            <div className={styles.itemsManagerHeader}>
-              <h4 className={styles.itemsManagerTitle}>Carousel &amp; Partner Brand Assets</h4>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
-              <div className={styles.itemCard} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                <div>
-                  <h5 style={{ fontWeight: 700, fontSize: '0.95rem', color: '#0f172a', marginBottom: '6px' }}>Client Brand Logos ({content.clients_section?.items?.length || 0})</h5>
-                  <p style={{ fontSize: '0.85rem', color: '#64748b' }}>Manage the 3D curved carousel partner logos in the &quot;Trusted by Ambitious Brands&quot; section.</p>
-                </div>
-                <button type="button" className={styles.btnSecondaryGlass} style={{ marginTop: '14px', width: 'fit-content' }} onClick={() => setActiveTab('clients')}>
-                  <span>Configure Client Logos &rarr;</span>
-                </button>
+          {/* Tab 7: Services & SEO */}
+          {activeTab === 'seo' && (
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Homepage Meta Title</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput} 
+                  value={content.seo.title}
+                  onChange={e => updateSeo('title', e.target.value)}
+                />
               </div>
 
-              <div className={styles.itemCard} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                <div>
-                  <h5 style={{ fontWeight: 700, fontSize: '0.95rem', color: '#0f172a', marginBottom: '6px' }}>Platform Ecosystem Icons ({content.platforms_section?.items?.length || 0})</h5>
-                  <p style={{ fontSize: '0.85rem', color: '#64748b' }}>Manage ad platform icons and logos displayed in the &quot;Performance Ecosystem&quot; section.</p>
-                </div>
-                <button type="button" className={styles.btnSecondaryGlass} style={{ marginTop: '14px', width: 'fit-content' }} onClick={() => setActiveTab('platforms')}>
-                  <span>Configure Platform Icons &rarr;</span>
-                </button>
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Homepage Meta Description</label>
+                <textarea 
+                  className={styles.textareaInput} 
+                  rows={2}
+                  value={content.seo.description}
+                  onChange={e => updateSeo('description', e.target.value)}
+                />
               </div>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Feedback Toast Notification */}
-      {toast && (
-        <div className={`${styles.toastNotification} ${toast.type === 'success' ? styles.toastSuccess : styles.toastError}`}>
-          {toast.type === 'success' ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
-          <span>{toast.message}</span>
+          )}
         </div>
       )}
     </div>

@@ -145,9 +145,28 @@ const PROJECTS_DATA: ProjectCardItem[] = [
   }
 ];
 
-export default function PortfolioGrid({ locale }: { locale: string }) {
+export default function PortfolioGrid({ locale, initialProjects }: { locale: string; initialProjects?: any[] }) {
   const [activeTab, setActiveTab] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectCardItem | null>(null);
+
+  const projectsToUse = useMemo(() => {
+    if (initialProjects && initialProjects.length > 0) {
+      return initialProjects.map((p: any, idx: number) => ({
+        id: p.id || `project-0${idx + 1}`,
+        projectNum: p.num || `Project 0${idx + 1}`,
+        category: (p.category as any) || 'web',
+        categoryLabel: p.categoryLabel || (p.category === 'uiux' ? 'UI/UX Design' : p.category === 'branding' ? 'Branding' : p.category === 'marketing' ? 'Digital Marketing' : p.category === 'video' ? 'Video & Motion' : 'Web Development'),
+        title: p.title || `Project 0${idx + 1}`,
+        description: p.desc || p.description || '',
+        image: p.img || p.image || `/assets/portfolio-exact/project-0${idx + 1}.png`,
+        clientDomain: p.clientDomain || 'Enterprise Deployment',
+        region: p.region || 'Global',
+        keyMetric: p.keyMetric || '+100% Growth',
+        techStack: p.techStack || ['Next.js 15', 'TypeScript', 'TailwindCSS']
+      }));
+    }
+    return PROJECTS_DATA;
+  }, [initialProjects]);
 
   const filterTabs = [
     { id: 'all', label: 'All Projects', icon: LayoutGrid },
@@ -159,9 +178,9 @@ export default function PortfolioGrid({ locale }: { locale: string }) {
   ];
 
   const filteredProjects = useMemo(() => {
-    if (activeTab === 'all') return PROJECTS_DATA;
-    return PROJECTS_DATA.filter(p => p.category === activeTab);
-  }, [activeTab]);
+    if (activeTab === 'all') return projectsToUse;
+    return projectsToUse.filter(p => p.category === activeTab);
+  }, [activeTab, projectsToUse]);
 
   const openModal = (proj: ProjectCardItem) => {
     setSelectedProject(proj);

@@ -4,7 +4,11 @@ import { ArrowRight, Layers } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import ThinkingSection from '../../components/ThinkingSection';
 import PremiumAbout from '../../components/PremiumAbout';
+import { getPageData } from '@/lib/pagesData';
 import type { Metadata } from 'next';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = 'About Zaviroq | Digital Marketing & Web Development Agency';
@@ -47,6 +51,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
+  const aboutData = getPageData<any>('about', {});
+  const hero = aboutData?.hero || {};
+  const stats = aboutData?.stats || [
+    { value: '360+', label: 'Projects Delivered' },
+    { value: '50+', label: 'Happy Clients' },
+    { value: '3x', label: 'Average Growth' },
+    { value: '100%', label: 'Results Focused' }
+  ];
 
   return (
     <div className={styles.container}>
@@ -54,48 +66,35 @@ export default async function AboutPage({params}: {params: Promise<{locale: stri
       <div className={styles.premiumHero}>
         <div className={styles.heroBgLayer}></div>
 
-
-
-
         <div className={styles.heroLeft}>
           <RevealOnScroll align="flex-start">
 
             <h1 className={styles.heroTitle}>
-              People. Strategy. <span className={styles.heroGradient}>Real Growth.</span>
+              {hero.title || 'People. Strategy.'} <span className={styles.heroGradient}>{hero.accentTitle || 'Real Growth.'}</span>
             </h1>
             <p className={styles.heroSubtitle}>
-              We design, develop and market digital experiences that help businesses grow — in the UAE, Saudi Arabia and India.
+              {hero.description || 'We design, develop and market digital experiences that help businesses grow — in the UAE, Saudi Arabia and India.'}
             </p>
             
             <div className={styles.heroCtas}>
               <Link href="/contact" className={styles.btnWork}>
-                Work With Us <ArrowRight size={18} />
+                {hero.ctaPrimaryText || 'Work With Us'} <ArrowRight size={18} />
               </Link>
               <Link href="/services" className={styles.btnServicesUnique}>
                 <div className={styles.servicesIconWrapper}>
                   <Layers size={18} />
                 </div>
-                <span>Explore Services</span>
+                <span>{hero.ctaSecondaryText || 'Explore Services'}</span>
               </Link>
             </div>
 
             <div className={styles.heroStats}>
-              <div className={styles.statBox}>
-                <div className={styles.statNum}>360+</div>
-                <div className={styles.statLabel}>Projects Delivered</div>
-              </div>
-              <div className={styles.statBox}>
-                <div className={styles.statNum}>50+</div>
-                <div className={styles.statLabel}>Happy Clients</div>
-              </div>
-              <div className={styles.statBox}>
-                <div className={styles.statNum}>3x</div>
-                <div className={styles.statLabel}>Average Growth</div>
-              </div>
-              <div className={styles.statBox}>
-                <div className={styles.statNum}>100%</div>
-                <div className={styles.statLabel}>Results Focused</div>
-              </div>
+              {stats.map((st: any, idx: number) => (
+                <div key={idx} className={styles.statBox}>
+                  <div className={styles.statNum}>{st.value}</div>
+                  <div className={styles.statLabel}>{st.label}</div>
+                </div>
+              ))}
             </div>
           </RevealOnScroll>
         </div>
@@ -104,9 +103,11 @@ export default async function AboutPage({params}: {params: Promise<{locale: stri
           <RevealOnScroll delay={150}>
           <div className={styles.heroVisualGlow}></div>
           
-          <img src="/assets/images/why-img.avif" alt="Digital Growth Partner" className={styles.founderImg} />
-          
-
+          <img 
+            src={hero.founderImage || '/assets/images/why-img.avif'} 
+            alt="Digital Growth Partner" 
+            className={styles.founderImg} 
+          />
 
           <div className={styles.floatingWidget}>
             <div className={styles.widgetIcon}>

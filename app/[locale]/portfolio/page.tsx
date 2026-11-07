@@ -9,6 +9,7 @@ import {
   Trophy, Sparkles, CheckCircle2, ArrowUpRight,
   ShieldCheck, Gem
 } from 'lucide-react';
+import { getPageData } from '@/lib/pagesData';
 
 export const metadata: Metadata = {
   title: 'Our Portfolio | Crafting Digital Experiences That Drive Real Results | Zaviroq',
@@ -32,6 +33,11 @@ export const metadata: Metadata = {
 
 export default async function PortfolioPage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
+  const portfolioData = getPageData<any>('portfolio', {});
+  const hero = portfolioData?.hero || {};
+  const stats = portfolioData?.stats || [];
+  const cta = portfolioData?.cta || {};
+  const projects = portfolioData?.projects;
 
   return (
     <div className={styles.pageContainer}>
@@ -54,19 +60,28 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
               {/* Badge: Our Portfolio */}
               <div className={styles.portfolioBadge}>
                 <Layers size={14} className={styles.badgeIcon} />
-                <span>Our Portfolio</span>
+                <span>{hero.badge || 'Our Portfolio'}</span>
               </div>
 
               {/* Main Headline */}
               <h1 className={styles.heroTitle}>
-                Crafting Digital<br />
-                Experiences That<br />
-                <span className={styles.highlightText}>Drive Real Results</span>
+                {hero.title ? (
+                  <>
+                    {hero.title}<br />
+                    <span className={styles.highlightText}>{hero.accentTitle || 'Drive Real Results'}</span>
+                  </>
+                ) : (
+                  <>
+                    Crafting Digital<br />
+                    Experiences That<br />
+                    <span className={styles.highlightText}>Drive Real Results</span>
+                  </>
+                )}
               </h1>
 
               {/* Subtitle */}
               <p className={styles.heroSubtitle}>
-                Explore our portfolio of modern websites, creative designs, and digital solutions built to help businesses grow, engage, and stand out.
+                {hero.subtitle || 'Explore our portfolio of modern websites, creative designs, and digital solutions built to help businesses grow, engage, and stand out.'}
               </p>
 
               {/* Action Buttons */}
@@ -95,7 +110,7 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
                 {/* 3D Devices Image */}
                 <div className={styles.deviceImageContainer}>
                   <Image 
-                    src="/assets/portfolio-exact/hero-devices-hd.png"
+                    src={hero.heroDevicesImg || '/assets/portfolio-exact/hero-devices-hd.png'}
                     alt="Zaviroq Portfolio Multi-Device Showcase"
                     width={850}
                     height={480}
@@ -124,9 +139,9 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
       </section>
 
       {/* 🧊 3x3 PORTFOLIO WORK GRID & FILTER TABS */}
-      <section className={styles.gridSection}>
+      <section id="projects-grid" className={styles.gridSection}>
         <div className={styles.gridContainer}>
-          <PortfolioGrid locale={locale} />
+          <PortfolioGrid locale={locale} initialProjects={projects} />
         </div>
       </section>
 
@@ -141,10 +156,10 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
                 <div className={styles.statIconBox}>
                   <Layers size={22} />
                 </div>
-                <div className={styles.statValue}>50+</div>
-                <div className={styles.statTitle}>Successful Projects</div>
+                <div className={styles.statValue}>{stats[0]?.value || '50+'}</div>
+                <div className={styles.statTitle}>{stats[0]?.label || 'Successful Projects'}</div>
                 <div className={styles.statSub}>
-                  From startups to established brands, we&apos;ve done it all.
+                  {stats[0]?.sub || "From startups to established brands, we've done it all."}
                 </div>
               </div>
 
@@ -153,10 +168,10 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
                 <div className={styles.statIconBox}>
                   <Users size={22} />
                 </div>
-                <div className={styles.statValue}>12+</div>
-                <div className={styles.statTitle}>Industries Served</div>
+                <div className={styles.statValue}>{stats[1]?.value || '12+'}</div>
+                <div className={styles.statTitle}>{stats[1]?.label || 'Industries Served'}</div>
                 <div className={styles.statSub}>
-                  Diverse industries. One digital partner.
+                  {stats[1]?.sub || 'Diverse industries. One digital partner.'}
                 </div>
               </div>
 
@@ -165,10 +180,10 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
                 <div className={styles.statIconBox}>
                   <BarChart3 size={22} />
                 </div>
-                <div className={styles.statValue}>4.8x</div>
-                <div className={styles.statTitle}>Avg. Client ROAS</div>
+                <div className={styles.statValue}>{stats[2]?.value || '4.8x'}</div>
+                <div className={styles.statTitle}>{stats[2]?.label || 'Avg. Client ROAS'}</div>
                 <div className={styles.statSub}>
-                  Turning clicks into customers.
+                  {stats[2]?.sub || 'Turning clicks into customers.'}
                 </div>
               </div>
 
@@ -177,10 +192,10 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
                 <div className={styles.statIconBox}>
                   <Trophy size={22} />
                 </div>
-                <div className={styles.statValue}>98%</div>
-                <div className={styles.statTitle}>Client Satisfaction</div>
+                <div className={styles.statValue}>{stats[3]?.value || '98%'}</div>
+                <div className={styles.statTitle}>{stats[3]?.label || 'Client Satisfaction'}</div>
                 <div className={styles.statSub}>
-                  Long-term partnerships that matter.
+                  {stats[3]?.sub || 'Long-term partnerships that matter.'}
                 </div>
               </div>
 
@@ -200,21 +215,30 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
                 
                 <div className={styles.ctaPillBadge}>
                   <Sparkles size={13} className={styles.ctaSparkleIcon} />
-                  <span>Let&apos;s Build Something Great</span>
+                  <span>{cta.badge || "Let's Build Something Great"}</span>
                 </div>
 
                 <h2 className={styles.ctaMainTitle}>
-                  Ready to Start Your<br />
-                  <span className={styles.ctaTitleGradient}>Next Project?</span>
+                  {cta.title ? (
+                    <>
+                      {cta.title}<br />
+                      <span className={styles.ctaTitleGradient}>{cta.accentTitle || 'Next Project?'}</span>
+                    </>
+                  ) : (
+                    <>
+                      Ready to Start Your<br />
+                      <span className={styles.ctaTitleGradient}>Next Project?</span>
+                    </>
+                  )}
                 </h2>
 
                 <p className={styles.ctaMainSub}>
-                  Let&apos;s turn your ideas into digital success. Get in touch and let&apos;s create something amazing together.
+                  {cta.subtitle || "Let's turn your ideas into digital success. Get in touch and let's create something amazing together."}
                 </p>
 
                 <div className={styles.ctaBtnRow}>
                   <Link href="/contact" className={styles.ctaBtnConsult}>
-                    <span>Get a Free Consultation</span>
+                    <span>{cta.primaryCtaText || 'Get a Free Consultation'}</span>
                     <ArrowRight size={16} />
                   </Link>
 
@@ -222,7 +246,7 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
                     <div className={styles.ctaPlayIconWrap}>
                       <Play size={11} fill="currentColor" />
                     </div>
-                    <span>View Our Services</span>
+                    <span>{cta.secondaryCtaText || 'View Our Services'}</span>
                   </Link>
                 </div>
 
@@ -231,7 +255,7 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
               {/* Right Column: 3D Rising Financial Bars Visual */}
               <div className={styles.ctaBannerRight}>
                 <Image 
-                  src="/assets/portfolio-exact/cta-chart-hd.png"
+                  src={cta.chartImg || '/assets/portfolio-exact/cta-chart-hd.png'}
                   alt="Zaviroq Financial Growth 3D Bars"
                   width={340}
                   height={190}

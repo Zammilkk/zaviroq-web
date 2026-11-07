@@ -5,6 +5,10 @@ import { servicesMasterData } from '@/data/servicesMasterData';
 import { routing } from '@/i18n/routing';
 import SubServicePage, { generateMetadata as baseGenerateMetadata } from '../../[category]/[subservice]/page';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+export const dynamicParams = true;
+
 type Props = {
   params: Promise<{ locale: string; subservice: string }>;
 };
