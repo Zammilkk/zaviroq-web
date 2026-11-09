@@ -67,6 +67,7 @@ export interface ServiceItem {
   id: number;
   title: string;
   desc: string;
+  link?: string;
 }
 
 export interface ServicesContent {
@@ -205,16 +206,63 @@ export const defaultHomepageData: HomepageFullData = {
   },
   services_section: {
     eyebrow: "OUR SERVICES",
-    headline: "Everything You Need to Grow Digitally",
+    headline: "What We Do",
     description: "High-performing digital marketing and technology solutions engineered for growth.",
     items: [
-      { id: 1, title: "Website Design", desc: "High-performing, custom websites built for your brand." },
-      { id: 2, title: "SEO", desc: "Get found. Get traffic. Get results." },
-      { id: 3, title: "Graphic Design", desc: "Creative designs that make an impact." },
-      { id: 4, title: "Advertising", desc: "Targeted ads that drive real growth." },
-      { id: 5, title: "Web Development", desc: "Scalable solutions with modern technologies." },
-      { id: 6, title: "Social Media Management", desc: "Build your brand. Engage your audience." },
-      { id: 7, title: "Consultation", desc: "Get expert guidance for your digital growth." }
+      { 
+        id: 1, 
+        title: "Website Design", 
+        desc: "High-performing, custom UI/UX websites and landing pages built to convert visitors into loyal clients.",
+        link: "/services/website-design"
+      },
+      { 
+        id: 2, 
+        title: "SEO Optimization", 
+        desc: "Local search dominance, technical SEO audits, and high-authority backlinks to rank #1 on Google.",
+        link: "/services/seo"
+      },
+      { 
+        id: 3, 
+        title: "Paid Advertising", 
+        desc: "Targeted Google Search, Meta ads, and precision PPC campaigns that drive profitable client acquisition.",
+        link: "/services/paid-advertising"
+      },
+      { 
+        id: 4, 
+        title: "Social Media Marketing", 
+        desc: "Viral Reels, organic audience growth, and strategic community management across Instagram and LinkedIn.",
+        link: "/services/social-media-marketing"
+      },
+      { 
+        id: 5, 
+        title: "Website Development", 
+        desc: "Modern Next.js, React, and WordPress architectures engineered for ultra-fast sub-second speeds.",
+        link: "/services/website-development"
+      },
+      { 
+        id: 6, 
+        title: "E-Commerce Solutions", 
+        desc: "Custom Shopify and WooCommerce storefronts with secure payment gateways and checkout optimization.",
+        link: "/services/ecommerce-development"
+      },
+      { 
+        id: 7, 
+        title: "Branding & Identity", 
+        desc: "Distinctive logo design, brand guideline manuals, and high-impact marketing collateral.",
+        link: "/services/branding"
+      },
+      { 
+        id: 8, 
+        title: "AI & Automation", 
+        desc: "Custom AI chatbots, Zapier workflow pipelines, and automated customer lead capture systems.",
+        link: "/services/ai-automation"
+      },
+      { 
+        id: 9, 
+        title: "Business Software", 
+        desc: "Bespoke hotel ERPs, executive KPI dashboards, and tailored internal management software.",
+        link: "/services/business-software"
+      }
     ]
   },
   why_choose: {

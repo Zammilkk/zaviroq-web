@@ -199,11 +199,27 @@
   filter: drop-shadow(0 4px 12px rgba(139, 92, 246, 0.5));
 }
 
+.card {
+  cursor: pointer;
+}
+
+.cardTitleLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
 .card h3 {
   font-size: 1.4rem;
   font-weight: 600;
   color: #fff;
   margin-bottom: 15px;
+  transition: color 0.2s ease;
+}
+
+.card:hover h3,
+.cardTitleLink:hover h3 {
+  color: #a855f7;
 }
 
 .card p {
@@ -213,12 +229,40 @@
   line-height: 1.6;
   text-align: justify;
   text-justify: inter-word;
+  margin-bottom: 50px;
+}
+
+.cardFooter {
+  position: absolute;
+  bottom: 24px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 5;
+}
+
+.exploreLink {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #a855f7;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.85;
+  transition: all 0.25s ease;
+  padding: 6px 0;
+}
+
+.exploreLink:hover {
+  opacity: 1;
+  transform: translateX(3px);
+  color: #c084fc;
 }
 
 .cardBtn {
-  position: absolute;
-  bottom: 30px;
-  right: 30px;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -227,7 +271,10 @@
   align-items: center;
   justify-content: center;
   color: #888C99;
+  text-decoration: none;
+  cursor: pointer;
   transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .cardBtn svg {
@@ -323,6 +370,15 @@
 :global([data-theme="light"]) .cardBtn {
   border-color: rgba(0, 0, 0, 0.1);
   color: #64748b;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+:global([data-theme="light"]) .exploreLink {
+  color: #7c3aed;
+}
+
+:global([data-theme="light"]) .exploreLink:hover {
+  color: #6d28d9;
 }
 
 :global([data-theme="light"]) .activeCard .cardBtn {

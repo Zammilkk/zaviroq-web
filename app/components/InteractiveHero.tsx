@@ -71,10 +71,10 @@ export default function InteractiveHero({ content }: { content?: HeroContent }) 
         
         <div className={styles.ctas}>
           <Link href={heroData.primaryCtaLink || "/contact"} className={styles.btnPrimary} style={{textDecoration: 'none'}} title="Contact Zaviroq Digital Marketing Agency in Mangalore">
-            {heroData.primaryCtaText || "Start Your Project"} <ArrowRight size={18} />
+            <span>{heroData.primaryCtaText || "Start Your Project"}</span> <ArrowRight size={16} />
           </Link>
           <Link href={heroData.secondaryCtaLink || "/services"} className={styles.btnPremiumGhost} style={{textDecoration: 'none'}} title="Explore Web Design, SEO & Ads Services">
-            {heroData.secondaryCtaText || "Our Services"} <ArrowUpRight size={16} />
+            <span>{heroData.secondaryCtaText || "Our Services"}</span> <ArrowUpRight size={15} />
           </Link>
         </div>
         

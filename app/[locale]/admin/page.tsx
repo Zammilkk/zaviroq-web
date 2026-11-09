@@ -98,6 +98,24 @@ export default function AdminDashboard() {
     }));
   };
 
+  const updateServices = (field: keyof typeof defaultHomepageData.services_section, val: any) => {
+    setContent(prev => ({
+      ...prev,
+      services_section: { ...prev.services_section, [field]: val }
+    }));
+  };
+
+  const updateServiceItem = (index: number, field: string, val: any) => {
+    setContent(prev => {
+      const items = [...(prev.services_section?.items || [])];
+      items[index] = { ...items[index], [field]: val };
+      return {
+        ...prev,
+        services_section: { ...prev.services_section, items }
+      };
+    });
+  };
+
   const updateWhyChoose = (field: keyof typeof defaultHomepageData.why_choose, val: any) => {
     setContent(prev => ({
       ...prev,
@@ -699,6 +717,88 @@ export default function AdminDashboard() {
                   value={content.approach.description}
                   onChange={e => updateApproach('description', e.target.value)}
                 />
+              </div>
+            </div>
+          )}
+
+          {/* Tab: Services */}
+          {activeTab === 'services' && (
+            <div>
+              <div className={styles.formGrid} style={{ marginBottom: '24px' }}>
+                <div className={styles.inputGroup}>
+                  <label className={styles.inputLabel}>Section Badge</label>
+                  <input 
+                    type="text" 
+                    className={styles.textInput} 
+                    value={content.services_section?.eyebrow || ''}
+                    onChange={e => updateServices('eyebrow', e.target.value)}
+                  />
+                </div>
+
+                <div className={styles.inputGroup}>
+                  <label className={styles.inputLabel}>Headline</label>
+                  <input 
+                    type="text" 
+                    className={styles.textInput} 
+                    value={content.services_section?.headline || ''}
+                    onChange={e => updateServices('headline', e.target.value)}
+                  />
+                </div>
+
+                <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                  <label className={styles.inputLabel}>Section Description</label>
+                  <textarea 
+                    className={styles.textareaInput} 
+                    rows={2}
+                    value={content.services_section?.description || ''}
+                    onChange={e => updateServices('description', e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className={styles.itemsManagerSection}>
+                <div className={styles.itemsManagerHeader}>
+                  <h4 className={styles.itemsManagerTitle}>
+                    Homepage Services & Detail Page Links ({content.services_section?.items?.length || 0})
+                  </h4>
+                </div>
+                <div className={styles.formGrid}>
+                  {content.services_section?.items?.map((item, idx) => (
+                    <div key={item.id || idx} className={styles.itemCard}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                        <span style={{ fontWeight: 700, fontSize: '0.88rem', color: '#0f172a' }}>Service #{idx + 1}: {item.title}</span>
+                      </div>
+                      <div className={styles.inputGroup} style={{ marginBottom: '10px' }}>
+                        <label className={styles.inputLabel}>Service Title</label>
+                        <input 
+                          type="text" 
+                          className={styles.textInput} 
+                          value={item.title} 
+                          onChange={e => updateServiceItem(idx, 'title', e.target.value)} 
+                        />
+                      </div>
+                      <div className={styles.inputGroup} style={{ marginBottom: '10px' }}>
+                        <label className={styles.inputLabel}>Detail Page URL / Link</label>
+                        <input 
+                          type="text" 
+                          className={styles.textInput} 
+                          value={item.link || ''} 
+                          placeholder="/services/..." 
+                          onChange={e => updateServiceItem(idx, 'link', e.target.value)} 
+                        />
+                      </div>
+                      <div className={styles.inputGroup}>
+                        <label className={styles.inputLabel}>Short Summary Description</label>
+                        <textarea 
+                          className={styles.textareaInput} 
+                          rows={2} 
+                          value={item.desc} 
+                          onChange={e => updateServiceItem(idx, 'desc', e.target.value)} 
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           )}
