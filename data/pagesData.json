@@ -5,281 +5,262 @@
       "title": "Digital Growth Solutions",
       "accentTitle": "Diverse Industries",
       "description": "Industry-focused digital marketing, web, and technology solutions designed for real business outcomes.",
-      "primaryCtaText": "Discuss Your Industry Needs",
       "primaryCtaLink": "/contact",
-      "secondaryCtaText": "See Our Work",
-      "secondaryCtaLink": "/portfolio"
-    },
-    "heroFloatingCards": [
-      {
-        "id": "float-1",
-        "badge": "Corporate",
-        "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=600&auto=format&fit=crop"
-      },
-      {
-        "id": "float-2",
-        "badge": "Tourism",
-        "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=600&auto=format&fit=crop"
-      },
-      {
-        "id": "float-3",
-        "badge": "Real Estate",
-        "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop"
-      },
-      {
-        "id": "float-4",
-        "badge": "Healthcare",
-        "image": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=600&auto=format&fit=crop"
-      }
-    ],
-    "sectionHeader": {
-      "badge": "OUR EXPERTISE",
-      "title": "Industries",
-      "accentTitle": "We Power",
-      "description": "From real estate to healthcare, we help businesses across sectors build a stronger digital presence, generate qualified leads, and scale revenue."
+      "primaryCtaText": "Discuss Your Industry Needs",
+      "secondaryCtaLink": "/portfolio",
+      "secondaryCtaText": "See Our Work"
     },
     "cards": [
       {
         "id": "real-estate",
+        "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop",
         "title": "Real Estate",
+        "ctaLink": "/contact",
+        "ctaText": "Explore Real Estate Solutions",
         "tagline": "Generate qualified leads and drive property inquiries.",
         "iconName": "Building2",
-        "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop",
-        "spotlightImage": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop",
-        "spotlightTitle": "Real Estate",
-        "spotlightHighlight": "Marketing",
         "spotlightDesc": "End-to-end digital growth for real estate brands — from lead generation and project promotions to a high-performing online presence.",
+        "spotlightImage": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
             "val": "3.8x",
-            "label": "Lead Growth",
-            "icon": "BarChart3"
+            "icon": "BarChart3",
+            "label": "Lead Growth"
           },
           {
             "val": "-42%",
-            "label": "Cost Per Lead",
-            "icon": "Percent"
+            "icon": "Percent",
+            "label": "Cost Per Lead"
           },
           {
             "val": "+65%",
-            "label": "Site Conversions",
-            "icon": "Target"
+            "icon": "Target",
+            "label": "Site Conversions"
           }
         ],
-        "ctaText": "Explore Real Estate Solutions",
-        "ctaLink": "/contact"
+        "spotlightTitle": "Real Estate",
+        "spotlightHighlight": "Marketing"
       },
       {
         "id": "travel-tourism",
+        "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800&auto=format&fit=crop",
         "title": "Travel & Tourism",
+        "ctaLink": "/contact",
+        "ctaText": "Explore Tourism Solutions",
         "tagline": "Drive bookings and build a global presence.",
         "iconName": "Plane",
-        "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800&auto=format&fit=crop",
-        "spotlightImage": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
-        "spotlightTitle": "Travel & Tourism",
-        "spotlightHighlight": "Growth",
         "spotlightDesc": "High-converting itinerary booking engines, international PPC campaigns, and inspiring visual storytelling designed to maximize tourist bookings.",
+        "spotlightImage": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
             "val": "4.2x",
-            "label": "Direct Bookings",
-            "icon": "BarChart3"
+            "icon": "BarChart3",
+            "label": "Direct Bookings"
           },
           {
             "val": "-35%",
-            "label": "Booking CPA",
-            "icon": "Percent"
+            "icon": "Percent",
+            "label": "Booking CPA"
           },
           {
             "val": "120k+",
-            "label": "Global Travelers",
-            "icon": "Target"
+            "icon": "Target",
+            "label": "Global Travelers"
           }
         ],
-        "ctaText": "Explore Tourism Solutions",
-        "ctaLink": "/contact"
+        "spotlightTitle": "Travel & Tourism",
+        "spotlightHighlight": "Growth"
       },
       {
         "id": "hospitality-hotels",
+        "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=800&auto=format&fit=crop",
         "title": "Hospitality & Hotels",
+        "ctaLink": "/contact",
+        "ctaText": "Explore Hospitality Solutions",
         "tagline": "Increase direct bookings and brand visibility.",
         "iconName": "Hotel",
-        "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=800&auto=format&fit=crop",
-        "spotlightImage": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1200&auto=format&fit=crop",
-        "spotlightTitle": "Hospitality & Hotels",
-        "spotlightHighlight": "Strategy",
         "spotlightDesc": "Luxury boutique hotel positioning, commission-free direct booking funnels, and local SEO that outranks third-party OTAs.",
+        "spotlightImage": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
             "val": "+88%",
-            "label": "Direct Bookings",
-            "icon": "BarChart3"
+            "icon": "BarChart3",
+            "label": "Direct Bookings"
           },
           {
             "val": "₹1.8Cr+",
-            "label": "OTA Commission Saved",
-            "icon": "Percent"
+            "icon": "Percent",
+            "label": "OTA Commission Saved"
           },
           {
             "val": "4.9★",
-            "label": "Guest Sentiment",
-            "icon": "Target"
+            "icon": "Target",
+            "label": "Guest Sentiment"
           }
         ],
-        "ctaText": "Explore Hospitality Solutions",
-        "ctaLink": "/contact"
+        "spotlightTitle": "Hospitality & Hotels",
+        "spotlightHighlight": "Strategy"
       },
       {
         "id": "healthcare",
+        "image": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=800&auto=format&fit=crop",
         "title": "Healthcare",
+        "ctaLink": "/contact",
+        "ctaText": "Explore Healthcare Solutions",
         "tagline": "Build trust, attract patients, and grow your practice.",
         "iconName": "HeartPulse",
-        "image": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=800&auto=format&fit=crop",
-        "spotlightImage": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1200&auto=format&fit=crop",
-        "spotlightTitle": "Healthcare & Clinic",
-        "spotlightHighlight": "Acquisition",
         "spotlightDesc": "HIPAA-compliant patient acquisition funnels, local doctor SEO, reputation management, and automated appointment scheduling.",
+        "spotlightImage": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
             "val": "280+",
-            "label": "Monthly Patient Calls",
-            "icon": "BarChart3"
+            "icon": "BarChart3",
+            "label": "Monthly Patient Calls"
           },
           {
             "val": "-48%",
-            "label": "Cost Per Inquiry",
-            "icon": "Percent"
+            "icon": "Percent",
+            "label": "Cost Per Inquiry"
           },
           {
             "val": "99.4%",
-            "label": "Verified Inquiries",
-            "icon": "Target"
+            "icon": "Target",
+            "label": "Verified Inquiries"
           }
         ],
-        "ctaText": "Explore Healthcare Solutions",
-        "ctaLink": "/contact"
+        "spotlightTitle": "Healthcare & Clinic",
+        "spotlightHighlight": "Acquisition"
       },
       {
         "id": "industrial-manufacturing",
+        "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop",
         "title": "Industrial & Manufacturing",
+        "ctaLink": "/contact",
+        "ctaText": "Explore Manufacturing Solutions",
         "tagline": "Strengthen brand presence and generate B2B leads.",
         "iconName": "Factory",
-        "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop",
-        "spotlightImage": "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?q=80&w=1200&auto=format&fit=crop",
-        "spotlightTitle": "Industrial & B2B",
-        "spotlightHighlight": "Manufacturing",
         "spotlightDesc": "Precision technical SEO for OEM catalogs, international distributor acquisition, and enterprise-grade procurement inquiry pipelines.",
+        "spotlightImage": "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
             "val": "₹24Cr+",
-            "label": "B2B Pipeline Won",
-            "icon": "BarChart3"
+            "icon": "BarChart3",
+            "label": "B2B Pipeline Won"
           },
           {
             "val": "14+",
-            "label": "Export Markets",
-            "icon": "Target"
+            "icon": "Target",
+            "label": "Export Markets"
           },
           {
             "val": "+135%",
-            "label": "RFQ Inquiries",
-            "icon": "Percent"
+            "icon": "Percent",
+            "label": "RFQ Inquiries"
           }
         ],
-        "ctaText": "Explore Manufacturing Solutions",
-        "ctaLink": "/contact"
+        "spotlightTitle": "Industrial & B2B",
+        "spotlightHighlight": "Manufacturing"
       },
       {
         "id": "ecommerce-retail",
+        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-5--1794223814390.png",
         "title": "E-commerce & Retail",
+        "ctaLink": "/contact",
+        "ctaText": "Explore E-Commerce Solutions",
         "tagline": "Build high-converting stores and increase online sales.",
         "iconName": "ShoppingBag",
-        "image": "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=800&auto=format&fit=crop",
-        "spotlightImage": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop",
-        "spotlightTitle": "E-Commerce & Retail",
-        "spotlightHighlight": "Velocity",
         "spotlightDesc": "Headless Next.js and Shopify architectures, Google Shopping Performance Max mastery, and cart-recovery automation with high ROAS.",
+        "spotlightImage": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
             "val": "5.4x",
-            "label": "Average ROAS",
-            "icon": "BarChart3"
+            "icon": "BarChart3",
+            "label": "Average ROAS"
           },
           {
             "val": "+74%",
-            "label": "Checkout Rate",
-            "icon": "Target"
+            "icon": "Target",
+            "label": "Checkout Rate"
           },
           {
             "val": "0.8s",
-            "label": "Storefront Load Speed",
-            "icon": "Percent"
+            "icon": "Percent",
+            "label": "Storefront Load Speed"
           }
         ],
-        "ctaText": "Explore E-Commerce Solutions",
-        "ctaLink": "/contact"
+        "spotlightTitle": "E-Commerce & Retail",
+        "spotlightHighlight": "Velocity"
       },
       {
         "id": "education-training",
+        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-9--1794224167387.png",
         "title": "Education & Training",
+        "ctaLink": "/contact",
+        "ctaText": "Explore Education Solutions",
         "tagline": "Attract more students and grow enrollments.",
         "iconName": "GraduationCap",
-        "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop",
-        "spotlightImage": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1200&auto=format&fit=crop",
-        "spotlightTitle": "Education & Academic",
-        "spotlightHighlight": "Enrollments",
         "spotlightDesc": "Admissions funnel engineering, institutional trust positioning, student inquiry retargeting, and regional multi-campus Google Ads.",
+        "spotlightImage": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
             "val": "+165%",
-            "label": "Application Volume",
-            "icon": "BarChart3"
+            "icon": "BarChart3",
+            "label": "Application Volume"
           },
           {
             "val": "-38%",
-            "label": "CPA Per Application",
-            "icon": "Percent"
+            "icon": "Percent",
+            "label": "CPA Per Application"
           },
           {
             "val": "92%",
-            "label": "Enrollment Conversion",
-            "icon": "Target"
+            "icon": "Target",
+            "label": "Enrollment Conversion"
           }
         ],
-        "ctaText": "Explore Education Solutions",
-        "ctaLink": "/contact"
+        "spotlightTitle": "Education & Academic",
+        "spotlightHighlight": "Enrollments"
       },
       {
         "id": "corporate-b2b",
+        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-8--1794224021471.png",
         "title": "Corporate & B2B",
+        "ctaLink": "/contact",
+        "ctaText": "Explore Corporate Solutions",
         "tagline": "Drive brand authority and long-term business growth.",
         "iconName": "Briefcase",
-        "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop",
-        "spotlightImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop",
-        "spotlightTitle": "Corporate & B2B",
-        "spotlightHighlight": "Authority",
         "spotlightDesc": "Executive thought leadership, bespoke React web platforms, ABM LinkedIn advertising, and high-value decision-maker acquisition.",
+        "spotlightImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
             "val": "3.6x",
-            "label": "C-Suite Lead Growth",
-            "icon": "BarChart3"
+            "icon": "BarChart3",
+            "label": "C-Suite Lead Growth"
           },
           {
             "val": "98.5%",
-            "label": "Topical Authority",
-            "icon": "Target"
+            "icon": "Target",
+            "label": "Topical Authority"
           },
           {
             "val": "₹8Cr+",
-            "label": "Enterprise Contract Value",
-            "icon": "Percent"
+            "icon": "Percent",
+            "label": "Enterprise Contract Value"
           }
         ],
-        "ctaText": "Explore Corporate Solutions",
-        "ctaLink": "/contact"
+        "spotlightTitle": "Corporate & B2B",
+        "spotlightHighlight": "Authority"
       }
     ],
+    "banner": {
+      "badge": "Let's Grow Your Industry Presence",
+      "title": "Ready to Grow Your Business in Your Industry?",
+      "description": "Get a customized digital strategy tailored to your industry, goals, and market.",
+      "primaryCtaLink": "/contact",
+      "primaryCtaText": "Talk to Our Experts",
+      "secondaryCtaLink": "/portfolio",
+      "secondaryCtaText": "View Our Portfolio"
+    },
     "values": [
       {
         "title": "Industry Expertise",
@@ -298,36 +279,55 @@
         "description": "Build a strong, sustainable digital presence."
       }
     ],
-    "banner": {
-      "badge": "Let's Grow Your Industry Presence",
-      "title": "Ready to Grow Your Business in Your Industry?",
-      "description": "Get a customized digital strategy tailored to your industry, goals, and market.",
-      "primaryCtaText": "Talk to Our Experts",
-      "primaryCtaLink": "/contact",
-      "secondaryCtaText": "View Our Portfolio",
-      "secondaryCtaLink": "/portfolio"
-    }
+    "sectionHeader": {
+      "badge": "OUR EXPERTISE",
+      "title": "Industries",
+      "accentTitle": "We Power",
+      "description": "From real estate to healthcare, we help businesses across sectors build a stronger digital presence, generate qualified leads, and scale revenue."
+    },
+    "heroFloatingCards": [
+      {
+        "id": "float-1",
+        "badge": "Corporate",
+        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-7--1794223777075.png"
+      },
+      {
+        "id": "float-2",
+        "badge": "Tourism",
+        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-3--1794223629101.png"
+      },
+      {
+        "id": "float-3",
+        "badge": "Real Estate",
+        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-6--1794223692635.png"
+      },
+      {
+        "id": "float-4",
+        "badge": "Healthcare",
+        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-1794223683660.jpg"
+      }
+    ]
   },
   "services": {
     "hero": {
-      "eyebrow": "Enterprise Engineering & Marketing",
       "title": "Master Services Ecosystem",
+      "eyebrow": "Enterprise Engineering & Marketing",
       "description": "Engineered for aggressive pipeline growth, sub-second web speed, and search dominance across the GCC and India.",
-      "primaryCtaText": "Explore Sub-Services",
-      "primaryCtaLink": "#services-grid"
+      "primaryCtaLink": "#services-grid",
+      "primaryCtaText": "Explore Sub-Services"
     },
     "highlights": [
       {
-        "title": "Algorithmic SEO Architecture",
-        "desc": "Semantic HTML, Schema markup, and Core Web Vitals optimization."
+        "desc": "Semantic HTML, Schema markup, and Core Web Vitals optimization.",
+        "title": "Algorithmic SEO Architecture"
       },
       {
-        "title": "Precision Paid Media",
-        "desc": "Targeted Google Ads and Meta campaigns mapped for high buyer intent."
+        "desc": "Targeted Google Ads and Meta campaigns mapped for high buyer intent.",
+        "title": "Precision Paid Media"
       },
       {
-        "title": "Full-Stack Web Engineering",
-        "desc": "Bespoke Next.js Server Components with instant load times."
+        "desc": "Bespoke Next.js Server Components with instant load times.",
+        "title": "Full-Stack Web Engineering"
       }
     ]
   },
@@ -337,9 +337,23 @@
       "title": "Production-Grade",
       "accentTitle": "Content Marketing",
       "description": "End-to-end research, high-authority thought leadership, and organic distribution engineered to convert cold readers into qualified pipeline.",
-      "primaryCtaText": "Launch Content Engine",
-      "primaryCtaLink": "/#contact"
+      "primaryCtaLink": "/#contact",
+      "primaryCtaText": "Launch Content Engine"
     },
+    "stats": [
+      {
+        "label": "Organic Traffic Growth",
+        "value": "4.2x"
+      },
+      {
+        "label": "Industry Publications",
+        "value": "12+"
+      },
+      {
+        "label": "First-Page Search Reach",
+        "value": "88%"
+      }
+    ],
     "stages": [
       {
         "num": "01",
@@ -366,20 +380,6 @@
         "name": "Conversion Tracking",
         "detail": "Full attribution tracking measuring pipeline impact and organic ROI."
       }
-    ],
-    "stats": [
-      {
-        "value": "4.2x",
-        "label": "Organic Traffic Growth"
-      },
-      {
-        "value": "12+",
-        "label": "Industry Publications"
-      },
-      {
-        "value": "88%",
-        "label": "First-Page Search Reach"
-      }
     ]
   },
   "performance_marketing": {
@@ -388,25 +388,25 @@
       "title": "High-ROAS",
       "accentTitle": "Performance Marketing",
       "description": "Stop paying for impressions. Start paying for pipeline. Custom ad frameworks built to capture high-intent localized search and aggressive social disruption.",
-      "primaryCtaText": "Scale Your Pipeline",
-      "primaryCtaLink": "/#contact"
+      "primaryCtaLink": "/#contact",
+      "primaryCtaText": "Scale Your Pipeline"
     },
     "tactics": [
       {
-        "title": "Dynamic Search & Intent Capture",
-        "desc": "Bid directly on high-intent commercial keywords with automated bidding protocols."
+        "desc": "Bid directly on high-intent commercial keywords with automated bidding protocols.",
+        "title": "Dynamic Search & Intent Capture"
       },
       {
-        "title": "Server-Side Pixel Tracking",
-        "desc": "Conversions API (CAPI) setup guaranteeing 100% data fidelity past ad-blockers."
+        "desc": "Conversions API (CAPI) setup guaranteeing 100% data fidelity past ad-blockers.",
+        "title": "Server-Side Pixel Tracking"
       },
       {
-        "title": "Lookalike AI Audiences",
-        "desc": "Deep customer list matching and high-converting retargeting funnels."
+        "desc": "Deep customer list matching and high-converting retargeting funnels.",
+        "title": "Lookalike AI Audiences"
       },
       {
-        "title": "Creative Split Testing",
-        "desc": "Continuous A/B copy and asset testing ensuring lowest cost-per-acquisition."
+        "desc": "Continuous A/B copy and asset testing ensuring lowest cost-per-acquisition.",
+        "title": "Creative Split Testing"
       }
     ]
   },
@@ -416,25 +416,25 @@
       "title": "Next-Generation",
       "accentTitle": "Web Architecture",
       "description": "We engineer bespoke Next.js Server Components, guaranteeing sub-second load times that drastically reduce bounce rates and maximize conversion.",
-      "primaryCtaText": "Build Your Application",
-      "primaryCtaLink": "/#contact"
+      "primaryCtaLink": "/#contact",
+      "primaryCtaText": "Build Your Application"
     },
     "deliverables": [
       {
-        "title": "Next.js App Router Core",
-        "desc": "Server-side rendering and streaming components for instant paint."
+        "desc": "Server-side rendering and streaming components for instant paint.",
+        "title": "Next.js App Router Core"
       },
       {
-        "title": "Turbopack Speed Optimizations",
-        "desc": "Sub-millisecond hydration and perfect 100 Google PageSpeed scores."
+        "desc": "Sub-millisecond hydration and perfect 100 Google PageSpeed scores.",
+        "title": "Turbopack Speed Optimizations"
       },
       {
-        "title": "Custom Interactive 3D & UI",
-        "desc": "Glassmorphism aesthetics with smooth 60fps micro-interactions."
+        "desc": "Glassmorphism aesthetics with smooth 60fps micro-interactions.",
+        "title": "Custom Interactive 3D & UI"
       },
       {
-        "title": "Postgres & API Integrations",
-        "desc": "Supabase, Prisma, and robust enterprise backend pipelines."
+        "desc": "Supabase, Prisma, and robust enterprise backend pipelines.",
+        "title": "Postgres & API Integrations"
       }
     ]
   },
@@ -444,175 +444,175 @@
       "title": "Search Engine",
       "accentTitle": "Dominance",
       "description": "Reverse-engineering Google search algorithms. Mapping exact buyer intent and capturing organic market share locally and internationally.",
-      "primaryCtaText": "Audit Your Site",
-      "primaryCtaLink": "/#contact"
+      "primaryCtaLink": "/#contact",
+      "primaryCtaText": "Audit Your Site"
     },
     "deliverables": [
       {
-        "title": "Semantic HTML & Structured Schema",
-        "desc": "JSON-LD rich snippets and Google Search Console optimization."
+        "desc": "JSON-LD rich snippets and Google Search Console optimization.",
+        "title": "Semantic HTML & Structured Schema"
       },
       {
-        "title": "Core Web Vitals Engineering",
-        "desc": "LCP, FID, and CLS tuning for peak algorithmic rank signals."
+        "desc": "LCP, FID, and CLS tuning for peak algorithmic rank signals.",
+        "title": "Core Web Vitals Engineering"
       },
       {
-        "title": "High Authority DR Link Acquisition",
-        "desc": "White-hat editorial outreach and high-relevance domain backlinks."
+        "desc": "White-hat editorial outreach and high-relevance domain backlinks.",
+        "title": "High Authority DR Link Acquisition"
       },
       {
-        "title": "Hyper-Local Map Pack Dominance",
-        "desc": "Google Business Profile optimization across Dubai, Riyadh, and India."
+        "desc": "Google Business Profile optimization across Dubai, Riyadh, and India.",
+        "title": "Hyper-Local Map Pack Dominance"
       }
     ]
   },
   "portfolio": {
+    "cta": {
+      "badge": "Let's Build Something Great",
+      "title": "Ready to Start Your",
+      "chartImg": "/assets/portfolio-exact/cta-chart-hd.png",
+      "subtitle": "Let's turn your ideas into digital success. Get in touch and let's create something amazing together.",
+      "accentTitle": "Next Project?",
+      "btnPrimaryText": "Get a Free Consultation",
+      "btnSecondaryText": "View Our Services"
+    },
     "hero": {
       "badge": "Our Portfolio",
       "title": "Crafting Digital Experiences That",
-      "accentTitle": "Drive Real Results",
       "subtitle": "Explore our portfolio of modern websites, creative designs, and digital solutions built to help businesses grow, engage, and stand out.",
-      "heroDevicesImg": "/assets/portfolio-exact/hero-devices-hd.png"
+      "accentTitle": "Drive Real Results",
+      "heroDevicesImg": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/6b9202d2-0f45-44c6-8908-60a7e2ebdc28-1--1794208674081.png"
     },
     "stats": [
       {
-        "value": "50+",
+        "sub": "From startups to established brands, we've done it all.",
         "label": "Successful Projects",
-        "sub": "From startups to established brands, we've done it all."
+        "value": "50+"
       },
       {
-        "value": "12+",
+        "sub": "Diverse industries. One digital partner.",
         "label": "Industries Served",
-        "sub": "Diverse industries. One digital partner."
+        "value": "12+"
       },
       {
-        "value": "4.8x",
+        "sub": "Turning clicks into customers.",
         "label": "Avg. Client ROAS",
-        "sub": "Turning clicks into customers."
+        "value": "4.8x"
       },
       {
-        "value": "98%",
+        "sub": "Long-term partnerships that matter.",
         "label": "Client Satisfaction",
-        "sub": "Long-term partnerships that matter."
+        "value": "98%"
       }
     ],
     "projects": [
       {
         "id": "project-01",
+        "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_1-1794208831096.png",
         "num": "Project 01",
-        "title": "Modern Living Redefined",
-        "category": "web",
         "desc": "A modern real estate website with smooth UI/UX and engaging visuals.",
-        "img": "/assets/portfolio-exact/project-01.png",
-        "metric": "+320% Leads"
+        "title": "Modern Living Redefined",
+        "metric": "+320% Leads",
+        "category": "web"
       },
       {
         "id": "project-02",
+        "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_2-1794208841673.png",
         "num": "Project 02",
-        "title": "Explore the World Travel Platform",
-        "category": "web",
         "desc": "A travel platform designed for seamless booking and better user experience.",
-        "img": "/assets/portfolio-exact/project-02.png",
-        "metric": "0.36s LCP"
+        "title": "Explore the World Travel Platform",
+        "metric": "0.36s LCP",
+        "category": "web"
       },
       {
         "id": "project-03",
+        "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_3-1794208848546.png",
         "num": "Project 03",
-        "title": "Smarter Solutions for a Better Tomorrow",
-        "category": "web",
         "desc": "A technology company website with modern design and clear messaging.",
-        "img": "/assets/portfolio-exact/project-03.png",
-        "metric": "+180% Dwell Time"
+        "title": "Smarter Solutions for a Better Tomorrow",
+        "metric": "+180% Dwell Time",
+        "category": "web"
       },
       {
         "id": "project-04",
+        "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image4-1794208854973.png",
         "num": "Project 04",
-        "title": "Luxury Stays Unforgettable",
-        "category": "uiux",
         "desc": "A hotel booking website with elegant design and easy reservations.",
-        "img": "/assets/portfolio-exact/project-04.png",
-        "metric": "+42% Direct Bookings"
+        "title": "Luxury Stays Unforgettable",
+        "metric": "+42% Direct Bookings",
+        "category": "uiux"
       },
       {
         "id": "project-05",
+        "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_5-1794208861398.png",
         "num": "Project 05",
-        "title": "Your Style Our Passion",
-        "category": "web",
         "desc": "An e-commerce store with smooth shopping experience and modern layout.",
-        "img": "/assets/portfolio-exact/project-05.png",
-        "metric": "4.8x ROAS"
+        "title": "Your Style Our Passion",
+        "metric": "4.8x ROAS",
+        "category": "web"
       },
       {
         "id": "project-06",
+        "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_6-1794208866871.png",
         "num": "Project 06",
-        "title": "Innovation Builds Tomorrow",
-        "category": "branding",
         "desc": "A corporate website with professional design and strong brand identity.",
-        "img": "/assets/portfolio-exact/project-06.png",
-        "metric": "Brand Identity"
+        "title": "Innovation Builds Tomorrow",
+        "metric": "Brand Identity",
+        "category": "branding"
       },
       {
         "id": "project-07",
+        "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image7-1794208872737.png",
         "num": "Project 07",
-        "title": "Better Care Healthier Tomorrow",
-        "category": "web",
         "desc": "A healthcare website with trust-focused design and easy access to services.",
-        "img": "/assets/portfolio-exact/project-07.png",
-        "metric": "#1 Google Rank"
+        "title": "Better Care Healthier Tomorrow",
+        "metric": "#1 Google Rank",
+        "category": "web"
       },
       {
         "id": "project-08",
+        "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_8-1794208877993.png",
         "num": "Project 08",
-        "title": "Learn Today Lead Tomorrow",
-        "category": "marketing",
         "desc": "An education platform with clean design and simple navigation.",
-        "img": "/assets/portfolio-exact/project-08.png",
-        "metric": "10,000+ Enrollees"
+        "title": "Learn Today Lead Tomorrow",
+        "metric": "10,000+ Enrollees",
+        "category": "marketing"
       },
       {
         "id": "project-09",
+        "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_9-1794208883446.png",
         "num": "Project 09",
-        "title": "Powering Industrial Growth",
-        "category": "video",
         "desc": "An industrial website with strong visuals and clear service information.",
-        "img": "/assets/portfolio-exact/project-09.png",
-        "metric": "+ Supply RFQs"
+        "title": "Powering Industrial Growth",
+        "metric": "+ Supply RFQs",
+        "category": "video"
       }
-    ],
-    "cta": {
-      "badge": "Let's Build Something Great",
-      "title": "Ready to Start Your",
-      "accentTitle": "Next Project?",
-      "subtitle": "Let's turn your ideas into digital success. Get in touch and let's create something amazing together.",
-      "btnPrimaryText": "Get a Free Consultation",
-      "btnSecondaryText": "View Our Services",
-      "chartImg": "/assets/portfolio-exact/cta-chart-hd.png"
-    }
+    ]
   },
   "locations": {
     "dubai": {
-      "cityName": "Dubai, UAE",
-      "heroTitle": "Elite Digital Marketing & Web Design in Dubai",
-      "heroDesc": "Hyper-fast Next.js engineering and ROI-focused marketing architectures designed specifically for elite brands in Dubai & UAE.",
-      "phone": "+971 4 000 0000",
       "email": "dubai@zaviroq.com",
-      "address": "Downtown Dubai, Business Bay, Dubai, UAE"
+      "phone": "+971 4 000 0000",
+      "address": "Downtown Dubai, Business Bay, Dubai, UAE",
+      "cityName": "Dubai, UAE",
+      "heroDesc": "Hyper-fast Next.js engineering and ROI-focused marketing architectures designed specifically for elite brands in Dubai & UAE.",
+      "heroTitle": "Elite Digital Marketing & Web Design in Dubai"
     },
     "riyadh": {
-      "cityName": "Riyadh, Saudi Arabia",
-      "heroTitle": "Saudi Arabia Search Engine & Digital Dominance",
-      "heroDesc": "Dominate commerce hubs across Riyadh, Jeddah, and Dammam. We outrank local competitors organically with Saudi-targeted pipelines.",
-      "phone": "+966 1 000 0000",
       "email": "riyadh@zaviroq.com",
-      "address": "King Fahd Road, Riyadh, Kingdom of Saudi Arabia"
+      "phone": "+966 1 000 0000",
+      "address": "King Fahd Road, Riyadh, Kingdom of Saudi Arabia",
+      "cityName": "Riyadh, Saudi Arabia",
+      "heroDesc": "Dominate commerce hubs across Riyadh, Jeddah, and Dammam. We outrank local competitors organically with Saudi-targeted pipelines.",
+      "heroTitle": "Saudi Arabia Search Engine & Digital Dominance"
     },
     "mangalore": {
-      "cityName": "Mangaluru, India",
-      "heroTitle": "Premier Digital Marketing Agency in Mangaluru",
-      "heroDesc": "Scale your hyper-local or nationwide operations with algorithmic SEO, Google Ads scaling, and full-stack web engineering from our Mangaluru headquarters.",
-      "phone": "+91 74838 30582",
       "email": "info@zaviroq.com",
-      "address": "Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199"
+      "phone": "+91 74838 30582",
+      "address": "Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199",
+      "cityName": "Mangaluru, India",
+      "heroDesc": "Scale your hyper-local or nationwide operations with algorithmic SEO, Google Ads scaling, and full-stack web engineering from our Mangaluru headquarters.",
+      "heroTitle": "Premier Digital Marketing Agency in Mangaluru"
     }
   },
   "about": {
@@ -627,84 +627,91 @@
     },
     "stats": [
       {
-        "value": "360+",
-        "label": "Projects Delivered"
+        "label": "Projects Delivered",
+        "value": "360+"
       },
       {
-        "value": "50+",
-        "label": "Happy Clients"
+        "label": "Happy Clients",
+        "value": "50+"
       },
       {
-        "value": "3x",
-        "label": "Average Growth"
+        "label": "Average Growth",
+        "value": "3x"
       },
       {
-        "value": "100%",
-        "label": "Results Focused"
+        "label": "Results Focused",
+        "value": "100%"
       }
     ],
+    "values": {
+      "badge": "Execution Standards",
+      "items": [
+        {
+          "desc": "Clients retain 100% intellectual property, repository access, and database credentials.",
+          "title": "Total Code Ownership"
+        },
+        {
+          "desc": "Every application is custom-coded in clean TypeScript with zero bloated drag-and-drop themes.",
+          "title": "Zero Template Shortcuts"
+        },
+        {
+          "desc": "Real-time telemetry, transparent sprint reviews, and verified business revenue attribution.",
+          "title": "Radical Transparency"
+        },
+        {
+          "desc": "We optimize every deployment for 100/100 Google Core Web Vitals performance.",
+          "title": "Sub-Second Speeds"
+        }
+      ],
+      "title": "Uncompromising Principles"
+    },
     "thinking": {
       "badge": "Our Core Philosophy",
       "title": "The Thinking Behind Zaviroq",
-      "subtitle": "We blend high-throughput computer engineering with aggressive search intent mapping and spatial aesthetics.",
       "pillars": [
         {
-          "title": "Architectural Engineering",
+          "tag": "Infrastructure",
           "desc": "Decoupled, zero-latency Next.js frameworks that outpace competitors in speed, security, and scalability.",
-          "tag": "Infrastructure"
+          "title": "Architectural Engineering"
         },
         {
-          "title": "Algorithmic Dominance",
+          "tag": "Search Science",
           "desc": "Deep semantic mapping that reverses Google algorithmic updates to capture the top commercial queries.",
-          "tag": "Search Science"
+          "title": "Algorithmic Dominance"
         },
         {
-          "title": "Obsessive Conversion Design",
+          "tag": "Spatial Aesthetics",
           "desc": "Bespoke UI/UX design systems crafted to maximize conversion rates and brand valuation in luxury markets.",
-          "tag": "Spatial Aesthetics"
+          "title": "Obsessive Conversion Design"
         }
-      ]
-    },
-    "values": {
-      "badge": "Execution Standards",
-      "title": "Uncompromising Principles",
-      "items": [
-        {
-          "title": "Total Code Ownership",
-          "desc": "Clients retain 100% intellectual property, repository access, and database credentials."
-        },
-        {
-          "title": "Zero Template Shortcuts",
-          "desc": "Every application is custom-coded in clean TypeScript with zero bloated drag-and-drop themes."
-        },
-        {
-          "title": "Radical Transparency",
-          "desc": "Real-time telemetry, transparent sprint reviews, and verified business revenue attribution."
-        },
-        {
-          "title": "Sub-Second Speeds",
-          "desc": "We optimize every deployment for 100/100 Google Core Web Vitals performance."
-        }
-      ]
+      ],
+      "subtitle": "We blend high-throughput computer engineering with aggressive search intent mapping and spatial aesthetics."
     }
   },
   "contact": {
     "hero": {
       "badge": "Executive Direct Desk",
       "title": "Let's Architect Your",
-      "accentTitle": "Next Market Advantage.",
-      "subtitle": "Whether you're scaling an enterprise in Dubai, launching a venture in Riyadh, or engineering custom software in India, our senior technical team is ready to deploy."
+      "subtitle": "Whether you're scaling an enterprise in Dubai, launching a venture in Riyadh, or engineering custom software in India, our senior technical team is ready to deploy.",
+      "accentTitle": "Next Market Advantage."
     },
-    "headquarters": {
-      "companyName": "Zaviroq Technologies & Digital Agency",
-      "building": "Jannath Complex",
-      "street": "Naringana, Konaje Proper",
-      "city": "Mangaluru",
-      "state": "Karnataka",
-      "postalCode": "574199",
-      "country": "India",
-      "fullAddress": "Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199"
-    },
+    "hubs": [
+      {
+        "city": "Dubai, UAE",
+        "desc": "Direct client consultation & GCC regional representation.",
+        "address": "Downtown & Business Bay Hub"
+      },
+      {
+        "city": "Riyadh, Saudi Arabia",
+        "desc": "Commercial partnerships & enterprise digital transformation.",
+        "address": "King Fahd Road Tech Corridor"
+      },
+      {
+        "city": "Mangaluru / Bangalore, India",
+        "desc": "Primary Engineering Headquarters & Development Center.",
+        "address": "Jannath Complex, Naringana, Karnataka 574199"
+      }
+    ],
     "channels": {
       "email": "info@zaviroq.com",
       "phone": "+91 74 8383 0582",
@@ -713,23 +720,16 @@
       "whatsappLink": "https://wa.me/917483830582?text=Hello%20Zaviroq%2C%20I%20would%20like%20to%20discuss%20a%20project",
       "workingHours": "Monday - Friday: 9:00 AM - 6:00 PM GST / IST"
     },
-    "hubs": [
-      {
-        "city": "Dubai, UAE",
-        "address": "Downtown & Business Bay Hub",
-        "desc": "Direct client consultation & GCC regional representation."
-      },
-      {
-        "city": "Riyadh, Saudi Arabia",
-        "address": "King Fahd Road Tech Corridor",
-        "desc": "Commercial partnerships & enterprise digital transformation."
-      },
-      {
-        "city": "Mangaluru / Bangalore, India",
-        "address": "Jannath Complex, Naringana, Karnataka 574199",
-        "desc": "Primary Engineering Headquarters & Development Center."
-      }
-    ],
+    "headquarters": {
+      "city": "Mangaluru",
+      "state": "Karnataka",
+      "street": "Naringana, Konaje Proper",
+      "country": "India",
+      "building": "Jannath Complex",
+      "postalCode": "574199",
+      "companyName": "Zaviroq Technologies & Digital Agency",
+      "fullAddress": "Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199"
+    },
     "inquiryTypes": [
       "Next.js Web Application Development",
       "Algorithmic SEO & Search Domination",
@@ -739,12 +739,12 @@
     ]
   },
   "legal": {
-    "effectiveDate": "November 2026",
-    "version": "3.2 Enterprise",
-    "headquarters": "Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199, India",
-    "contactEmail": "info@zaviroq.com",
     "phone": "+91 74 8383 0582",
+    "version": "3.2 Enterprise",
     "termsIntro": "These Terms of Service govern all business engagements, custom software engineering deliverables, performance marketing retainers, and technical consultations with Zaviroq.",
-    "privacyIntro": "At Zaviroq, we operate under strict privacy-by-design standards across our web engineering, SEO analytics, and digital marketing retainers."
+    "contactEmail": "info@zaviroq.com",
+    "headquarters": "Jannath Complex, Naringana, Mangaluru, Konaje Proper, Karnataka 574199, India",
+    "privacyIntro": "At Zaviroq, we operate under strict privacy-by-design standards across our web engineering, SEO analytics, and digital marketing retainers.",
+    "effectiveDate": "November 2026"
   }
 }

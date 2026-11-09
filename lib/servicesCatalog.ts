@@ -15,15 +15,20 @@ function enrichCatalogWithDefaults(catalog: ParentCategoryItem[]): ParentCategor
     
     // Ensure 4 Pillars have all content and image defaults
     const pillars = (cat.pillars && cat.pillars.length > 0)
-      ? cat.pillars.map((p: any, pIdx: number) => ({
-          ...p,
-          summary: p.summary || p.desc || '',
-          specs: p.specs || p.bullets || [],
-          metric: p.metric || '4.2x',
-          metricLabel: p.metricLabel || 'Average Client ROAS',
-          gainBadge: p.gainBadge || (pIdx === 0 ? '↑ +320% Conversion Gain' : pIdx === 1 ? '↑ +280% Authority Score' : pIdx === 2 ? '↑ +195% Pipeline Velocity' : '100% Attribution Accuracy'),
-          image: p.image || '/assets/images/digital-marketing-pillar-3d.png'
-        }))
+      ? cat.pillars.map((p: any, pIdx: number) => {
+          const defaultPillar: any = enhanced?.pillars?.[pIdx] || {};
+          return {
+            ...defaultPillar,
+            ...p,
+            name: p.name || defaultPillar.name || `Pillar ${pIdx + 1}`,
+            summary: p.summary || p.desc || defaultPillar.summary || '',
+            specs: (p.specs && p.specs.length > 0) ? p.specs : (defaultPillar.specs || []),
+            metric: p.metric || defaultPillar.metric || '4.2x',
+            metricLabel: p.metricLabel || defaultPillar.metricLabel || 'Average Client ROAS',
+            gainBadge: p.gainBadge || defaultPillar.gainBadge || (pIdx === 0 ? '↑ +320% Conversion Gain' : pIdx === 1 ? '↑ +280% Authority Score' : pIdx === 2 ? '↑ +195% Pipeline Velocity' : '100% Attribution Accuracy'),
+            image: p.image || defaultPillar.image || '/assets/images/digital-marketing-pillar-3d.png'
+          };
+        })
       : (enhanced?.pillars || []).map((p: any, pIdx: number) => ({
           ...p,
           summary: p.summary || '',
@@ -31,7 +36,7 @@ function enrichCatalogWithDefaults(catalog: ParentCategoryItem[]): ParentCategor
           metric: p.metric || '4.2x',
           metricLabel: p.metricLabel || 'Average Client ROAS',
           gainBadge: pIdx === 0 ? '↑ +320% Conversion Gain' : pIdx === 1 ? '↑ +280% Authority Score' : pIdx === 2 ? '↑ +195% Pipeline Velocity' : '100% Attribution Accuracy',
-          image: '/assets/images/digital-marketing-pillar-3d.png'
+          image: p.image || '/assets/images/digital-marketing-pillar-3d.png'
         }));
 
     // Ensure Subservices have capability moduleBadge and 3D iconImage

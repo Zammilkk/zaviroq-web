@@ -78,17 +78,17 @@ export default async function ServicesPage({
       {/* Layer 3: Tech micro-dot precision grid */}
       <div className={styles.heroGridOverlay} aria-hidden="true" />
 
-      <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
-        <span>/</span>
-        <span>Services</span>
-      </nav>
-
       <section className={styles.hero}>
         <div className={styles.heroAmbientGlow3} aria-hidden="true" />
 
         {/* Layer 4: Geometric perspective aura rings behind 3D artwork */}
         <div className={styles.heroAuraRings} aria-hidden="true" />
+
+        <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span>/</span>
+          <span>Services</span>
+        </nav>
 
         <div className={styles.heroContainer}>
           <div className={styles.heroLeft}>

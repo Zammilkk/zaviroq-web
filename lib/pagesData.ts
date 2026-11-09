@@ -34,7 +34,23 @@ export async function getLivePageData<T = Record<string, any>>(pageKey: string, 
   try {
     const supabase = getServiceSupabase();
     if (supabase) {
-      // 1. Check bundle in Supabase
+      // 1. Check specific page key first (most granular and recent)
+      const { data: pageData, error: pageErr } = await supabase
+        .from('homepage_content')
+        .select('data')
+        .eq('key', `page:${pageKey}`)
+        .maybeSingle();
+
+      if (!pageErr && pageData && pageData.data && Object.keys(pageData.data).length > 0) {
+        if (!cachedPagesData) cachedPagesData = getPagesData();
+        cachedPagesData[pageKey] = {
+          ...(cachedPagesData[pageKey] || {}),
+          ...pageData.data
+        };
+        return cachedPagesData[pageKey] as T;
+      }
+
+      // 2. Check site_pages_bundle in Supabase
       const { data: bundleData, error: bundleErr } = await supabase
         .from('homepage_content')
         .select('data')
@@ -49,19 +65,6 @@ export async function getLivePageData<T = Record<string, any>>(pageKey: string, 
         if (cachedPagesData && cachedPagesData[pageKey]) {
           return cachedPagesData[pageKey] as T;
         }
-      }
-
-      // 2. Check individual page key
-      const { data: pageData, error: pageErr } = await supabase
-        .from('homepage_content')
-        .select('data')
-        .eq('key', `page:${pageKey}`)
-        .maybeSingle();
-
-      if (!pageErr && pageData && pageData.data) {
-        if (!cachedPagesData) cachedPagesData = getPagesData();
-        cachedPagesData[pageKey] = pageData.data;
-        return pageData.data as T;
       }
     }
   } catch (err) {

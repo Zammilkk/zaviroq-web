@@ -78,9 +78,9 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
   gap: 12px;
-  padding: 172px 35px 0;
-  max-width: 1550px;
-  margin: 0 auto;
+  padding: 0;
+  margin-bottom: 24px;
+  width: 100%;
   font-size: 0.85rem;
   color: #666;
 }
@@ -113,7 +113,7 @@
 .hero {
   position: relative;
   z-index: 2;
-  padding: 24px 35px 10px;
+  padding: 130px 35px 20px;
   max-width: 1550px;
   margin: 0 auto;
   overflow: visible;
@@ -820,12 +820,13 @@
 
 @media (max-width: 768px) {
   .breadcrumb {
-    padding: 145px 16px 0;
+    padding: 0;
+    margin-bottom: 18px;
     font-size: 0.8rem;
   }
 
   .hero {
-    padding: 24px 16px 36px;
+    padding: 105px 16px 36px;
   }
 
   .heroStatsRow {

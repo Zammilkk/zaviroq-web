@@ -11,7 +11,7 @@
   font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
 }
 
-/* 🧭 BREADCRUMB NAVIGATION - STRICT FLUSH-LEFT ALIGNMENT */
+/* 🧭 BREADCRUMB NAVIGATION - PROPER ALIGNED WITHIN HERO CONTAINER */
 .breadcrumb {
   position: relative;
   z-index: 10;
@@ -25,10 +25,10 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  gap: 12px;
-  padding: 172px 35px 0;
-  max-width: 1550px;
-  margin: 0 auto;
+  gap: 10px;
+  padding: 0;
+  margin-bottom: 24px;
+  width: 100%;
   font-size: 0.85rem;
   color: var(--text-muted, #64748b);
 }
@@ -54,6 +54,11 @@
   color: #7c3aed;
 }
 
+.breadcrumbSep {
+  color: var(--text-muted, #94a3b8);
+  opacity: 0.6;
+}
+
 .breadcrumbCurrent {
   color: var(--text-main, #0f172a);
   font-weight: 600;
@@ -63,9 +68,11 @@
 .heroSection {
   position: relative;
   z-index: 2;
-  padding: 30px 35px 70px;
+  padding: 130px 35px 60px;
   max-width: 1550px;
   margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .heroWrapper {
@@ -985,9 +992,15 @@
 
 @media (max-width: 960px) {
   .breadcrumb {
-    padding: 155px 24px 0;
+    padding: 0;
+    margin-bottom: 20px;
   }
-  .heroSection, .gridSection, .statsSection, .ctaBannerSection {
+  .heroSection {
+    padding-top: 115px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .gridSection, .statsSection, .ctaBannerSection {
     padding-left: 24px;
     padding-right: 24px;
   }
@@ -1005,9 +1018,16 @@
 
 @media (max-width: 768px) {
   .breadcrumb {
-    padding: 145px 16px 0;
+    padding: 0;
+    margin-bottom: 18px;
+    font-size: 0.78rem;
   }
-  .heroSection, .gridSection, .statsSection, .ctaBannerSection {
+  .heroSection {
+    padding-top: 105px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .gridSection, .statsSection, .ctaBannerSection {
     padding-left: 16px;
     padding-right: 16px;
   }
