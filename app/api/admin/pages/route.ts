@@ -2,35 +2,27 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import fs from 'fs';
 import path from 'path';
-import { createClient as createSupabaseClient } from '@supabase/supabase-js';
+import { getServiceSupabase } from '@/lib/supabaseServer';
+import { getPagesData, saveLivePagesData } from '@/lib/pagesData';
 
 const dbPath = path.join(process.cwd(), 'data', 'pagesData.json');
 
-function getServiceSupabase() {
-  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
-  return createSupabaseClient(url, key);
-}
-
 export async function GET() {
   try {
-    let localData: any = {};
-    if (fs.existsSync(dbPath)) {
-      try {
-        localData = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
-      } catch (e) {}
-    }
+    let localData: any = getPagesData();
 
-    // Try reading from Supabase table if available
+    // Try reading latest from Supabase
     try {
       const supabase = getServiceSupabase();
-      const { data, error } = await supabase
-        .from('site_pages_content')
-        .select('page_key, content_data, updated_at');
+      if (supabase) {
+        const { data, error } = await supabase
+          .from('homepage_content')
+          .select('data')
+          .eq('key', 'site_pages_bundle')
+          .maybeSingle();
 
-      if (!error && data && data.length > 0) {
-        for (const row of data) {
-          localData[row.page_key] = row.content_data;
+        if (!error && data && data.data && Object.keys(data.data).length > 0) {
+          localData = { ...localData, ...data.data };
         }
       }
     } catch (e) {
@@ -52,41 +44,34 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body: any = await request.json();
-    let currentData: any = {};
+    let currentData: any = getPagesData();
 
-    if (fs.existsSync(dbPath)) {
-      try {
-        currentData = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
-      } catch (e) {
-        currentData = {};
+    // Try fetching fresh cloud data first
+    try {
+      const supabase = getServiceSupabase();
+      if (supabase) {
+        const { data } = await supabase
+          .from('homepage_content')
+          .select('data')
+          .eq('key', 'site_pages_bundle')
+          .maybeSingle();
+        if (data && data.data) {
+          currentData = { ...currentData, ...data.data };
+        }
       }
-    }
+    } catch (e) {}
 
     const { pageKey, data } = body;
 
     if (pageKey && data) {
       currentData[pageKey] = data;
-
-      // Sync to Supabase
-      try {
-        const supabase = getServiceSupabase();
-        await supabase
-          .from('site_pages_content')
-          .upsert({
-            page_key: pageKey,
-            content_data: data,
-            updated_at: new Date().toISOString()
-          }, { onConflict: 'page_key' });
-      } catch (e) {
-        // Fallback continues
-      }
+      await saveLivePagesData(currentData, pageKey, data);
     } else if (body.pages) {
       currentData = body.pages;
+      await saveLivePagesData(currentData);
     }
 
-    // Save locally
-    fs.writeFileSync(dbPath, JSON.stringify(currentData, null, 2));
-
+    // Revalidate relevant Next.js routes
     try {
       revalidatePath('/', 'layout');
       revalidatePath('/', 'page');
@@ -113,6 +98,7 @@ export async function POST(request: Request) {
       message: 'Page content successfully synchronized and published!'
     });
   } catch (err: any) {
+    console.error('Save page error:', err);
     return NextResponse.json({
       success: false,
       error: err?.message || 'Failed to save page changes'

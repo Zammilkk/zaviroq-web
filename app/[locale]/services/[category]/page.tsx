@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { servicesMasterData, ParentCategoryItem } from '@/data/servicesMasterData';
-import { getLiveServicesCatalog } from '@/lib/servicesCatalog';
+import { getLiveServicesCatalogAsync, getLiveServicesCatalog } from '@/lib/servicesCatalog';
 import { categoryEnhancedData } from '@/data/categoryEnhancedData';
 import { routing } from '@/i18n/routing';
 import { 
@@ -241,7 +241,7 @@ export async function generateStaticParams() {
 // Search-optimized Dynamic Metadata for Google & AI Overviews (SGE)
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
-  const liveCatalog = getLiveServicesCatalog();
+  const liveCatalog = await getLiveServicesCatalogAsync();
   const categoryData = liveCatalog.find((c) => c.slug === category) || servicesMasterData.find((c) => c.slug === category);
 
   if (!categoryData) {
@@ -293,7 +293,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CategoryPage({ params }: Props) {
   const { category } = await params;
-  const liveCatalog = getLiveServicesCatalog();
+  const liveCatalog = await getLiveServicesCatalogAsync();
   const data: ParentCategoryItem | undefined = liveCatalog.find((c) => c.slug === category) || servicesMasterData.find((c) => c.slug === category);
 
   if (!data) {

@@ -17,7 +17,10 @@ import {
   HeroFloatingCollage, 
   IndustryGridAndSpotlight 
 } from './IndustriesInteractive';
-import { getPageData } from '@/lib/pagesData';
+import { getLivePageData } from '@/lib/pagesData';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'Digital Growth Solutions for Diverse Industries | Zaviroq',
@@ -52,7 +55,7 @@ export default async function IndustriesPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const pageData = getPageData('industries') || {};
+  const pageData = await getLivePageData('industries') || {};
   const hero = pageData.hero || {};
   const values = pageData.values || [];
   const banner = pageData.banner || {};

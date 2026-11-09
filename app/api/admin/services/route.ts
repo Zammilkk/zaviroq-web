@@ -1,13 +1,12 @@
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { 
-  getLiveServicesCatalog, 
-  saveLiveServicesCatalog, 
-  updateLiveCategory, 
-  updateLiveSubservice, 
-  addLiveSubservice, 
-  deleteLiveSubservice,
-  addLiveCategory
+  getLiveServicesCatalogAsync, 
+  updateLiveCategoryAsync, 
+  updateLiveSubserviceAsync, 
+  addLiveSubserviceAsync, 
+  deleteLiveSubserviceAsync,
+  addLiveCategoryAsync
 } from '@/lib/servicesCatalog';
 import { ParentCategoryItem, SubServiceItem } from '@/data/servicesMasterData';
 
@@ -38,7 +37,7 @@ function triggerServicesRevalidation(categorySlug?: string, subserviceSlug?: str
 // GET all 12 verified master services & their 64 subservices (Zero demo data)
 export async function GET() {
   try {
-    const catalog = getLiveServicesCatalog();
+    const catalog = await getLiveServicesCatalogAsync();
 
     // Map parent categories as master services
     const masterServices = catalog.map(cat => ({
@@ -111,11 +110,11 @@ export async function POST(request: Request) {
         keywords: cleanKeywords,
       };
 
-      const updated = updateLiveCategory(service.slug, payload);
+      const updated = await updateLiveCategoryAsync(service.slug, payload);
 
       if (!updated) {
         // Create new category if not existing
-        addLiveCategory({
+        await addLiveCategoryAsync({
           slug: service.slug,
           title: service.title,
           shortTitle: service.shortTitle || service.title,
@@ -147,7 +146,7 @@ export async function POST(request: Request) {
       // Subservice update or creation
       const targetParentSlug = categoryKey || 'digital-marketing';
 
-      const updated = updateLiveSubservice(targetParentSlug, service.slug, {
+      const updated = await updateLiveSubserviceAsync(targetParentSlug, service.slug, {
         ...service,
         shortDesc: service.shortDesc || service.heroDesc || '',
         heroDesc: service.heroDesc || service.shortDesc || '',
@@ -158,7 +157,7 @@ export async function POST(request: Request) {
 
       if (!updated) {
         // Create new subservice under the parent category
-        addLiveSubservice(targetParentSlug, {
+        await addLiveSubserviceAsync(targetParentSlug, {
           slug: service.slug,
           title: service.title,
           shortDesc: service.shortDesc || service.heroDesc || '',
@@ -181,6 +180,7 @@ export async function POST(request: Request) {
       });
     }
   } catch (err: any) {
+    console.error('Save service error:', err);
     return NextResponse.json({
       success: false,
       error: err?.message || 'Failed to save service changes'
@@ -204,7 +204,7 @@ export async function DELETE(request: Request) {
     }
 
     if (type === 'subservice' && categoryKey) {
-      const deleted = deleteLiveSubservice(categoryKey, slug);
+      const deleted = await deleteLiveSubserviceAsync(categoryKey, slug);
       if (deleted) {
         triggerServicesRevalidation(categoryKey, slug);
         return NextResponse.json({

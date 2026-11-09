@@ -5,7 +5,10 @@ import {
   FileText, ShieldCheck, CheckCircle2, ChevronRight, 
   MapPin, Phone, Mail, Globe, Lock, Scale, Award, Terminal
 } from 'lucide-react';
-import { getPageData } from '@/lib/pagesData';
+import { getLivePageData } from '@/lib/pagesData';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'Terms of Service & Agency Engagement Charter | Zaviroq',
@@ -26,8 +29,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function TermsPage() {
-  const legalData = getPageData('legal') || {};
+export default async function TermsPage() {
+  const legalData = await getLivePageData('legal') || {};
   const effectiveDate = legalData.effectiveDate || 'November 2026';
   const version = legalData.version || '3.2 Enterprise';
   const contactEmail = legalData.contactEmail || 'info@zaviroq.com';

@@ -4,8 +4,8 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import ServicesGrid from '../../components/ServicesGrid';
 import { servicesMasterData } from '@/data/servicesMasterData';
-import { getLiveServicesCatalog } from '@/lib/servicesCatalog';
-import { getPageData } from '@/lib/pagesData';
+import { getLiveServicesCatalogAsync } from '@/lib/servicesCatalog';
+import { getLivePageData } from '@/lib/pagesData';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -37,10 +37,10 @@ export default async function ServicesPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const servicesData = getPageData<any>('services', {});
+  const servicesData = await getLivePageData<any>('services', {});
   const hero = servicesData?.hero || {};
 
-  const liveCatalog = getLiveServicesCatalog();
+  const liveCatalog = await getLiveServicesCatalogAsync();
   const catalogSource = liveCatalog.length > 0 ? liveCatalog : servicesMasterData;
 
   const categoriesMeta = catalogSource.map(cat => ({

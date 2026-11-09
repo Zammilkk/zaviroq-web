@@ -6,7 +6,10 @@ import {
   MapPin, Phone, Mail, Globe, ArrowRight, ChevronRight,
   Server, UserCheck, AlertCircle
 } from 'lucide-react';
-import { getPageData } from '@/lib/pagesData';
+import { getLivePageData } from '@/lib/pagesData';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'Privacy & Data Governance Policy | Zaviroq',
@@ -27,8 +30,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PrivacyPage() {
-  const legalData = getPageData('legal') || {};
+export default async function PrivacyPage() {
+  const legalData = await getLivePageData('legal') || {};
   const effectiveDate = legalData.effectiveDate || 'November 2026';
   const version = legalData.version || '3.2 Enterprise';
   const contactEmail = legalData.contactEmail || 'info@zaviroq.com';

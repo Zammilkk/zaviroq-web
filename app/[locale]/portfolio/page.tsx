@@ -9,7 +9,10 @@ import {
   Trophy, Sparkles, CheckCircle2, ArrowUpRight,
   ShieldCheck, Gem
 } from 'lucide-react';
-import { getPageData } from '@/lib/pagesData';
+import { getLivePageData } from '@/lib/pagesData';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'Our Portfolio | Crafting Digital Experiences That Drive Real Results | Zaviroq',
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
 
 export default async function PortfolioPage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
-  const portfolioData = getPageData<any>('portfolio', {});
+  const portfolioData = await getLivePageData<any>('portfolio', {});
   const hero = portfolioData?.hero || {};
   const stats = portfolioData?.stats || [];
   const cta = portfolioData?.cta || {};

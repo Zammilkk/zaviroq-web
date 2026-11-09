@@ -1,16 +1,9 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
-import { createClient as createSupabaseClient } from '@supabase/supabase-js';
+import { getServiceSupabase } from '@/lib/supabaseServer';
 
 const uploadDir = path.join(process.cwd(), 'public', 'uploads');
-
-function getServiceSupabase() {
-  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
-  if (!url || !key) return null;
-  return createSupabaseClient(url, key);
-}
 
 export async function POST(request: Request) {
   try {
@@ -46,10 +39,6 @@ export async function POST(request: Request) {
       }, { status: 400 });
     }
 
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
-    }
-
     // Sanitize filename
     const originalName = file.name || 'image.png';
     const ext = path.extname(originalName).toLowerCase() || '.png';
@@ -62,26 +51,49 @@ export async function POST(request: Request) {
     const uniqueFileName = `${baseName}-${timestamp}${ext}`;
     const filePath = path.join(uploadDir, uniqueFileName);
 
-    // Write file to public/uploads
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
-    fs.writeFileSync(filePath, buffer);
 
-    const publicUrl = `/uploads/${uniqueFileName}`;
+    // 1. Try local filesystem write (for local dev environments)
+    let localSaved = false;
+    try {
+      if (!fs.existsSync(uploadDir)) {
+        fs.mkdirSync(uploadDir, { recursive: true });
+      }
+      fs.writeFileSync(filePath, buffer);
+      localSaved = true;
+    } catch (fsErr) {
+      // In read-only serverless environments like Vercel, EROFS is expected.
+      // Supabase Storage handles persistent hosting.
+    }
 
-    // Optional Supabase Storage mirror
+    let publicUrl = `/uploads/${uniqueFileName}`;
+
+    // 2. Upload to Supabase Storage public bucket
     try {
       const supabase = getServiceSupabase();
       if (supabase) {
-        await supabase.storage
+        const { error: uploadError } = await supabase.storage
           .from('site-assets')
           .upload(`uploads/${uniqueFileName}`, buffer, {
             contentType: file.type,
             upsert: true
           });
+
+        if (!uploadError) {
+          const { data: publicData } = supabase.storage
+            .from('site-assets')
+            .getPublicUrl(`uploads/${uniqueFileName}`);
+
+          if (publicData?.publicUrl) {
+            publicUrl = publicData.publicUrl;
+          }
+        } else {
+          console.warn('Supabase upload warning:', uploadError.message);
+        }
       }
-    } catch (e) {
-      // Local fallback is primary
+    } catch (storageErr) {
+      console.warn('Supabase storage execution error:', storageErr);
     }
 
     return NextResponse.json({
@@ -91,7 +103,8 @@ export async function POST(request: Request) {
       originalName: file.name,
       size: file.size,
       mimeType: file.type,
-      message: 'File successfully uploaded from device!'
+      storage: publicUrl.startsWith('http') ? 'supabase' : 'local',
+      message: 'File successfully uploaded and hosted!'
     });
 
   } catch (err: any) {

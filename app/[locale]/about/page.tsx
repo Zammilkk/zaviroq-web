@@ -4,15 +4,18 @@ import { ArrowRight, Layers } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import ThinkingSection from '../../components/ThinkingSection';
 import PremiumAbout from '../../components/PremiumAbout';
-import { getPageData } from '@/lib/pagesData';
+import { getLivePageData } from '@/lib/pagesData';
 import type { Metadata } from 'next';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = 'About Zaviroq | Digital Marketing & Web Development Agency';
-  const description = 'Learn about Zaviroq, our mission, and our team of digital marketing, SEO, and web development specialists scaling brands across Mangalore, India, the UAE, and Saudi Arabia.';
+  const aboutData = await getLivePageData<any>('about', {});
+  const seo = aboutData?.seo || {};
+  const title = seo.title || 'About Zaviroq | Digital Marketing & Web Development Agency';
+  const description = seo.description || 'Learn about Zaviroq, our mission, and our team of digital marketing, SEO, and web development specialists scaling brands across Mangalore, India, the UAE, and Saudi Arabia.';
+  const ogImage = seo.ogImage || '/og-image.png';
 
   return {
     title,
@@ -29,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
       images: [
         {
-          url: 'https://www.zaviroq.com/og-image.png',
+          url: ogImage,
           width: 1200,
           height: 630,
           alt: 'About Zaviroq',
@@ -40,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://www.zaviroq.com/og-image.png'],
+      images: [ogImage],
     },
     robots: {
       index: true,
@@ -51,7 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
-  const aboutData = getPageData<any>('about', {});
+  const aboutData = await getLivePageData<any>('about', {});
   const hero = aboutData?.hero || {};
   const stats = aboutData?.stats || [
     { value: '360+', label: 'Projects Delivered' },

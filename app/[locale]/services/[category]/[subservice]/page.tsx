@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { servicesMasterData, SubServiceItem, ParentCategoryItem } from '@/data/servicesMasterData';
-import { getLiveServicesCatalog } from '@/lib/servicesCatalog';
+import { getLiveServicesCatalogAsync, getLiveServicesCatalog } from '@/lib/servicesCatalog';
 import { routing } from '@/i18n/routing';
 import RevealOnScroll from '../../../RevealOnScroll';
 import { CategoryFaqAccordion, CategoryDiagnosticMatrix } from '../CategoryInteractiveWidgets';
@@ -48,7 +48,7 @@ export async function generateStaticParams() {
 // Sub-Service Dynamic Metadata
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, subservice } = await params;
-  const liveCatalog = getLiveServicesCatalog();
+  const liveCatalog = await getLiveServicesCatalogAsync();
   const parent = liveCatalog.find((c) => c.slug === category) || servicesMasterData.find((c) => c.slug === category);
   if (!parent) return { title: 'Service | Zaviroq' };
 
@@ -558,7 +558,7 @@ function getDiagnosticComparisonRows(parentSlug: string) {
 
 export default async function SubServicePage({ params }: Props) {
   const { category, subservice } = await params;
-  const liveCatalog = getLiveServicesCatalog();
+  const liveCatalog = await getLiveServicesCatalogAsync();
   const parent = liveCatalog.find((c) => c.slug === category) || servicesMasterData.find((c) => c.slug === category);
   if (!parent) notFound();
 
