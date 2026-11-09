@@ -785,16 +785,9 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* Navbar Right (Theme Toggle, Lang, CTA, Hamburger) */}
+            {/* Navbar Right (Theme Toggle, CTA, Hamburger) */}
             <div className={styles.navbarRight}>
               <ThemeToggle />
-
-              <div className={styles.navDivider}></div>
-
-              <div className={styles.langSelector} title="Language">
-                <Globe size={14} className={styles.topbarIcon} />
-                <span>EN</span>
-              </div>
 
               {/* Tablet & Desktop CTA button */}
               <Link href="/contact" className={`${styles.ctaBtn} ${styles.desktopCtaBtn}`} onClick={closeMenu}>

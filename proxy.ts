@@ -8,8 +8,13 @@ export default function proxy(request: NextRequest) {
   const host = request.headers.get('host') || '';
   const proto = request.headers.get('x-forwarded-proto');
 
-  // Strip /en prefix from any URL and 301 redirect to clean path
+  // Strip /ar or /en prefix from any URL and 301 redirect to clean path
   const pathname = request.nextUrl.pathname;
+  if (pathname === '/ar' || pathname.startsWith('/ar/')) {
+    const cleanPath = pathname.replace(/^\/ar/, '') || '/';
+    const newUrl = new URL(cleanPath + request.nextUrl.search, request.url);
+    return NextResponse.redirect(newUrl, 301);
+  }
   if (pathname === '/en' || pathname.startsWith('/en/')) {
     const cleanPath = pathname.replace(/^\/en/, '') || '/';
     const newUrl = new URL(cleanPath + request.nextUrl.search, request.url);

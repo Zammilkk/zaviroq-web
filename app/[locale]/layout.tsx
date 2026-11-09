@@ -1,5 +1,5 @@
 import {NextIntlClientProvider} from 'next-intl';
-import {getMessages} from 'next-intl/server';
+import {getMessages, setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
 import Script from 'next/script';
@@ -115,15 +115,16 @@ export default async function LocaleLayout({
   params: Promise<{locale: string}>;
 }) {
   const {locale} = await params;
+  setRequestLocale(locale);
 
-  if (!routing.locales.includes(locale as 'en' | 'ar')) {
+  if (!routing.locales.includes(locale as any)) {
     notFound();
   }
 
   const messages = await getMessages();
 
   return (
-    <html lang={locale === 'ar' ? 'ar' : 'en-IN'} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-theme="light" suppressHydrationWarning>
+    <html lang="en-IN" dir="ltr" data-theme="light" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -217,7 +218,7 @@ export default async function LocaleLayout({
                       "telephone": "+917483830582",
                       "contactType": "customer service",
                       "areaServed": ["IN", "AE", "SA"],
-                      "availableLanguage": ["en", "ar", "kn", "hi"]
+                      "availableLanguage": ["en", "kn", "hi"]
                     }
                   ]
                 },
@@ -227,7 +228,7 @@ export default async function LocaleLayout({
                   "url": "https://www.zaviroq.com",
                   "name": "Zaviroq",
                   "publisher": { "@id": "https://www.zaviroq.com/#organization" },
-                  "inLanguage": ["en-IN", "ar"]
+                  "inLanguage": ["en-IN"]
                 }
               ]
             })

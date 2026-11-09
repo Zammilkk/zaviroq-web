@@ -2,21 +2,15 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter, usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import styles from './not-found.module.css';
 import { 
   Compass, Building2, Sparkles, ArrowRight, Home, 
-  Search, Rocket, AlertTriangle, Terminal, ChevronRight,
-  ShieldAlert, RefreshCw, PhoneCall
+  Search, Terminal, ChevronRight, PhoneCall
 } from 'lucide-react';
 
 export default function NotFound() {
   const router = useRouter();
-  const pathname = usePathname();
-  const isArabic = pathname?.startsWith('/ar');
-  const locale = isArabic ? 'ar' : 'en';
-  const prefix = isArabic ? '/ar' : '';
-
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleSearch = (e: React.FormEvent) => {
@@ -25,90 +19,58 @@ export default function NotFound() {
     if (!query) return;
 
     if (query.includes('indus') || query.includes('real estate') || query.includes('health') || query.includes('travel')) {
-      router.push(`${prefix}/industries`);
+      router.push('/industries');
     } else if (query.includes('serv') || query.includes('seo') || query.includes('dev') || query.includes('market')) {
-      router.push(`${prefix}/services`);
+      router.push('/services');
     } else if (query.includes('port') || query.includes('work') || query.includes('case')) {
-      router.push(`${prefix}/portfolio`);
+      router.push('/portfolio');
     } else if (query.includes('blog') || query.includes('news') || query.includes('intel')) {
-      router.push(`${prefix}/blog`);
+      router.push('/blog');
     } else if (query.includes('contact') || query.includes('touch') || query.includes('call') || query.includes('hire')) {
-      router.push(`${prefix}/#contact`);
+      router.push('/contact');
     } else {
-      router.push(`${prefix}/services`);
+      router.push('/services');
     }
   };
 
-  const rescueCards = isArabic ? [
-    {
-      title: 'خدماتنا الرقمية',
-      desc: 'استكشف استراتيجيات تحسين محركات البحث، وتطوير الويب، والتسويق عالي الأداء.',
-      icon: Compass,
-      link: `${prefix}/services`
-    },
-    {
-      title: 'القطاعات والصناعات',
-      desc: 'حلول متخصصة للعقارات، الرعاية الصحية، التجارة الإلكترونية والشركات.',
-      icon: Building2,
-      link: `${prefix}/industries`
-    },
-    {
-      title: 'أعمالنا ونتائجنا',
-      desc: 'شاهد دراسات الحالة الحقيقية ونمو العائد الاستثماري لشركائنا التجاريين.',
-      icon: Sparkles,
-      link: `${prefix}/portfolio`
-    },
-    {
-      title: 'استشارة هندسية',
-      desc: 'تواصل مع فريقنا في دبي ومانغالور لتصميم استراتيجية نمو أعمالك.',
-      icon: PhoneCall,
-      link: `${prefix}/#contact`
-    }
-  ] : [
+  const rescueCards = [
     {
       title: 'Digital Services',
       desc: 'Full-funnel organic search SEO, performance media, engineering and content systems.',
       icon: Compass,
-      link: `${prefix}/services`
+      link: '/services'
     },
     {
       title: 'Industries We Power',
       desc: 'Tailored digital solutions for Real Estate, Healthcare, E-Commerce, and Corporate B2B.',
       icon: Building2,
-      link: `${prefix}/industries`
+      link: '/industries'
     },
     {
       title: 'Portfolio & Case Studies',
       desc: 'Inspect audited performance metrics, brand transformations, and proven client ROI.',
       icon: Sparkles,
-      link: `${prefix}/portfolio`
+      link: '/portfolio'
     },
     {
       title: 'Strategic Consultation',
       desc: 'Connect directly with our growth engineering teams in Dubai and Mangalore.',
       icon: PhoneCall,
-      link: `${prefix}/#contact`
+      link: '/contact'
     }
   ];
 
-  const quickChips = isArabic ? [
-    { label: 'تحسين محركات البحث', url: `${prefix}/services/seo` },
-    { label: 'التسويق بالأداء', url: `${prefix}/services/performance-marketing` },
-    { label: 'تسويق المحتوى', url: `${prefix}/services/digital-marketing/content-marketing` },
-    { label: 'تطوير البرمجيات والويب', url: `${prefix}/services/web-development` },
-    { label: 'التسويق العقاري', url: `${prefix}/industries` },
-    { label: 'تواصل معنا', url: `${prefix}/#contact` }
-  ] : [
-    { label: 'Technical SEO', url: `${prefix}/services/seo` },
-    { label: 'Performance Marketing', url: `${prefix}/services/performance-marketing` },
-    { label: 'Content Marketing', url: `${prefix}/services/digital-marketing/content-marketing` },
-    { label: 'Web & App Engineering', url: `${prefix}/services/web-development` },
-    { label: 'Real Estate Growth', url: `${prefix}/industries` },
-    { label: 'Contact Architecture', url: `${prefix}/#contact` }
+  const quickChips = [
+    { label: 'Technical SEO', url: '/services/seo' },
+    { label: 'Performance Marketing', url: '/services/paid-advertising' },
+    { label: 'Content Marketing', url: '/services/social-media-marketing' },
+    { label: 'Web & App Engineering', url: '/services/website-development' },
+    { label: 'Real Estate Growth', url: '/industries' },
+    { label: 'Contact Architecture', url: '/contact' }
   ];
 
   return (
-    <main className={styles.notFoundWrapper} dir={isArabic ? 'rtl' : 'ltr'}>
+    <main className={styles.notFoundWrapper} dir="ltr">
       {/* Ambient background glows */}
       <div className={styles.ambientGlowPrimary} />
       <div className={styles.ambientGlowSecondary} />
@@ -118,7 +80,7 @@ export default function NotFound() {
         {/* Top telemetry status badge */}
         <div className={styles.statusBadge}>
           <span className={styles.pulseDot} />
-          <span>{isArabic ? 'استثناء نظام // خطأ 404' : 'SYSTEM EXCEPTION // ERROR 404'}</span>
+          <span>SYSTEM EXCEPTION // ERROR 404</span>
         </div>
 
         {/* 404 Visual with Orbit effect */}
@@ -129,13 +91,11 @@ export default function NotFound() {
 
         {/* Title and Description */}
         <h2 className={styles.title}>
-          {isArabic ? 'المسار تائه في الفضاء الرقمي' : 'Lost in the Digital Expanse'}
+          Lost in the Digital Expanse
         </h2>
 
         <p className={styles.description}>
-          {isArabic 
-            ? 'المسار أو الصفحة التي تبحث عنها غير متوفرة في بنية نظامنا الرقمية أو تم نقلها إلى عنوان جديد. لا تقلق، يمكنك استخدام محرك البحث السريع أو القفز إلى أحد الأقسام الرئيسية أدناه.'
-            : "The coordinate or page you are attempting to reach has drifted beyond our perimeter. It may have been relocated, updated, or decommissioned. Let our navigation matrix guide you back."}
+          The coordinate or page you are attempting to reach has drifted beyond our perimeter. It may have been relocated, updated, or decommissioned. Let our navigation matrix guide you back.
         </p>
 
         {/* Quick Search Form */}
@@ -145,12 +105,12 @@ export default function NotFound() {
             <input 
               type="text" 
               className={styles.searchInput}
-              placeholder={isArabic ? 'ابحث عن خدمة أو قطاع أو صفحة...' : 'Search services, industries, or keywords...'}
+              placeholder="Search services, industries, or keywords..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
             <button type="submit" className={styles.searchBtn}>
-              <span>{isArabic ? 'انتقال' : 'Navigate'}</span>
+              <span>Navigate</span>
               <ArrowRight size={14} />
             </button>
           </form>
@@ -158,20 +118,20 @@ export default function NotFound() {
 
         {/* Action Buttons */}
         <div className={styles.actionGroup}>
-          <Link href={prefix || '/'} className={styles.btnPrimaryGlow}>
+          <Link href="/" className={styles.btnPrimaryGlow}>
             <Home size={17} />
-            <span>{isArabic ? 'العودة للمنصة الرئيسية' : 'Return to Control Center'}</span>
+            <span>Return to Control Center</span>
           </Link>
 
-          <Link href={`${prefix}/services`} className={styles.btnSecondaryOutline}>
+          <Link href="/services" className={styles.btnSecondaryOutline}>
             <Compass size={17} />
-            <span>{isArabic ? 'استعراض جميع الخدمات' : 'Explore All Services'}</span>
+            <span>Explore All Services</span>
           </Link>
         </div>
 
         {/* Popular Quick Route Chips */}
         <div className={styles.rescueHeader}>
-          {isArabic ? 'مسارات الوصول السريع' : 'High Priority Routes'}
+          High Priority Routes
         </div>
         <div className={styles.chipsRow}>
           {quickChips.map((chip, idx) => (
@@ -204,9 +164,7 @@ export default function NotFound() {
         <div className={styles.telemetryFooter}>
           <Terminal size={13} color="#818cf8" />
           <span>
-            {isArabic 
-              ? 'الخادم: دبي / الرياض / الولايات المتحدة • الحالة: تشغيل مستقر • التشفير: TLS 1.3' 
-              : 'EDGE: DXB / RUH / US-EAST • PROTOCOL: TLS 1.3 • VECTOR: HTTP/3 ACTIVE'}
+            EDGE: DXB / RUH / US-EAST • PROTOCOL: TLS 1.3 • VECTOR: HTTP/3 ACTIVE
           </span>
         </div>
       </div>
