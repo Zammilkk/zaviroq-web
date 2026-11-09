@@ -1,5 +1,9 @@
 import styles from './page.module.css';
 import type { Metadata } from 'next';
+import { getLivePageData } from '@/lib/pagesData';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'Performance Marketing & Paid Ads Agency | Zaviroq',
@@ -24,6 +28,9 @@ export const metadata: Metadata = {
 
 export default async function ServicesCategoryPage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
+  const pageData = (await getLivePageData('performance_marketing').catch(() => null)) as any;
+  const hero = pageData?.hero || {};
+
   return (
     <div className={styles.pageWrapper}>
       <section className={styles.heroTop}>
@@ -33,21 +40,25 @@ export default async function ServicesCategoryPage({params}: {params: Promise<{l
         <div className={styles.heroTopContainer}>
           <div className={styles.heroTopLeft}>
             <div className={styles.heroEyebrow}>
-              <span className={styles.eyebrowLine}></span> AGGRESSIVE GROWTH
+              <span className={styles.eyebrowLine}></span> {hero.badge || 'AGGRESSIVE GROWTH'}
             </div>
             
             <h1 className={styles.heroTopTitle}>
-              Performance<br />
-              <span className={styles.heroHighlight}>Marketing.</span>
+              {hero.title || 'Performance'}<br />
+              <span className={styles.heroHighlight}>{hero.accentTitle || 'Marketing.'}</span>
             </h1>
             
             <p className={styles.heroTopSub}>
-              Google, Meta, LinkedIn, TikTok & PPC
+              {hero.description || 'Google, Meta, LinkedIn, TikTok & PPC'}
             </p>
           </div>
           <div className={styles.heroTopRight}>
             <div className={styles.heroTopImageWrapper}>
-              <img src="/assets/images/services-hero-bg.png" alt="MARKETING" className={styles.heroTopImage} />
+              <img 
+                src={hero.image || '/assets/images/services-hero-bg.png'} 
+                alt="MARKETING" 
+                className={styles.heroTopImage} 
+              />
             </div>
           </div>
         </div>

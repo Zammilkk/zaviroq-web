@@ -1,5 +1,9 @@
 import styles from './page.module.css';
 import type { Metadata } from 'next';
+import { getLivePageData } from '@/lib/pagesData';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'Branding & Design Agency | Zaviroq Creative Studio',
@@ -24,6 +28,9 @@ export const metadata: Metadata = {
 
 export default async function ServicesCategoryPage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
+  const pageData = (await getLivePageData('branding_design').catch(() => null)) as any || (await getLivePageData('branding').catch(() => null)) as any;
+  const hero = pageData?.hero || {};
+
   return (
     <div className={styles.pageWrapper}>
       <section className={styles.heroTop}>
@@ -33,21 +40,25 @@ export default async function ServicesCategoryPage({params}: {params: Promise<{l
         <div className={styles.heroTopContainer}>
           <div className={styles.heroTopLeft}>
             <div className={styles.heroEyebrow}>
-              <span className={styles.eyebrowLine}></span> CREATIVE DESIGN
+              <span className={styles.eyebrowLine}></span> {hero.badge || 'CREATIVE DESIGN'}
             </div>
             
             <h1 className={styles.heroTopTitle}>
-              Branding &<br />
-              <span className={styles.heroHighlight}>Design.</span>
+              {hero.title || 'Branding &'}<br />
+              <span className={styles.heroHighlight}>{hero.accentTitle || 'Design.'}</span>
             </h1>
             
             <p className={styles.heroTopSub}>
-              Logo, Identity, Profiles & Social Media Design
+              {hero.description || 'Logo, Identity, Profiles & Social Media Design'}
             </p>
           </div>
           <div className={styles.heroTopRight}>
             <div className={styles.heroTopImageWrapper}>
-              <img src="/assets/images/services-hero-bg.png" alt="BRANDING" className={styles.heroTopImage} />
+              <img 
+                src={hero.image || '/assets/images/services-hero-bg.png'} 
+                alt="BRANDING" 
+                className={styles.heroTopImage} 
+              />
             </div>
           </div>
         </div>

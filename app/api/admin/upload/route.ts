@@ -46,7 +46,8 @@ export async function POST(request: Request) {
       .replace(/-+/g, '-');
 
     const timestamp = Date.now();
-    const uniqueFileName = `${baseName}-${timestamp}${ext}`;
+    const safeBase = baseName || 'asset';
+    const uniqueFileName = `${safeBase}-${timestamp}${ext}`;
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
@@ -61,7 +62,7 @@ export async function POST(request: Request) {
         const { error: uploadError } = await supabase.storage
           .from('site-assets')
           .upload(`uploads/${uniqueFileName}`, buffer, {
-            contentType: file.type || 'image/png',
+            contentType: file.type || (ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg'),
             upsert: true
           });
 
@@ -81,23 +82,21 @@ export async function POST(request: Request) {
       console.warn('Supabase storage upload execution error:', storageErr);
     }
 
-    // 2. In local development only (when not in serverless), also write to local /public/uploads
-    if (!isServerless) {
+    // 2. Only if Supabase was unavailable AND we are in local dev, try writing to local /public/uploads
+    if (!publicUrl && !isServerless) {
       try {
         const uploadDir = path.join(process.cwd(), 'public', 'uploads');
         if (!fs.existsSync(uploadDir)) {
           fs.mkdirSync(uploadDir, { recursive: true });
         }
         fs.writeFileSync(path.join(uploadDir, uniqueFileName), buffer);
-        if (!publicUrl) {
-          publicUrl = `/uploads/${uniqueFileName}`;
-        }
+        publicUrl = `/uploads/${uniqueFileName}`;
       } catch (fsErr) {
         console.warn('Local disk write skipped:', fsErr);
       }
     }
 
-    // 3. Fallback: If cloud storage was unavailable and no URL was generated, use a safe Data URI
+    // 3. Fallback: If cloud storage was unavailable and local disk was unwritable, use safe Base64 Data URI
     if (!publicUrl) {
       const base64 = buffer.toString('base64');
       const mime = file.type || (ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg');

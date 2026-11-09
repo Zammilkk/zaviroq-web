@@ -187,7 +187,11 @@ export async function updateLiveCategoryAsync(categorySlug: string, updatedData:
 
 export function updateLiveSubservice(categorySlug: string, subserviceSlug: string, updatedSubservice: Partial<SubServiceItem>): boolean {
   const catalog = getLiveServicesCatalog();
-  const catIdx = catalog.findIndex(c => c.slug === categorySlug);
+  let catIdx = catalog.findIndex(c => c.slug === categorySlug);
+  if (catIdx < 0 || !catalog[catIdx]?.subservices?.some(s => s.slug === subserviceSlug)) {
+    const found = catalog.findIndex(c => c.subservices?.some(s => s.slug === subserviceSlug));
+    if (found >= 0) catIdx = found;
+  }
   if (catIdx < 0) return false;
 
   const subIdx = catalog[catIdx].subservices.findIndex(s => s.slug === subserviceSlug);
@@ -203,7 +207,11 @@ export function updateLiveSubservice(categorySlug: string, subserviceSlug: strin
 
 export async function updateLiveSubserviceAsync(categorySlug: string, subserviceSlug: string, updatedSubservice: Partial<SubServiceItem>): Promise<boolean> {
   const catalog = await getLiveServicesCatalogAsync();
-  const catIdx = catalog.findIndex(c => c.slug === categorySlug);
+  let catIdx = catalog.findIndex(c => c.slug === categorySlug);
+  if (catIdx < 0 || !catalog[catIdx]?.subservices?.some(s => s.slug === subserviceSlug)) {
+    const found = catalog.findIndex(c => c.subservices?.some(s => s.slug === subserviceSlug));
+    if (found >= 0) catIdx = found;
+  }
   if (catIdx < 0) return false;
 
   const subIdx = catalog[catIdx].subservices.findIndex(s => s.slug === subserviceSlug);

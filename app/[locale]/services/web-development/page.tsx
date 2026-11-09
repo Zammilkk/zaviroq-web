@@ -1,5 +1,9 @@
 import styles from './page.module.css';
 import type { Metadata } from 'next';
+import { getLivePageData } from '@/lib/pagesData';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'Website Design & Web Development Services | Zaviroq',
@@ -24,6 +28,9 @@ export const metadata: Metadata = {
 
 export default async function ServicesCategoryPage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
+  const pageData = (await getLivePageData('web_development').catch(() => null)) as any;
+  const hero = pageData?.hero || {};
+
   return (
     <div className={styles.pageWrapper}>
       <section className={styles.heroTop}>
@@ -33,21 +40,25 @@ export default async function ServicesCategoryPage({params}: {params: Promise<{l
         <div className={styles.heroTopContainer}>
           <div className={styles.heroTopLeft}>
             <div className={styles.heroEyebrow}>
-              <span className={styles.eyebrowLine}></span> WEB DEVELOPMENT
+              <span className={styles.eyebrowLine}></span> {hero.badge || 'WEB DEVELOPMENT'}
             </div>
             
             <h1 className={styles.heroTopTitle}>
-              Custom Web<br />
-              <span className={styles.heroHighlight}>Development.</span>
+              {hero.title || 'Custom Web'}<br />
+              <span className={styles.heroHighlight}>{hero.accentTitle || 'Development.'}</span>
             </h1>
             
             <p className={styles.heroTopSub}>
-              Custom, Business, Next.js & React Development
+              {hero.description || 'Custom, Business, Next.js & React Development'}
             </p>
           </div>
           <div className={styles.heroTopRight}>
             <div className={styles.heroTopImageWrapper}>
-              <img src="/assets/images/services-bg.png" alt="WEB DEV" className={styles.heroTopImage} />
+              <img 
+                src={hero.image || '/assets/images/services-bg.png'} 
+                alt="WEB DEV" 
+                className={styles.heroTopImage} 
+              />
             </div>
           </div>
         </div>

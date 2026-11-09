@@ -5,6 +5,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { servicesMasterData, SubServiceItem, ParentCategoryItem } from '@/data/servicesMasterData';
 import { getLiveServicesCatalogAsync, getLiveServicesCatalog } from '@/lib/servicesCatalog';
+import { getLivePageData } from '@/lib/pagesData';
 import { routing } from '@/i18n/routing';
 import RevealOnScroll from '../../../RevealOnScroll';
 import { CategoryFaqAccordion, CategoryDiagnosticMatrix } from '../CategoryInteractiveWidgets';
@@ -683,6 +684,11 @@ export default async function SubServicePage({ params }: Props) {
   const finalExecutionSteps = (sub as any).process && (sub as any).process.length > 0 ? (sub as any).process : executionSteps;
   const finalComparisonRows = (sub as any).comparisonRows && (sub as any).comparisonRows.length > 0 ? (sub as any).comparisonRows : getDiagnosticComparisonRows(parent.slug);
 
+  // Cross-compatibility: check both services catalog and pagesData bundle for uploaded custom hero graphics
+  const pageBundleKey = subservice.replace(/-/g, '_');
+  const liveSubPage = await getLivePageData(pageBundleKey).catch(() => null) as any;
+  const subHeroImage = (sub as any).image || liveSubPage?.hero?.image || getSubserviceHeroGraphic(parent.slug);
+
   return (
     <div className={styles.container}>
       {/* Schema.org Injections */}
@@ -717,7 +723,7 @@ export default async function SubServicePage({ params }: Props) {
           <div className={styles.heroEyebrowRow}>
             <div className={styles.eyebrowPill}>
               <Sparkles size={14} />
-              <span>{(sub as any).eyebrow || getSubserviceEyebrow(sub.slug, sub.shortDesc)}</span>
+              <span>{(sub as any).eyebrow || liveSubPage?.hero?.badge || getSubserviceEyebrow(sub.slug, sub.shortDesc)}</span>
             </div>
 
             <div className={styles.eyebrowPill}>
@@ -730,11 +736,11 @@ export default async function SubServicePage({ params }: Props) {
           <div className={styles.heroGridTwoCol}>
             <div className={styles.heroContentLeft}>
               <h1 className={styles.heroTitleTwoCol}>
-                {(sub as any).headline ? (sub as any).headline : getSubserviceHeadline(sub.slug, sub.title)}
+                {(sub as any).headline ? (sub as any).headline : (liveSubPage?.hero?.title ? `${liveSubPage.hero.title} ${liveSubPage.hero.accentTitle || ''}` : getSubserviceHeadline(sub.slug, sub.title))}
               </h1>
 
               <p className={styles.heroSubTwoCol}>
-                {sub.heroDesc}
+                {liveSubPage?.hero?.description || sub.heroDesc}
               </p>
 
               <div className={styles.heroBtnRow}>
@@ -753,7 +759,7 @@ export default async function SubServicePage({ params }: Props) {
             <div className={styles.heroVisualContainer}>
               <div className={styles.heroVisualGlow} />
               <img 
-                src={(sub as any).image || getSubserviceHeroGraphic(parent.slug)}
+                src={subHeroImage}
                 alt={`Zaviroq ${sub.title} Framework Mangalore`}
                 className={styles.funnelImg}
               />
