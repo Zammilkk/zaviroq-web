@@ -3,8 +3,6 @@ import fs from 'fs';
 import path from 'path';
 import { getServiceSupabase } from '@/lib/supabaseServer';
 
-const uploadDir = path.join(process.cwd(), 'public', 'uploads');
-
 export async function POST(request: Request) {
   try {
     const formData = await request.formData();
@@ -49,34 +47,21 @@ export async function POST(request: Request) {
 
     const timestamp = Date.now();
     const uniqueFileName = `${baseName}-${timestamp}${ext}`;
-    const filePath = path.join(uploadDir, uniqueFileName);
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // 1. Try local filesystem write (for local dev environments)
-    let localSaved = false;
-    try {
-      if (!fs.existsSync(uploadDir)) {
-        fs.mkdirSync(uploadDir, { recursive: true });
-      }
-      fs.writeFileSync(filePath, buffer);
-      localSaved = true;
-    } catch (fsErr) {
-      // In read-only serverless environments like Vercel, EROFS is expected.
-      // Supabase Storage handles persistent hosting.
-    }
+    let publicUrl = '';
+    const isServerless = process.env.VERCEL === '1' || process.env.AWS_LAMBDA_FUNCTION_NAME !== undefined || process.env.NODE_ENV === 'production';
 
-    let publicUrl = `/uploads/${uniqueFileName}`;
-
-    // 2. Upload to Supabase Storage public bucket
+    // 1. Upload to Supabase Storage (Primary Cloud Storage for Vercel/Production)
     try {
       const supabase = getServiceSupabase();
       if (supabase) {
         const { error: uploadError } = await supabase.storage
           .from('site-assets')
           .upload(`uploads/${uniqueFileName}`, buffer, {
-            contentType: file.type,
+            contentType: file.type || 'image/png',
             upsert: true
           });
 
@@ -89,11 +74,34 @@ export async function POST(request: Request) {
             publicUrl = publicData.publicUrl;
           }
         } else {
-          console.warn('Supabase upload warning:', uploadError.message);
+          console.warn('Supabase storage upload returned error:', uploadError.message);
         }
       }
     } catch (storageErr) {
-      console.warn('Supabase storage execution error:', storageErr);
+      console.warn('Supabase storage upload execution error:', storageErr);
+    }
+
+    // 2. In local development only (when not in serverless), also write to local /public/uploads
+    if (!isServerless) {
+      try {
+        const uploadDir = path.join(process.cwd(), 'public', 'uploads');
+        if (!fs.existsSync(uploadDir)) {
+          fs.mkdirSync(uploadDir, { recursive: true });
+        }
+        fs.writeFileSync(path.join(uploadDir, uniqueFileName), buffer);
+        if (!publicUrl) {
+          publicUrl = `/uploads/${uniqueFileName}`;
+        }
+      } catch (fsErr) {
+        console.warn('Local disk write skipped:', fsErr);
+      }
+    }
+
+    // 3. Fallback: If cloud storage was unavailable and no URL was generated, use a safe Data URI
+    if (!publicUrl) {
+      const base64 = buffer.toString('base64');
+      const mime = file.type || (ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg');
+      publicUrl = `data:${mime};base64,${base64}`;
     }
 
     return NextResponse.json({
@@ -103,12 +111,12 @@ export async function POST(request: Request) {
       originalName: file.name,
       size: file.size,
       mimeType: file.type,
-      storage: publicUrl.startsWith('http') ? 'supabase' : 'local',
+      storage: publicUrl.startsWith('http') ? 'supabase' : (publicUrl.startsWith('data:') ? 'inline-base64' : 'local'),
       message: 'File successfully uploaded and hosted!'
     });
 
   } catch (err: any) {
-    console.error('File upload error:', err);
+    console.error('File upload fatal error:', err);
     return NextResponse.json({
       success: false,
       error: err?.message || 'Server error while processing device upload.'
