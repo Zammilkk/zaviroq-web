@@ -23,6 +23,7 @@ export default function AdminDashboard() {
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
   const [showSectionEditor, setShowSectionEditor] = useState(false);
   const [timeRange, setTimeRange] = useState('30');
+  const [leadsCount, setLeadsCount] = useState<number | null>(null);
 
   // Fetch content on mount
   useEffect(() => {
@@ -42,6 +43,14 @@ export default function AdminDashboard() {
       .finally(() => {
         setLoading(false);
       });
+
+    fetch('/api/admin/leads')
+      .then(res => res.json())
+      .then((data: any) => {
+        const list = Array.isArray(data) ? data : (Array.isArray(data?.data) ? data.data : (Array.isArray(data?.leads) ? data.leads : []));
+        setLeadsCount(list.length);
+      })
+      .catch(() => {});
   }, []);
 
   const showToast = (message: string, type: 'success' | 'error') => {
@@ -226,21 +235,21 @@ export default function AdminDashboard() {
         </div>
 
         {/* Card 4: New Enquiries */}
-        <div className={styles.saasStatCard}>
+        <Link href="/admin/leads" className={styles.saasStatCard} style={{ textDecoration: 'none', color: 'inherit' }}>
           <div className={styles.saasStatTop}>
             <div className={styles.saasStatIconWrap} style={{ background: '#dcfce7', color: '#16a34a' }}>
               <Mail size={22} />
             </div>
-            <span className={styles.saasStatTrend}>Inbound Leads</span>
+            <span className={styles.saasStatTrend}>Inbound Leads ↗</span>
           </div>
           <h4 className={styles.saasStatLabel}>Client Enquiries</h4>
           <div className={styles.saasStatValueRow}>
-            <span className={styles.saasStatValue}>12</span>
+            <span className={styles.saasStatValue}>{leadsCount !== null ? leadsCount : 0}</span>
           </div>
           <svg className={styles.saasStatWaveSvg} viewBox="0 0 120 60" fill="none">
             <path d="M0 38 C30 48, 60 20, 90 35 C105 42, 115 30, 120 28 L120 60 L0 60 Z" fill="rgba(22, 163, 74, 0.08)" />
           </svg>
-        </div>
+        </Link>
       </div>
 
       {/* ── Middle Grid: Website Traffic & Recent Content ── */}

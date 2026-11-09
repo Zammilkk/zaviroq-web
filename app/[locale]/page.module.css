@@ -1794,17 +1794,27 @@
   }
 
   .heroBtns {
-    flex-direction: column;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    gap: 15px;
+    gap: 10px;
+    box-sizing: border-box;
   }
 
   .heroBtns a {
-    width: 100%;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
     display: flex;
     justify-content: center;
     align-items: center;
     box-sizing: border-box;
+    white-space: nowrap;
+    font-size: clamp(0.72rem, 3.2vw, 0.88rem);
+    padding: 12px 10px;
   }
 
   .web3DConcept {
@@ -1969,11 +1979,19 @@
     font-size: 2.1rem;
   }
   .heroBtns {
-    gap: 12px;
+    gap: 8px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
   }
   .heroBtnMain, .btnSecondary {
-    height: 50px;
-    font-size: 1rem;
+    height: 44px;
+    font-size: clamp(0.72rem, 3.2vw, 0.85rem);
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 8px;
+    white-space: nowrap;
   }
   .sectionHeader h2 {
     font-size: 1.8rem;

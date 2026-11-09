@@ -768,17 +768,40 @@
   }
 
   .ctas {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
     gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     margin-bottom: 26px;
   }
 
   .btnPrimary, .btnPremiumGhost, .btnGhost {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
     padding: 11px 8px;
-    font-size: 0.78rem;
+    font-size: clamp(0.72rem, 3.2vw, 0.85rem);
+    white-space: nowrap;
+    justify-content: center;
+    text-align: center;
+    border-radius: 100px;
+    box-sizing: border-box;
     gap: 5px;
   }
 
+  .btnPrimary span, .btnPremiumGhost span, .btnGhost span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .btnPrimary svg, .btnPremiumGhost svg, .btnGhost svg {
+    flex-shrink: 0;
     width: 13px;
     height: 13px;
   }

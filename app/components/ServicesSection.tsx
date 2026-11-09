@@ -98,6 +98,10 @@ export default function ServicesSection({ content }: { content?: ServicesContent
   };
 
   const handleCardClick = (index: number, linkHref: string) => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      router.push(linkHref);
+      return;
+    }
     if (index === activeIndex) {
       router.push(linkHref);
     } else {
@@ -159,6 +163,9 @@ export default function ServicesSection({ content }: { content?: ServicesContent
                     href={linkHref}
                     className={styles.cardTitleLink}
                     onClick={(e) => {
+                      if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+                        return; // Direct navigation on mobile
+                      }
                       if (!isActive) {
                         e.preventDefault();
                         setActiveIndex(index);

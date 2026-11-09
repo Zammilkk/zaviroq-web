@@ -682,10 +682,42 @@
     gap: 20px;
   }
   .heroCtas {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
     width: 100%;
+    box-sizing: border-box;
+  }
+  .btnWork, .btnServicesUnique {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    padding: 12px 10px;
+    font-size: clamp(0.72rem, 3.2vw, 0.88rem);
+    white-space: nowrap;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    box-sizing: border-box;
+  }
+  .btnWork svg, .btnServicesUnique svg {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+  }
+  .servicesIconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .btnWork span, .btnServicesUnique span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .founderSignature {
     display: none;
