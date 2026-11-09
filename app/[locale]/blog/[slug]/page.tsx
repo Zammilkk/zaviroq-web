@@ -85,6 +85,7 @@ export default async function BlogPostPage({ params }: Props) {
             priority
             sizes="100vw"
             style={{ objectFit: 'cover' }}
+            unoptimized={Boolean(post.image?.startsWith('http') || post.image?.startsWith('data:'))}
           />
         </div>
 

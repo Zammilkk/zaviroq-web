@@ -238,6 +238,7 @@ export default function PortfolioGrid({ locale, initialProjects }: { locale: str
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   quality={95}
                   className={styles.mockupImg}
+                  unoptimized={Boolean(project.image?.startsWith('http') || project.image?.startsWith('data:'))}
                 />
               </div>
 
@@ -296,6 +297,7 @@ export default function PortfolioGrid({ locale, initialProjects }: { locale: str
                 sizes="(max-width: 900px) 100vw, 900px"
                 style={{ objectFit: 'contain' }}
                 className={styles.modalImg}
+                unoptimized={Boolean(selectedProject.image?.startsWith('http') || selectedProject.image?.startsWith('data:'))}
               />
             </div>
 

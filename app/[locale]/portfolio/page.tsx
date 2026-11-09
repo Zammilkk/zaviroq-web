@@ -119,6 +119,7 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
                     height={480}
                     priority
                     className={styles.devicesImage}
+                    unoptimized={Boolean(hero.heroDevicesImg?.startsWith('http') || hero.heroDevicesImg?.startsWith('data:'))}
                   />
                 </div>
 
@@ -263,6 +264,7 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
                   width={340}
                   height={190}
                   className={styles.ctaChartImg}
+                  unoptimized={Boolean(cta.chartImg?.startsWith('http') || cta.chartImg?.startsWith('data:'))}
                 />
               </div>
 
