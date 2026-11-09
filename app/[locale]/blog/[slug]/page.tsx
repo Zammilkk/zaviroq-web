@@ -1,124 +1,196 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './page.module.css';
+import type { Metadata } from 'next';
+import { getBlogPostBySlug, allBlogPosts } from '@/lib/blogData';
+import { ArrowLeft, Calendar, Clock, Sparkles } from 'lucide-react';
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-const blogPosts: Record<string, {
-  title: string;
-  category: string;
-  date: string;
-  readTime: string;
-  author: string;
-  content: string[];
-  image: string;
-}> = {
-  "seo-dubai-medical": {
-    title: "Hijacking SEO in the Dubai Medical Sector",
-    category: "Case Study",
-    date: "October 15, 2026",
-    readTime: "8 min read",
-    author: "ZAVIROQ Tech Team",
-    content: [
-      "The Dubai medical sector represents one of the most competitive SEO landscapes in the GCC region. Premium clinics and hospitals are fighting for the top positions in localized search results, making traditional SEO approaches ineffective.",
-      "Our approach focused on spatial keyword clusters - understanding not just what patients search for, but where they are in their buyer journey. By mapping the entire patient decision tree, from initial symptoms to final consultation booking, we created content that addresses each stage.",
-      "The results were transformative: a 340% increase in organic bookings within 6 months, with average client acquisition costs dropping by 62%. This case study breaks down our exact methodology."
-    ],
-    image: "/blogs/zaviroq-blog.webp"
-  },
-  "nextjs-wordpress-saas": {
-    title: "Next.js vs Classic WordPress for SaaS Platforms",
-    category: "Architecture",
-    date: "October 10, 2026",
-    readTime: "6 min read",
-    author: "ZAVIROQ Tech Team",
-    content: [
-      "Legacy PHP systems dominated web development for over a decade. However, as SaaS platforms require sub-second response times and seamless user experiences, the architectural limitations of WordPress have become glaringly apparent.",
-      "Next.js offers React server components, edge rendering, and superior caching strategies that WordPress simply cannot match. Our analysis shows pages loading 3x faster on average with Next.js implementations.",
-      "This technical deep-dive examines real-world performance metrics from our client migrations and explains why we firmly believe the future of high-conversion SaaS platforms lies in modern JavaScript frameworks."
-    ],
-    image: "/blogs/zaviroq-blog1.webp"
-  },
-  "meta-ads-2026": {
-    title: "Aggressive Meta Ads Frameworks for 2026",
-    category: "MarketingIntel",
-    date: "October 5, 2026",
-    readTime: "5 min read",
-    author: "ZAVIROQ Growth Team",
-    content: [
-      "Meta advertising has evolved dramatically. With AI-driven audience targeting now standard, the old old manual tweaking approaches are obsolete. Success requires algorithmic bid strategies that adapt in real-time.",
-      "Our framework focuses on creative iteration velocity combined with systematic audience narrowing. We deploy 50+ creative variations weekly, systematically eliminating underperformers while doubling down on winning combinations.",
-      "This guide details our exact campaign structures, budget allocation strategies, and the key metrics we track to consistently achieve sub-$20 CPA in competitive UAE and Saudi real estate markets."
-    ],
-    image: "/blogs/zaviroq-blog2.webp"
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getBlogPostBySlug(slug);
+
+  if (!post) {
+    return {
+      title: 'Post Not Found | Zaviroq Journal',
+    };
   }
-};
+
+  return {
+    title: `${post.title} | Zaviroq Journal`,
+    description: post.excerpt,
+    alternates: {
+      canonical: `https://www.zaviroq.com/blog/${post.slug}`,
+    },
+    openGraph: {
+      title: `${post.title} | Zaviroq Journal`,
+      description: post.excerpt,
+      url: `https://www.zaviroq.com/blog/${post.slug}`,
+      siteName: 'Zaviroq',
+      locale: 'en_IN',
+      type: 'article',
+      images: [{ url: post.image?.startsWith('http') ? post.image : `https://www.zaviroq.com${post.image}` }],
+    },
+  };
+}
 
 export default async function BlogPostPage({ params }: Props) {
   const { locale, slug } = await params;
-  const post = blogPosts[slug];
+  const post = getBlogPostBySlug(slug);
 
   if (!post) {
     return (
       <div className={styles.container}>
         <div className={styles.notFound}>
-          <h1>Post Not Found</h1>
-          <p>The requested article could not be found.</p>
-          <Link href="/blog" className={styles.backLink}>← Back to Journal</Link>
+          <h1>Intelligence Report Not Found</h1>
+          <p>The requested strategic report could not be found or has been archived.</p>
+          <Link href="/blog" className={styles.backLink}>
+            <ArrowLeft size={16} />
+            <span>Return to Journal</span>
+          </Link>
         </div>
       </div>
     );
   }
 
+  // Schema.org BlogPosting
+  const jsonLdArticle = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    image: post.image?.startsWith('http') ? post.image : `https://www.zaviroq.com${post.image}`,
+    datePublished: post.date,
+    author: {
+      '@type': 'Organization',
+      name: post.author || 'Zaviroq',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Zaviroq',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.zaviroq.com/logo.png',
+      },
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `https://www.zaviroq.com/blog/${post.slug}`,
+    },
+  };
+
+  const jsonLdBreadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://www.zaviroq.com/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Blog',
+        item: 'https://www.zaviroq.com/blog',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: post.title,
+        item: `https://www.zaviroq.com/blog/${post.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className={styles.container}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArticle) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
+      />
+
       <div className={styles.articleWrapper}>
-        {/* 🧭 BREADCRUMB NAVIGATION - PROPERLY INSIDE ARTICLE WRAPPER */}
+        {/* 🧭 BREADCRUMB NAVIGATION */}
         <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
           <Link href="/">Home</Link>
-          <span className={styles.breadcrumbSep}>/</span>
+          <span className={styles.breadcrumbSep}>›</span>
           <Link href="/blog">Blog</Link>
-          <span className={styles.breadcrumbSep}>/</span>
+          <span className={styles.breadcrumbSep}>›</span>
           <span className={styles.breadcrumbCurrent}>{post.title}</span>
         </nav>
 
-        <Link href="/blog" className={styles.backLink}>← Back to Journal</Link>
+        <Link href="/blog" className={styles.backLink}>
+          <ArrowLeft size={16} />
+          <span>Back to All Reports</span>
+        </Link>
         
+        <header className={styles.articleHeader}>
+          <div className={styles.meta}>
+            <span className={styles.category}>{post.category}</span>
+            <span className={styles.dot}>•</span>
+            <span className={styles.metaItem}>
+              <Calendar size={14} />
+              {post.date}
+            </span>
+            <span className={styles.dot}>•</span>
+            <span className={styles.metaItem}>
+              <Clock size={14} />
+              {post.readTime}
+            </span>
+          </div>
+          
+          <h1 className={styles.title}>{post.title}</h1>
+
+          <div className={styles.authorRow}>
+            <div className={styles.authorAvatar}>
+              {post.authorAvatar || 'Z'}
+            </div>
+            <div className={styles.authorInfo}>
+              <strong>{post.author}</strong>
+              <span>{post.authorRole || 'Zaviroq Research & Growth Specialist'}</span>
+            </div>
+          </div>
+        </header>
+
         <div className={styles.heroImage}>
           <Image 
             src={post.image} 
             alt={post.title}
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 900px) 100vw, 900px"
             style={{ objectFit: 'cover' }}
             unoptimized={Boolean(post.image?.startsWith('http') || post.image?.startsWith('data:'))}
           />
         </div>
 
         <div className={styles.content}>
-          <div className={styles.meta}>
-            <span className={styles.category}>{post.category}</span>
-            <span className={styles.dot}>•</span>
-            <span className={styles.date}>{post.date}</span>
-          </div>
-          
-          <h1 className={styles.title}>{post.title}</h1>
-          
-          <div className={styles.authorRow}>
-            <div className={styles.authorAvatar}>Z</div>
-            <div className={styles.authorInfo}>
-              <strong>{post.author}</strong>
-              <span>{post.readTime}</span>
-            </div>
-          </div>
-
           <div className={styles.bodyContent}>
             {post.content.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
+          </div>
+        </div>
+
+        <div className={styles.articleFooterCta}>
+          <div className={styles.ctaCard}>
+            <Sparkles size={24} className={styles.ctaIcon} />
+            <div className={styles.ctaText}>
+              <h3>Ready to scale your digital presence?</h3>
+              <p>Schedule a strategic consultation with our growth architects to engineer your custom scaling roadmap.</p>
+            </div>
+            <Link href="/contact" className={styles.ctaBtn}>
+              <span>Schedule Consultation</span>
+            </Link>
           </div>
         </div>
       </div>
