@@ -187,3 +187,48 @@ body.menu-open [class*="backToTop"] {
   visibility: hidden !important;
   transform: scale(0.8) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   UNIVERSAL ONE-ROW SCROLLABLE BREADCRUMBS (ALL PAGES & VIEWPORTS)
+   Ensures breadcrumbs never wrap into multiple rows on any screen
+   ══════════════════════════════════════════════════════════════ */
+nav[aria-label="Breadcrumb"],
+nav[aria-label="breadcrumb"],
+nav[class*="breadcrumb" i],
+div[class*="breadcrumb" i],
+[class*="breadcrumbNav" i],
+[class*="breadcrumbBar" i] {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  max-width: 100% !important;
+}
+
+nav[aria-label="Breadcrumb"]::-webkit-scrollbar,
+nav[aria-label="breadcrumb"]::-webkit-scrollbar,
+nav[class*="breadcrumb" i]::-webkit-scrollbar,
+div[class*="breadcrumb" i]::-webkit-scrollbar,
+[class*="breadcrumbNav" i]::-webkit-scrollbar,
+[class*="breadcrumbBar" i]::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+nav[aria-label="Breadcrumb"] > *,
+nav[aria-label="breadcrumb"] > *,
+nav[class*="breadcrumb" i] > *,
+div[class*="breadcrumb" i] > *,
+[class*="breadcrumbNav" i] > *,
+[class*="breadcrumbBar" i] > * {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+

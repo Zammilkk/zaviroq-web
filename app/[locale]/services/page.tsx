@@ -78,7 +78,7 @@ export default async function ServicesPage({
       {/* Layer 3: Tech micro-dot precision grid */}
       <div className={styles.heroGridOverlay} aria-hidden="true" />
 
-      <nav className={styles.breadcrumb}>
+      <nav className={styles.breadcrumb} aria-label="Breadcrumb">
         <Link href="/">Home</Link>
         <span>/</span>
         <span>Services</span>

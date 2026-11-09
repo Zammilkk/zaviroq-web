@@ -26,7 +26,7 @@ export default async function SEOStrategyPage({
     <div style={{ width: '100%', minHeight: '100vh', background: 'var(--bg-color)', position: 'relative', overflow: 'hidden' }}>
       <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0, background: 'radial-gradient(ellipse at 50% 0%, rgba(59,139,212,0.08) 0%, transparent 60%)' }} />
 
-      <nav style={{ position: 'relative', zIndex: 10, padding: '120px 48px 0', maxWidth: 1260, display: 'flex', gap: 8, fontSize: '0.82rem' }}>
+      <nav aria-label="Breadcrumb" style={{ position: 'relative', zIndex: 10, padding: '120px 48px 0', maxWidth: 1260, display: 'flex', flexWrap: 'nowrap', alignItems: 'center', overflowX: 'auto', gap: 8, fontSize: '0.82rem' }}>
         <Link href="/" style={{ color: '#454555', textDecoration: 'none' }}>Home</Link>
         <span style={{ color: '#2e2e3a' }}>›</span>
         <Link href="/seo-services" style={{ color: '#454555', textDecoration: 'none' }}>SEO Services</Link>

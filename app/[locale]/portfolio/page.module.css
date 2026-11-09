@@ -16,13 +16,32 @@
   position: relative;
   z-index: 10;
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   gap: 12px;
   padding: 172px 35px 0;
   max-width: 1550px;
   margin: 0 auto;
   font-size: 0.85rem;
   color: var(--text-muted, #64748b);
+}
+
+.breadcrumb::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.breadcrumb > * {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .breadcrumb a {
