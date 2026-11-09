@@ -10,7 +10,7 @@
   overflow: hidden;
 }
 
-/* 🧭 BREADCRUMB NAVIGATION */
+/* 🧭 BREADCRUMB NAVIGATION - PROPERLY INSIDE HERO */
 .breadcrumb {
   position: relative;
   z-index: 10;
@@ -18,17 +18,17 @@
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: center;
+  justify-content: center;
   white-space: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  gap: 12px;
-  padding: 130px 24px 20px;
-  max-width: 1200px;
+  gap: 10px;
+  padding: 0;
+  margin-bottom: 24px;
   width: 100%;
-  margin: 0 auto;
   font-size: 0.85rem;
   color: var(--text-muted, #64748b);
 }
@@ -54,20 +54,32 @@
   color: #7c3aed;
 }
 
+.breadcrumbSep {
+  color: var(--text-muted, #64748b);
+  opacity: 0.6;
+}
+
 .breadcrumbCurrent {
   color: var(--text-main, #0f172a);
   font-weight: 600;
 }
 
+:global([data-theme="dark"]) .breadcrumbCurrent {
+  color: #ffffff;
+}
+
 @media (max-width: 960px) {
   .breadcrumb {
-    padding: 115px 20px 16px;
+    padding: 0;
+    margin-bottom: 20px;
   }
 }
 
 @media (max-width: 768px) {
   .breadcrumb {
-    padding: 105px 16px 14px;
+    padding: 0;
+    margin-bottom: 16px;
+    font-size: 0.8rem;
   }
 }
 
@@ -86,6 +98,7 @@
 .hero {
   text-align: center;
   max-width: 900px;
+  padding-top: 135px;
   margin-bottom: 50px;
   position: relative;
   z-index: 2;

@@ -10,7 +10,7 @@
   overflow: hidden;
 }
 
-/* 🧭 BREADCRUMB NAVIGATION - STRICT SINGLE ROW SCROLLABLE */
+/* 🧭 BREADCRUMB NAVIGATION - STRICT SINGLE ROW SCROLLABLE INSIDE HERO */
 .breadcrumb {
   position: relative;
   z-index: 10;
@@ -24,13 +24,12 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  gap: 12px;
-  padding: 130px 35px 0;
-  max-width: 1550px;
-  margin: 0 auto;
+  gap: 10px;
+  padding: 0;
+  margin-bottom: 22px;
+  width: 100%;
   font-size: 0.85rem;
   color: var(--text-muted, #64748b);
-  width: 100%;
 }
 
 .breadcrumb::-webkit-scrollbar {
@@ -54,6 +53,11 @@
   color: #7c3aed;
 }
 
+.breadcrumbSep {
+  color: var(--text-muted, #64748b);
+  opacity: 0.6;
+}
+
 .breadcrumbCurrent {
   color: var(--text-main, #0f172a);
   font-weight: 600;
@@ -61,13 +65,16 @@
 
 @media (max-width: 960px) {
   .breadcrumb {
-    padding: 115px 24px 0;
+    padding: 0;
+    margin-bottom: 18px;
   }
 }
 
 @media (max-width: 768px) {
   .breadcrumb {
-    padding: 105px 20px 0;
+    padding: 0;
+    margin-bottom: 16px;
+    font-size: 0.8rem;
   }
 }
 
@@ -78,12 +85,13 @@
   width: 100%;
   max-width: 1550px;
   min-height: auto;
-  padding: 24px 35px 60px;
+  padding: 135px 35px 60px;
   margin-bottom: 60px;
   gap: 50px;
   position: relative;
   z-index: 2;
   align-items: center;
+  box-sizing: border-box;
 }
 
 .heroBgLayer {

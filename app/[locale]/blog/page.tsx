@@ -34,15 +34,15 @@ return (
     <div className={styles.container}>
       <div className={styles.glowBg}></div>
 
-      {/* 🧭 BREADCRUMB NAVIGATION */}
-      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
-        <Link href="/">Home</Link>
-        <span>/</span>
-        <span className={styles.breadcrumbCurrent}>Blog</span>
-      </nav>
-
       {/* 🚀 PREMIUM HERO */}
       <div className={styles.hero}>
+        {/* 🧭 BREADCRUMB NAVIGATION - PROPERLY INSIDE HERO */}
+        <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+          <Link href="/">Home</Link>
+          <span className={styles.breadcrumbSep}>/</span>
+          <span className={styles.breadcrumbCurrent}>Blog</span>
+        </nav>
+
         <RevealOnScroll>
           <div className={styles.badge}>Development & Marketing Intel</div>
           <h1 className={styles.title}>The <span className="gradient-text">ZAVIROQ</span> Journal</h1>

@@ -427,21 +427,21 @@ export default async function CategoryPage({ params }: Props) {
       <div className={styles.bgGlow2} />
       <div className={styles.gridPattern} />
 
-      {/* Breadcrumb Navigation */}
-      <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
-        <span>›</span>
-        <Link href="/services">Services</Link>
-        <span>›</span>
-        <span className={styles.breadcrumbCurrent}>{data.shortTitle}</span>
-      </nav>
-
       {/* ── HERO SECTION (2-Column Architecture Matching User Mockup) ── */}
       <RevealOnScroll delay={50} yOffset={25}>
         <section className={styles.heroSection}>
           <div className={styles.watermarkBg} aria-hidden="true">
             {getCategoryWatermark(data.slug, data.shortTitle)}
           </div>
+
+          {/* Breadcrumb Navigation - Properly Inside Hero Container */}
+          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span className={styles.breadcrumbSep}>›</span>
+            <Link href="/services">Services</Link>
+            <span className={styles.breadcrumbSep}>›</span>
+            <span className={styles.breadcrumbCurrent}>{data.shortTitle}</span>
+          </nav>
 
           {/* Top Eyebrow Pills Row */}
           <div className={styles.heroEyebrowRow}>

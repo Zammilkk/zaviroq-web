@@ -65,19 +65,18 @@ export default async function AboutPage({params}: {params: Promise<{locale: stri
 
   return (
     <div className={styles.container}>
-      {/* 🧭 BREADCRUMB NAVIGATION */}
-      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
-        <Link href="/">Home</Link>
-        <span>/</span>
-        <span className={styles.breadcrumbCurrent}>About Us</span>
-      </nav>
-
       {/* 🚀 PREMIUM HERO */}
       <div className={styles.premiumHero}>
         <div className={styles.heroBgLayer}></div>
 
         <div className={styles.heroLeft}>
           <RevealOnScroll align="flex-start">
+            {/* 🧭 BREADCRUMB NAVIGATION - PROPERLY INSIDE HERO COLUMN */}
+            <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+              <Link href="/">Home</Link>
+              <span className={styles.breadcrumbSep}>/</span>
+              <span className={styles.breadcrumbCurrent}>About Us</span>
+            </nav>
 
             <h1 className={styles.heroTitle}>
               {hero.title || 'People. Strategy.'} <span className={styles.heroGradient}>{hero.accentTitle || 'Real Growth.'}</span>

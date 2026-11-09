@@ -700,17 +700,6 @@ export default async function SubServicePage({ params }: Props) {
       <div className={styles.glowBg} />
       <div className={styles.gridOverlay} />
 
-      {/* Breadcrumb Navigation */}
-      <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
-        <span>›</span>
-        <Link href="/services">Services</Link>
-        <span>›</span>
-        <Link href={`/services/${parent.slug}`}>{parent.shortTitle}</Link>
-        <span>›</span>
-        <span className={styles.breadcrumbCurrent}>{sub.title}</span>
-      </nav>
-
       {/* ── HERO SECTION (2-Column Architecture with Floating Stats Bar) ── */}
       <RevealOnScroll delay={50} yOffset={25}>
         <section className={styles.heroSection}>
@@ -718,6 +707,17 @@ export default async function SubServicePage({ params }: Props) {
           <div className={styles.watermarkBg} aria-hidden="true">
             {sub.title.toUpperCase()}
           </div>
+
+          {/* Breadcrumb Navigation - Properly Inside Hero Container */}
+          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span className={styles.breadcrumbSep}>›</span>
+            <Link href="/services">Services</Link>
+            <span className={styles.breadcrumbSep}>›</span>
+            <Link href={`/services/${parent.slug}`}>{parent.shortTitle}</Link>
+            <span className={styles.breadcrumbSep}>›</span>
+            <span className={styles.breadcrumbCurrent}>{sub.title}</span>
+          </nav>
 
           {/* Top Eyebrow Pills Row - Left-Aligned & Single-Row Scroll on Mobile */}
           <div className={styles.heroEyebrowRow}>

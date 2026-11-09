@@ -51,12 +51,11 @@
   z-index: 0;
 }
 
-/* Breadcrumb */
+/* Breadcrumb - Properly Aligned Inside Hero */
 .breadcrumb {
   width: 100%;
-  max-width: 1550px;
-  margin: 0 auto;
-  padding: 24px 24px 0;
+  margin: 0 0 22px;
+  padding: 0;
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
@@ -95,6 +94,11 @@
   color: #a855f7;
 }
 
+.breadcrumbSep {
+  color: var(--text-muted, #888);
+  opacity: 0.6;
+}
+
 .breadcrumbCurrent {
   color: var(--text-main, #fff);
   font-weight: 600;
@@ -105,7 +109,7 @@
   width: 100%;
   max-width: 1550px;
   margin: 0 auto 40px;
-  padding: 30px 24px;
+  padding: 135px 24px 30px;
   position: relative;
   z-index: 2;
   display: flex;
@@ -1186,7 +1190,11 @@
 
 @media (max-width: 768px) {
   .heroSection {
-    padding: 30px 16px;
+    padding: 105px 16px 30px;
+  }
+  .breadcrumb {
+    margin-bottom: 18px;
+    font-size: 0.8rem;
   }
   .statsRow {
     grid-template-columns: 1fr;

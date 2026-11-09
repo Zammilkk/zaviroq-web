@@ -66,18 +66,18 @@ export default function ContactPage() {
 
   return (
     <div className={styles.pageWrapper}>
-      {/* 🧭 BREADCRUMB NAVIGATION */}
-      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
-        <Link href="/">Home</Link>
-        <span>/</span>
-        <span className={styles.breadcrumbCurrent}>Contact</span>
-      </nav>
-
       {/* 🚀 ORIGINAL HERO SECTION */}
       <section className={styles.heroTop}>
         <div className={styles.heroTopBgLayer}></div>
         <div className={styles.heroTopContainer}>
           <div className={styles.heroTopLeft}>
+            {/* 🧭 BREADCRUMB NAVIGATION - PROPERLY INSIDE HERO */}
+            <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+              <Link href="/">Home</Link>
+              <span className={styles.breadcrumbSep}>/</span>
+              <span className={styles.breadcrumbCurrent}>Contact</span>
+            </nav>
+
             <RevealOnScroll>
               <div className={styles.heroEyebrow}>
                 <span className={styles.eyebrowLine}></span> {contactData.hero?.badge || "STRATEGIC PARTNERSHIP"}

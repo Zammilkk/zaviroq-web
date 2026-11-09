@@ -25,12 +25,16 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
   gap: 12px;
-  padding: 130px 24px 20px;
-  max-width: 900px;
+  padding: 0;
+  margin-bottom: 24px;
   width: 100%;
-  margin: 0 auto;
   font-size: 0.85rem;
   color: var(--text-muted, #64748b);
+}
+
+.breadcrumbSep {
+  color: var(--text-muted, #94a3b8);
+  opacity: 0.6;
 }
 
 .breadcrumb::-webkit-scrollbar {
@@ -60,18 +64,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 400px;
-}
-
-@media (max-width: 960px) {
-  .breadcrumb {
-    padding: 115px 20px 16px;
-  }
-}
-
-@media (max-width: 768px) {
-  .breadcrumb {
-    padding: 105px 16px 14px;
-  }
 }
 
 .notFound {
@@ -108,8 +100,15 @@
 .articleWrapper {
   width: 100%;
   max-width: 900px;
+  padding-top: 135px;
   position: relative;
   z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .articleWrapper {
+    padding-top: 105px;
+  }
 }
 
 .heroImage {

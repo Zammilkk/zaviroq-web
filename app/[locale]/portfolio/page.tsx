@@ -47,18 +47,17 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
       
       {/* 🚀 EXACT HERO SECTION */}
       <section className={styles.heroSection}>
-        {/* 🧭 PROPER ALIGNED BREADCRUMB NAVIGATION */}
-        <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
-          <Link href="/">Home</Link>
-          <span className={styles.breadcrumbSep}>/</span>
-          <span className={styles.breadcrumbCurrent}>Portfolio</span>
-        </nav>
-
         <div className={styles.heroWrapper}>
           
           {/* Left Hero Column */}
           <div className={styles.heroLeftCol}>
             <RevealOnScroll align="flex-start">
+              {/* 🧭 PROPER ALIGNED BREADCRUMB NAVIGATION */}
+              <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+                <Link href="/">Home</Link>
+                <span className={styles.breadcrumbSep}>/</span>
+                <span className={styles.breadcrumbCurrent}>Portfolio</span>
+              </nav>
               
               {/* Badge: Our Portfolio */}
               <div className={styles.portfolioBadge}>

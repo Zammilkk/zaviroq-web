@@ -118,18 +118,18 @@ export default async function IndustriesPage({
       <div className={styles.bgGlow2} />
       <div className={styles.gridPattern} />
 
-      {/* Breadcrumb Navigation */}
-      <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
-        <span>›</span>
-        <span className={styles.breadcrumbCurrent}>Industries</span>
-      </nav>
-
       {/* ── 1. HERO SECTION (2-Column Architecture Matching Mockup) ── */}
       <RevealOnScroll delay={50} yOffset={25}>
         <section className={styles.heroSection}>
           {/* Left Column Content */}
           <div className={styles.heroContentLeft}>
+            {/* Breadcrumb Navigation - Properly Inside Hero Column */}
+            <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span className={styles.breadcrumbSep}>›</span>
+              <span className={styles.breadcrumbCurrent}>Industries</span>
+            </nav>
+
             <div className={styles.heroEyebrowPill}>
               <Layers size={14} />
               <span>{hero.badge || "Industries We Serve"}</span>
