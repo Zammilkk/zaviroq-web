@@ -65,6 +65,13 @@ export default async function AboutPage({params}: {params: Promise<{locale: stri
 
   return (
     <div className={styles.container}>
+      {/* 🧭 BREADCRUMB NAVIGATION */}
+      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+        <Link href="/">Home</Link>
+        <span>/</span>
+        <span className={styles.breadcrumbCurrent}>About Us</span>
+      </nav>
+
       {/* 🚀 PREMIUM HERO */}
       <div className={styles.premiumHero}>
         <div className={styles.heroBgLayer}></div>

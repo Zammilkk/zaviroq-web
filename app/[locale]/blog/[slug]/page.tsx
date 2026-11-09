@@ -74,6 +74,15 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <div className={styles.container}>
+      {/* 🧭 BREADCRUMB NAVIGATION */}
+      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+        <Link href="/">Home</Link>
+        <span>/</span>
+        <Link href="/blog">Blog</Link>
+        <span>/</span>
+        <span className={styles.breadcrumbCurrent}>{post.title}</span>
+      </nav>
+
       <div className={styles.articleWrapper}>
         <Link href="/blog" className={styles.backLink}>← Back to Journal</Link>
         

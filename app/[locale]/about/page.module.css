@@ -1,13 +1,74 @@
 .container {
   width: 100%;
   min-height: 100vh;
-  padding: 60px 0 0;
+  padding: 0 0 60px;
   background: var(--bg-color);
   display: flex;
   flex-direction: column;
   align-items: center;
   position: relative;
   overflow: hidden;
+}
+
+/* 🧭 BREADCRUMB NAVIGATION - STRICT SINGLE ROW SCROLLABLE */
+.breadcrumb {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  gap: 12px;
+  padding: 130px 35px 0;
+  max-width: 1550px;
+  margin: 0 auto;
+  font-size: 0.85rem;
+  color: var(--text-muted, #64748b);
+  width: 100%;
+}
+
+.breadcrumb::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.breadcrumb > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.breadcrumb a {
+  color: var(--text-muted, #64748b);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb a:hover {
+  color: #7c3aed;
+}
+
+.breadcrumbCurrent {
+  color: var(--text-main, #0f172a);
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .breadcrumb {
+    padding: 115px 24px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .breadcrumb {
+    padding: 105px 20px 0;
+  }
 }
 
 /* --- PREMIUM HERO STYLES --- */
@@ -17,7 +78,7 @@
   width: 100%;
   max-width: 1550px;
   min-height: auto;
-  padding: 40px 35px 60px;
+  padding: 24px 35px 60px;
   margin-bottom: 60px;
   gap: 50px;
   position: relative;
@@ -586,17 +647,23 @@
   }
   .premiumHero {
     grid-template-columns: 1fr;
-    text-align: center;
+    text-align: left;
+    padding: 20px 24px 40px;
   }
   .heroLeft {
-    align-items: center;
+    align-items: flex-start;
+    text-align: left;
   }
   .heroSubtitle {
-    margin-left: auto;
-    margin-right: auto;
+    margin-left: 0;
+    margin-right: 0;
   }
-  .heroCtas, .heroStats, .trustLogos {
-    justify-content: center;
+  .heroCtas {
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  .heroStats, .trustLogos {
+    justify-content: flex-start;
   }
   .floatingWidget {
     right: 5%;
@@ -608,7 +675,7 @@
 
 @media (max-width: 768px) {
   .heroTitle {
-    font-size: 3rem;
+    font-size: clamp(2.2rem, 7vw, 3rem);
   }
   .heroStats {
     flex-wrap: wrap;
@@ -616,6 +683,9 @@
   }
   .heroCtas {
     flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
   }
   .founderSignature {
     display: none;
@@ -866,7 +936,7 @@
 
 @media (max-width: 768px) {
   .title { font-size: 2.5rem; }
-  .container { padding: 120px 15px 60px; }
+  .container { padding: 0 15px 60px; }
   .glassBlock { padding: 40px 25px; border-radius: 25px; }
   .blockTitle { font-size: 1.8rem; }
   .statsRow { flex-direction: column; gap: 25px; align-items: center; text-align: center; }

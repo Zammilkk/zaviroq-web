@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import styles from './page.module.css';
 import RevealOnScroll from '../../components/RevealOnScroll';
 import { Mail, Phone, Globe, ArrowRight, Lock, MapPin } from 'lucide-react';
@@ -65,6 +66,13 @@ export default function ContactPage() {
 
   return (
     <div className={styles.pageWrapper}>
+      {/* 🧭 BREADCRUMB NAVIGATION */}
+      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+        <Link href="/">Home</Link>
+        <span>/</span>
+        <span className={styles.breadcrumbCurrent}>Contact</span>
+      </nav>
+
       {/* 🚀 ORIGINAL HERO SECTION */}
       <section className={styles.heroTop}>
         <div className={styles.heroTopBgLayer}></div>

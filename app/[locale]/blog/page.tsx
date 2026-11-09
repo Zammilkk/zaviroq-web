@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import styles from './page.module.css';
 import RevealOnScroll from '../RevealOnScroll';
 import type { Metadata } from 'next';
@@ -32,6 +33,13 @@ export default async function BlogPage({params}: {params: Promise<{locale: strin
 return (
     <div className={styles.container}>
       <div className={styles.glowBg}></div>
+
+      {/* 🧭 BREADCRUMB NAVIGATION */}
+      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+        <Link href="/">Home</Link>
+        <span>/</span>
+        <span className={styles.breadcrumbCurrent}>Blog</span>
+      </nav>
 
       {/* 🚀 PREMIUM HERO */}
       <div className={styles.hero}>
