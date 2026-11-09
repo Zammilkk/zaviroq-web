@@ -150,16 +150,23 @@ export default async function LocaleLayout({
       <body className={`${sora.variable} ${poppins.variable} ${sora.className}`}>
         <Preloader />
         <ParallaxBackground />
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-ZY54FDJZWS" strategy="afterInteractive" />
-        <Script id="google-analytics" strategy="afterInteractive">
+        {/* Google Tag Manager (GTM-K8MK56JG) */}
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-K8MK56JG" strategy="afterInteractive" />
+        <Script id="google-tag-manager" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-
-            gtag('config', 'G-ZY54FDJZWS');
           `}
         </Script>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-K8MK56JG"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
 
         <Script
           id="structured-data"
