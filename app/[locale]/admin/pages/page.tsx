@@ -129,6 +129,36 @@ function PagesContentEditorInner() {
     }));
   };
 
+  const updateIndustryCard = (cardIdx: number, field: string, val: any) => {
+    setPagesData((prev: any) => {
+      const list = [...(prev.industries?.cards || [])];
+      list[cardIdx] = { ...list[cardIdx], [field]: val };
+      return {
+        ...prev,
+        industries: {
+          ...prev.industries,
+          cards: list
+        }
+      };
+    });
+  };
+
+  const updateIndustryStat = (cardIdx: number, statIdx: number, field: string, val: any) => {
+    setPagesData((prev: any) => {
+      const list = [...(prev.industries?.cards || [])];
+      const stats = [...(list[cardIdx]?.spotlightStats || [])];
+      stats[statIdx] = { ...stats[statIdx], [field]: val };
+      list[cardIdx] = { ...list[cardIdx], spotlightStats: stats };
+      return {
+        ...prev,
+        industries: {
+          ...prev.industries,
+          cards: list
+        }
+      };
+    });
+  };
+
   if (loading || !pagesData) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
@@ -1365,17 +1395,18 @@ function PagesContentEditorInner() {
       {activePage === 'industries' && pagesData.industries && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
           
+          {/* 1. HERO SECTION */}
           <div className={styles.editorCard}>
             <div className={styles.editorHeader}>
               <div className={styles.editorHeaderLeft}>
                 <h3 className={styles.editorHeaderTitle}>Hero Section (/industries)</h3>
-                <p className={styles.editorHeaderDesc}>Headline copy and target sectors.</p>
+                <p className={styles.editorHeaderDesc}>Main headline, gradient accent, introduction copy, and primary action buttons.</p>
               </div>
             </div>
 
             <div className={styles.formGrid}>
               <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Eyebrow Tag</label>
+                <label className={styles.inputLabel}>Eyebrow Badge Tag</label>
                 <input 
                   type="text" 
                   className={styles.textInput}
@@ -1413,51 +1444,409 @@ function PagesContentEditorInner() {
                   onChange={e => updateNested('hero', 'description', e.target.value)}
                 />
               </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Primary CTA Button Text</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.hero?.primaryCtaText || ''}
+                  onChange={e => updateNested('hero', 'primaryCtaText', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Primary CTA Link</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.hero?.primaryCtaLink || ''}
+                  onChange={e => updateNested('hero', 'primaryCtaLink', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Secondary CTA Button Text</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.hero?.secondaryCtaText || ''}
+                  onChange={e => updateNested('hero', 'secondaryCtaText', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Secondary CTA Link</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.hero?.secondaryCtaLink || ''}
+                  onChange={e => updateNested('hero', 'secondaryCtaLink', e.target.value)}
+                />
+              </div>
             </div>
           </div>
 
+          {/* 2. HERO 3D FLOATING VISUAL COLLAGE CARDS */}
           <div className={styles.editorCard}>
             <div className={styles.editorHeader}>
               <div className={styles.editorHeaderLeft}>
-                <h3 className={styles.editorHeaderTitle}>Sector Spotlight Cards</h3>
-                <p className={styles.editorHeaderDesc}>Real estate, healthcare, B2B SaaS, e-commerce, and industrial sectors.</p>
+                <h3 className={styles.editorHeaderTitle}>Hero 3D Floating Cards (4 Perspective Elements)</h3>
+                <p className={styles.editorHeaderDesc}>Customize the 4 floating cards and upload custom images from your device.</p>
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-              {(pagesData.industries.sectors || []).map((sec: any, idx: number) => (
-                <div key={sec.id || idx} style={{ padding: '20px', border: '1px solid #e2e8f0', borderRadius: '16px', background: '#f8fafc' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '16px', marginBottom: '12px' }}>
-                    <div>
-                      <label className={styles.inputLabel}>Sector Name</label>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
+              {(pagesData.industries.heroFloatingCards || []).map((card: any, idx: number) => (
+                <div key={card.id || idx} style={{ padding: '20px', border: '1px solid #e2e8f0', borderRadius: '16px', background: '#f8fafc' }}>
+                  <span style={{ fontWeight: 700, fontSize: '0.88rem', color: '#0f172a', display: 'block', marginBottom: '12px' }}>
+                    Floating Card #{idx + 1}
+                  </span>
+
+                  <div className={styles.inputGroup} style={{ marginBottom: '12px' }}>
+                    <label className={styles.inputLabel}>Badge Label</label>
+                    <input 
+                      type="text" 
+                      className={styles.textInput}
+                      value={card.badge || ''}
+                      onChange={e => updateArrayItem('heroFloatingCards', idx, 'badge', e.target.value)}
+                    />
+                  </div>
+
+                  <ImageUploadField 
+                    label="Card Image (Upload from Device)"
+                    value={card.image || ''}
+                    onChange={url => updateArrayItem('heroFloatingCards', idx, 'image', url)}
+                    placeholder="https://..."
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 3. SECTION HEADER ("INDUSTRIES WE POWER") */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>Grid Section Header ("Industries We Power")</h3>
+                <p className={styles.editorHeaderDesc}>Section eyebrow tag, title, and descriptive intro.</p>
+              </div>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Section Eyebrow</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.sectionHeader?.badge || ''}
+                  onChange={e => updateNested('sectionHeader', 'badge', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Headline</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.sectionHeader?.title || ''}
+                  onChange={e => updateNested('sectionHeader', 'title', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Gradient Accent</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.sectionHeader?.accentTitle || ''}
+                  onChange={e => updateNested('sectionHeader', 'accentTitle', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Section Description</label>
+                <textarea 
+                  className={styles.textArea}
+                  rows={2}
+                  value={pagesData.industries.sectionHeader?.description || ''}
+                  onChange={e => updateNested('sectionHeader', 'description', e.target.value)}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* 4. ALL 8 INDUSTRY CARDS (COMPLETE CUSTOMIZATION) */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>All Industry Cards & Spotlight Showcases ({pagesData.industries.cards?.length || 0})</h3>
+                <p className={styles.editorHeaderDesc}>Update every card's name, tagline, thumbnail photo, spotlight showcase image, headline pitch, 3 impact metrics, and CTA button.</p>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+              {(pagesData.industries.cards || []).map((card: any, idx: number) => (
+                <div key={card.id || idx} style={{ padding: '24px', border: '1px solid #cbd5e1', borderRadius: '18px', background: '#f8fafc' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <span className={styles.statusDotPulse} style={{ width: '10px', height: '10px' }} />
+                      <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0f172a' }}>
+                        Industry #{idx + 1}: {card.title}
+                      </h4>
+                    </div>
+                    <span style={{ fontSize: '0.78rem', background: '#ede9fe', color: '#6d28d9', padding: '4px 10px', borderRadius: '100px', fontWeight: 600 }}>
+                      ID: {card.id}
+                    </span>
+                  </div>
+
+                  <div className={styles.formGrid} style={{ marginBottom: '20px' }}>
+                    <div className={styles.inputGroup}>
+                      <label className={styles.inputLabel}>Industry Title</label>
                       <input 
                         type="text" 
                         className={styles.textInput}
-                        value={sec.name}
-                        onChange={e => updateArrayItem('sectors', idx, 'name', e.target.value)}
+                        value={card.title || ''}
+                        onChange={e => updateIndustryCard(idx, 'title', e.target.value)}
                       />
                     </div>
-                    <div>
-                      <label className={styles.inputLabel}>Key Metric</label>
+
+                    <div className={styles.inputGroup}>
+                      <label className={styles.inputLabel}>Short Tagline</label>
                       <input 
                         type="text" 
                         className={styles.textInput}
-                        value={sec.metric}
-                        onChange={e => updateArrayItem('sectors', idx, 'metric', e.target.value)}
+                        value={card.tagline || ''}
+                        onChange={e => updateIndustryCard(idx, 'tagline', e.target.value)}
+                      />
+                    </div>
+
+                    <div className={styles.inputGroup}>
+                      <label className={styles.inputLabel}>Spotlight Headline Title</label>
+                      <input 
+                        type="text" 
+                        className={styles.textInput}
+                        value={card.spotlightTitle || ''}
+                        onChange={e => updateIndustryCard(idx, 'spotlightTitle', e.target.value)}
+                      />
+                    </div>
+
+                    <div className={styles.inputGroup}>
+                      <label className={styles.inputLabel}>Spotlight Gradient Highlight</label>
+                      <input 
+                        type="text" 
+                        className={styles.textInput}
+                        value={card.spotlightHighlight || ''}
+                        onChange={e => updateIndustryCard(idx, 'spotlightHighlight', e.target.value)}
+                      />
+                    </div>
+
+                    <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                      <label className={styles.inputLabel}>Spotlight Detailed Pitch Description</label>
+                      <textarea 
+                        className={styles.textArea}
+                        rows={2}
+                        value={card.spotlightDesc || ''}
+                        onChange={e => updateIndustryCard(idx, 'spotlightDesc', e.target.value)}
+                      />
+                    </div>
+
+                    <div className={styles.inputGroup}>
+                      <label className={styles.inputLabel}>CTA Button Text</label>
+                      <input 
+                        type="text" 
+                        className={styles.textInput}
+                        value={card.ctaText || ''}
+                        onChange={e => updateIndustryCard(idx, 'ctaText', e.target.value)}
+                      />
+                    </div>
+
+                    <div className={styles.inputGroup}>
+                      <label className={styles.inputLabel}>CTA Button Link URL</label>
+                      <input 
+                        type="text" 
+                        className={styles.textInput}
+                        value={card.ctaLink || ''}
+                        onChange={e => updateIndustryCard(idx, 'ctaLink', e.target.value)}
                       />
                     </div>
                   </div>
-                  <div>
-                    <label className={styles.inputLabel}>Sector Description</label>
+
+                  {/* Images Upload: Card Thumbnail + Spotlight Large Image */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px', marginBottom: '20px' }}>
+                    <ImageUploadField 
+                      label={`Card Grid Thumbnail Image (Upload from Device)`}
+                      value={card.image || ''}
+                      onChange={url => updateIndustryCard(idx, 'image', url)}
+                      placeholder="https://images.unsplash.com/..."
+                    />
+
+                    <ImageUploadField 
+                      label={`Spotlight Banner Showcase Image (Upload from Device)`}
+                      value={card.spotlightImage || ''}
+                      onChange={url => updateIndustryCard(idx, 'spotlightImage', url)}
+                      placeholder="https://images.unsplash.com/..."
+                    />
+                  </div>
+
+                  {/* 3 Impact Stats Editor */}
+                  <div style={{ background: '#ffffff', padding: '16px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+                    <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#475569', display: 'block', marginBottom: '10px' }}>
+                      Spotlight 3 Key Metric Stats:
+                    </span>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
+                      {(card.spotlightStats || []).map((st: any, sIdx: number) => (
+                        <div key={sIdx} style={{ padding: '10px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #edf2f7' }}>
+                          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#6366f1', display: 'block', marginBottom: '6px' }}>
+                            Stat #{sIdx + 1}
+                          </span>
+                          <div style={{ marginBottom: '6px' }}>
+                            <label style={{ fontSize: '0.72rem', color: '#64748b', display: 'block' }}>Metric Value</label>
+                            <input 
+                              type="text" 
+                              className={styles.textInput} 
+                              style={{ padding: '6px 10px', fontSize: '0.82rem' }}
+                              value={st.val || ''} 
+                              onChange={e => updateIndustryStat(idx, sIdx, 'val', e.target.value)} 
+                            />
+                          </div>
+                          <div>
+                            <label style={{ fontSize: '0.72rem', color: '#64748b', display: 'block' }}>Metric Label</label>
+                            <input 
+                              type="text" 
+                              className={styles.textInput} 
+                              style={{ padding: '6px 10px', fontSize: '0.82rem' }}
+                              value={st.label || ''} 
+                              onChange={e => updateIndustryStat(idx, sIdx, 'label', e.target.value)} 
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 5. 4 VALUE PROPOSITIONS */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>4 Key Value Propositions</h3>
+                <p className={styles.editorHeaderDesc}>Titles and descriptions for the 4 core capability pillars.</p>
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
+              {(pagesData.industries.values || []).map((val: any, idx: number) => (
+                <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '14px', background: '#f8fafc' }}>
+                  <span style={{ fontWeight: 700, fontSize: '0.82rem', color: '#0f172a', display: 'block', marginBottom: '8px' }}>
+                    Proposition #{idx + 1}
+                  </span>
+                  <div className={styles.inputGroup} style={{ marginBottom: '8px' }}>
+                    <label className={styles.inputLabel}>Title</label>
+                    <input 
+                      type="text" 
+                      className={styles.textInput}
+                      value={val.title || ''}
+                      onChange={e => updateArrayItem('values', idx, 'title', e.target.value)}
+                    />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.inputLabel}>Description</label>
                     <textarea 
                       className={styles.textArea}
                       rows={2}
-                      value={sec.desc}
-                      onChange={e => updateArrayItem('sectors', idx, 'desc', e.target.value)}
+                      value={val.description || ''}
+                      onChange={e => updateArrayItem('values', idx, 'description', e.target.value)}
                     />
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* 6. BOTTOM CTA BANNER */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>Bottom CTA Banner</h3>
+                <p className={styles.editorHeaderDesc}>Closing conversion stage headline, subtext, and call to action.</p>
+              </div>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Badge Tag</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.banner?.badge || ''}
+                  onChange={e => updateNested('banner', 'badge', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Headline</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.banner?.title || ''}
+                  onChange={e => updateNested('banner', 'title', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Subtitle</label>
+                <textarea 
+                  className={styles.textArea}
+                  rows={2}
+                  value={pagesData.industries.banner?.description || ''}
+                  onChange={e => updateNested('banner', 'description', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Primary Button Text</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.banner?.primaryCtaText || ''}
+                  onChange={e => updateNested('banner', 'primaryCtaText', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Primary Button Link</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.banner?.primaryCtaLink || ''}
+                  onChange={e => updateNested('banner', 'primaryCtaLink', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Secondary Button Text</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.banner?.secondaryCtaText || ''}
+                  onChange={e => updateNested('banner', 'secondaryCtaText', e.target.value)}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Secondary Button Link</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.industries.banner?.secondaryCtaLink || ''}
+                  onChange={e => updateNested('banner', 'secondaryCtaLink', e.target.value)}
+                />
+              </div>
             </div>
           </div>
 

@@ -57,7 +57,15 @@ export default async function IndustriesPage({
   const { locale } = await params;
   const pageData = await getLivePageData('industries') || {};
   const hero = pageData.hero || {};
-  const values = pageData.values || [];
+  const heroFloatingCards = pageData.heroFloatingCards;
+  const sectionHeader = pageData.sectionHeader || {};
+  const cards = pageData.cards;
+  const values = pageData.values && pageData.values.length > 0 ? pageData.values : [
+    { title: "Industry Expertise", description: "Deep understanding of your market and customer behavior." },
+    { title: "Tailored Strategies", description: "Custom plans for your industry, not a one-size-fits-all approach." },
+    { title: "Measurable Results", description: "Performance-driven campaigns with clear business impact." },
+    { title: "Long-Term Growth", description: "Build a strong, sustainable digital presence." }
+  ];
   const banner = pageData.banner || {};
 
   // Schema.org Injections
@@ -150,7 +158,7 @@ export default async function IndustriesPage({
           </div>
 
           {/* Right Column: 3D Floating Cards Collage */}
-          <HeroFloatingCollage />
+          <HeroFloatingCollage cards={heroFloatingCards} />
         </section>
       </RevealOnScroll>
 
@@ -159,59 +167,36 @@ export default async function IndustriesPage({
         <section className={styles.sectionContainer}>
           {/* Centered Section Header */}
           <div className={styles.sectionHeaderCenter}>
-            <span className={styles.sectionEyebrowBadge}>OUR EXPERTISE</span>
+            <span className={styles.sectionEyebrowBadge}>
+              {sectionHeader.badge || "OUR EXPERTISE"}
+            </span>
             <h2 className={styles.sectionMainTitle}>
-              Industries <span className={styles.heroHighlight}>We Power</span>
+              {sectionHeader.title || "Industries"} <span className={styles.heroHighlight}>{sectionHeader.accentTitle || "We Power"}</span>
             </h2>
             <p className={styles.sectionSubText}>
-              From real estate to healthcare, we help businesses across sectors build a stronger digital presence, generate qualified leads, and scale revenue.
+              {sectionHeader.description || "From real estate to healthcare, we help businesses across sectors build a stronger digital presence, generate qualified leads, and scale revenue."}
             </p>
           </div>
 
           {/* 8-Card Grid + Interactive Spotlight */}
-          <IndustryGridAndSpotlight />
+          <IndustryGridAndSpotlight items={cards} spotlightBadge={pageData.spotlight?.badge} />
 
           {/* ── 4. 4 KEY VALUE PROPOSITIONS ROW ── */}
           <div className={styles.differentiatorsGrid}>
-            <div className={styles.differentiatorItem}>
-              <div className={styles.diffIconCircle}>
-                <Target size={22} />
-              </div>
-              <h3 className={styles.diffTitle}>Industry Expertise</h3>
-              <p className={styles.diffDesc}>
-                Deep understanding of your market and customer behavior.
-              </p>
-            </div>
-
-            <div className={styles.differentiatorItem}>
-              <div className={styles.diffIconCircle}>
-                <Layers size={22} />
-              </div>
-              <h3 className={styles.diffTitle}>Tailored Strategies</h3>
-              <p className={styles.diffDesc}>
-                Custom plans for your industry, not a one-size-fits-all approach.
-              </p>
-            </div>
-
-            <div className={styles.differentiatorItem}>
-              <div className={styles.diffIconCircle}>
-                <BarChart3 size={22} />
-              </div>
-              <h3 className={styles.diffTitle}>Measurable Results</h3>
-              <p className={styles.diffDesc}>
-                Performance-driven campaigns with clear business impact.
-              </p>
-            </div>
-
-            <div className={styles.differentiatorItem}>
-              <div className={styles.diffIconCircle}>
-                <ShieldCheck size={22} />
-              </div>
-              <h3 className={styles.diffTitle}>Long-Term Growth</h3>
-              <p className={styles.diffDesc}>
-                Build a strong, sustainable digital presence.
-              </p>
-            </div>
+            {values.map((v: any, idx: number) => {
+              const Icon = idx === 0 ? Target : idx === 1 ? Layers : idx === 2 ? BarChart3 : ShieldCheck;
+              return (
+                <div key={idx} className={styles.differentiatorItem}>
+                  <div className={styles.diffIconCircle}>
+                    <Icon size={22} />
+                  </div>
+                  <h3 className={styles.diffTitle}>{v.title}</h3>
+                  <p className={styles.diffDesc}>
+                    {v.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </section>
       </RevealOnScroll>

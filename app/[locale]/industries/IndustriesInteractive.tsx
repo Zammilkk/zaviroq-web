@@ -40,6 +40,7 @@ export interface IndustryItem {
     icon: string;
   }[];
   ctaText: string;
+  ctaLink?: string;
 }
 
 export const INDUSTRIES_DATA: IndustryItem[] = [
@@ -204,7 +205,12 @@ function getStatIcon(name: string) {
   }
 }
 
-export function HeroFloatingCollage() {
+export function HeroFloatingCollage({ cards }: { cards?: Array<{ badge?: string; image?: string }> }) {
+  const c1 = cards?.[0];
+  const c2 = cards?.[1];
+  const c3 = cards?.[2];
+  const c4 = cards?.[3];
+
   return (
     <div className={styles.heroCollageWrapper}>
       {/* Background Luminous Purple Ribbon Ring */}
@@ -214,56 +220,56 @@ export function HeroFloatingCollage() {
       {/* 4 Floating Cards in Perspective */}
       <div className={`${styles.floatingCard} ${styles.cardSkyscraper}`}>
         <img 
-          src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=600&auto=format&fit=crop" 
+          src={c1?.image || "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=600&auto=format&fit=crop"} 
           alt="Corporate Skyscraper Architecture"
           className={styles.floatingCardImg}
         />
         <div className={styles.floatingCardGlass}>
           <div className={styles.floatingCardBadge}>
             <Building2 size={13} />
-            <span>Corporate</span>
+            <span>{c1?.badge || "Corporate"}</span>
           </div>
         </div>
       </div>
 
       <div className={`${styles.floatingCard} ${styles.cardPlane}`}>
         <img 
-          src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=600&auto=format&fit=crop" 
+          src={c2?.image || "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=600&auto=format&fit=crop"} 
           alt="Travel and Tourism Flight"
           className={styles.floatingCardImg}
         />
         <div className={styles.floatingCardGlass}>
           <div className={styles.floatingCardBadge}>
             <Plane size={13} />
-            <span>Tourism</span>
+            <span>{c2?.badge || "Tourism"}</span>
           </div>
         </div>
       </div>
 
       <div className={`${styles.floatingCard} ${styles.cardVilla}`}>
         <img 
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop" 
+          src={c3?.image || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop"} 
           alt="Luxury Real Estate Villa"
           className={styles.floatingCardImg}
         />
         <div className={styles.floatingCardGlass}>
           <div className={styles.floatingCardBadge}>
             <Hotel size={13} />
-            <span>Real Estate</span>
+            <span>{c3?.badge || "Real Estate"}</span>
           </div>
         </div>
       </div>
 
       <div className={`${styles.floatingCard} ${styles.cardStethoscope}`}>
         <img 
-          src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=600&auto=format&fit=crop" 
+          src={c4?.image || "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=600&auto=format&fit=crop"} 
           alt="Healthcare Stethoscope"
           className={styles.floatingCardImg}
         />
         <div className={styles.floatingCardGlass}>
           <div className={styles.floatingCardBadge}>
             <HeartPulse size={13} />
-            <span>Healthcare</span>
+            <span>{c4?.badge || "Healthcare"}</span>
           </div>
         </div>
       </div>
@@ -271,9 +277,16 @@ export function HeroFloatingCollage() {
   );
 }
 
-export function IndustryGridAndSpotlight() {
-  const [activeId, setActiveId] = useState<string>('real-estate');
-  const activeItem = INDUSTRIES_DATA.find((i) => i.id === activeId) || INDUSTRIES_DATA[0];
+export function IndustryGridAndSpotlight({ 
+  items, 
+  spotlightBadge 
+}: { 
+  items?: IndustryItem[]; 
+  spotlightBadge?: string; 
+}) {
+  const currentList = (items && items.length > 0) ? items : INDUSTRIES_DATA;
+  const [activeId, setActiveId] = useState<string>(currentList[0]?.id || 'real-estate');
+  const activeItem = currentList.find((i) => i.id === activeId) || currentList[0];
 
   const handleSelectIndustry = (id: string) => {
     setActiveId(id);
@@ -287,7 +300,7 @@ export function IndustryGridAndSpotlight() {
     <>
       {/* 8 Industry Cards Grid Matching User Mockup */}
       <div className={styles.industriesGrid8}>
-        {INDUSTRIES_DATA.map((ind) => {
+        {currentList.map((ind) => {
           const isActive = ind.id === activeId;
           return (
             <div
@@ -341,7 +354,7 @@ export function IndustryGridAndSpotlight() {
           <div className={styles.spotlightVisualCol}>
             <div className={styles.spotlightImgWrap}>
               <img 
-                src={activeItem.spotlightImage} 
+                src={activeItem.spotlightImage || activeItem.image} 
                 alt={`${activeItem.title} Marketing Spotlight`}
                 className={styles.spotlightLargeImg}
               />
@@ -353,39 +366,41 @@ export function IndustryGridAndSpotlight() {
           <div className={styles.spotlightContentCol}>
             <div className={styles.spotlightBadge}>
               <Sparkles size={13} />
-              <span>Industry Spotlight</span>
+              <span>{spotlightBadge || "Industry Spotlight"}</span>
             </div>
 
             <h2 className={styles.spotlightTitle}>
-              {activeItem.spotlightTitle}{' '}
+              {activeItem.spotlightTitle || activeItem.title}{' '}
               <span className={styles.headlineGradient}>
-                {activeItem.spotlightHighlight}
+                {activeItem.spotlightHighlight || "Solutions"}
               </span>
             </h2>
 
             <p className={styles.spotlightDesc}>
-              {activeItem.spotlightDesc}
+              {activeItem.spotlightDesc || activeItem.tagline}
             </p>
 
             {/* 3 Impact Stat Metrics */}
-            <div className={styles.spotlightStatsRow}>
-              {activeItem.spotlightStats.map((stat, idx) => (
-                <div key={idx} className={styles.spotlightStatItem}>
-                  <div className={styles.spotlightStatHeader}>
-                    <div className={styles.statIconBadge}>
-                      {getStatIcon(stat.icon)}
+            {activeItem.spotlightStats && activeItem.spotlightStats.length > 0 && (
+              <div className={styles.spotlightStatsRow}>
+                {activeItem.spotlightStats.map((stat, idx) => (
+                  <div key={idx} className={styles.spotlightStatItem}>
+                    <div className={styles.spotlightStatHeader}>
+                      <div className={styles.statIconBadge}>
+                        {getStatIcon(stat.icon)}
+                      </div>
+                      <div className={styles.spotlightStatVal}>{stat.val}</div>
                     </div>
-                    <div className={styles.spotlightStatVal}>{stat.val}</div>
+                    <div className={styles.spotlightStatLabel}>{stat.label}</div>
                   </div>
-                  <div className={styles.spotlightStatLabel}>{stat.label}</div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
 
             {/* CTA Button */}
             <div className={styles.spotlightActionRow}>
-              <Link href="/contact" className={styles.btnSpotlightCta}>
-                <span>{activeItem.ctaText}</span>
+              <Link href={activeItem.ctaLink || "/contact"} className={styles.btnSpotlightCta}>
+                <span>{activeItem.ctaText || "Discuss Industry Solutions"}</span>
                 <ArrowRight size={17} />
               </Link>
             </div>
