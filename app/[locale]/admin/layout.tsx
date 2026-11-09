@@ -9,7 +9,7 @@ import {
   Layers, Mail, UploadCloud, Settings, ChevronDown, 
   Menu, Search, Bell, ExternalLink, 
   LogOut, Box, Lock, AlertCircle, ArrowLeft, ArrowRight,
-  Terminal
+  Terminal, Building2
 } from 'lucide-react';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -309,6 +309,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <div className={styles.saasNavLeft}>
               <span className={styles.saasNavIcon}><Briefcase size={18} /></span>
               <span>Portfolio</span>
+            </div>
+          </Link>
+
+          {/* 5. Industries We Power */}
+          <Link 
+            href={`${localePrefix}/admin/pages?page=industries`}
+            className={`${styles.saasNavItem} ${pathname.includes('industries') ? styles.saasNavItemActive : ''}`}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <div className={styles.saasNavLeft}>
+              <span className={styles.saasNavIcon}><Building2 size={18} /></span>
+              <span>Industries</span>
             </div>
           </Link>
 

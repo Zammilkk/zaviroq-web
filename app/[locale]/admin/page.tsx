@@ -429,6 +429,13 @@ export default function AdminDashboard() {
               <span>Edit Portfolio</span>
             </Link>
 
+            <Link href="/admin/pages?page=industries" className={styles.saasQuickActionBtn}>
+              <div className={styles.saasQuickActionIcon}>
+                <Building2 size={24} />
+              </div>
+              <span>Edit Industries</span>
+            </Link>
+
             <Link href="/admin/services" className={styles.saasQuickActionBtn}>
               <div className={styles.saasQuickActionIcon}>
                 <Layers size={24} />
@@ -514,6 +521,19 @@ export default function AdminDashboard() {
                   <td><span className={styles.saasStatusPillGreen}>Live</span></td>
                   <td>
                     <Link href="/admin/pages?page=portfolio" className={styles.saasMoreBtn} title="Edit Portfolio">
+                      <Edit3 size={15} />
+                    </Link>
+                  </td>
+                </tr>
+
+                <tr className={styles.saasTableRow}>
+                  <td><input type="checkbox" className={styles.saasCheckbox} /></td>
+                  <td style={{ fontWeight: 600, color: '#0f172a' }}>Industries We Power</td>
+                  <td className={styles.saasSlugText}>/industries</td>
+                  <td><span className={styles.saasTemplateBadge}>Industries</span></td>
+                  <td><span className={styles.saasStatusPillGreen}>Live</span></td>
+                  <td>
+                    <Link href="/admin/pages?page=industries" className={styles.saasMoreBtn} title="Edit Industries Cards & Content">
                       <Edit3 size={15} />
                     </Link>
                   </td>

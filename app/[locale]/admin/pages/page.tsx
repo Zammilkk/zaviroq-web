@@ -159,6 +159,53 @@ function PagesContentEditorInner() {
     });
   };
 
+  const addIndustryCard = () => {
+    setPagesData((prev: any) => {
+      const list = [...(prev.industries?.cards || [])];
+      const newIdx = list.length + 1;
+      const newCard = {
+        id: `industry-${Date.now()}`,
+        title: `New Industry ${newIdx}`,
+        tagline: 'Custom digital growth solutions tailored for this sector.',
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop',
+        spotlightImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop',
+        spotlightTitle: `New Industry ${newIdx}`,
+        spotlightHighlight: 'Growth Engine',
+        spotlightDesc: 'Custom digital strategies engineered to capture market share and drive revenue.',
+        ctaText: 'Explore Solutions',
+        ctaLink: '/contact',
+        iconName: 'Building2',
+        spotlightStats: [
+          { val: '3.5x', label: 'Lead Growth', icon: 'BarChart3' },
+          { val: '-35%', label: 'CPA Reduction', icon: 'Percent' },
+          { val: '+50%', label: 'Conversions', icon: 'Target' }
+        ]
+      };
+      return {
+        ...prev,
+        industries: {
+          ...prev.industries,
+          cards: [...list, newCard]
+        }
+      };
+    });
+  };
+
+  const removeIndustryCard = (cardIdx: number) => {
+    if (!confirm('Are you sure you want to remove this industry card?')) return;
+    setPagesData((prev: any) => {
+      const list = [...(prev.industries?.cards || [])];
+      list.splice(cardIdx, 1);
+      return {
+        ...prev,
+        industries: {
+          ...prev.industries,
+          cards: list
+        }
+      };
+    });
+  };
+
   if (loading || !pagesData) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
@@ -1578,11 +1625,20 @@ function PagesContentEditorInner() {
 
           {/* 4. ALL 8 INDUSTRY CARDS (COMPLETE CUSTOMIZATION) */}
           <div className={styles.editorCard}>
-            <div className={styles.editorHeader}>
+            <div className={styles.editorHeader} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div className={styles.editorHeaderLeft}>
                 <h3 className={styles.editorHeaderTitle}>All Industry Cards & Spotlight Showcases ({pagesData.industries.cards?.length || 0})</h3>
                 <p className={styles.editorHeaderDesc}>Update every card's name, tagline, thumbnail photo, spotlight showcase image, headline pitch, 3 impact metrics, and CTA button.</p>
               </div>
+              <button
+                type="button"
+                onClick={addIndustryCard}
+                className={styles.saasPrimaryBtn}
+                style={{ padding: '8px 16px', fontSize: '0.82rem' }}
+              >
+                <Plus size={15} />
+                <span>Add Industry Card</span>
+              </button>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
@@ -1595,9 +1651,31 @@ function PagesContentEditorInner() {
                         Industry #{idx + 1}: {card.title}
                       </h4>
                     </div>
-                    <span style={{ fontSize: '0.78rem', background: '#ede9fe', color: '#6d28d9', padding: '4px 10px', borderRadius: '100px', fontWeight: 600 }}>
-                      ID: {card.id}
-                    </span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span style={{ fontSize: '0.78rem', background: '#ede9fe', color: '#6d28d9', padding: '4px 10px', borderRadius: '100px', fontWeight: 600 }}>
+                        ID: {card.id}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => removeIndustryCard(idx)}
+                        style={{
+                          background: '#fee2e2',
+                          border: '1px solid #fecaca',
+                          color: '#dc2626',
+                          padding: '4px 10px',
+                          borderRadius: '8px',
+                          fontSize: '0.75rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '4px'
+                        }}
+                      >
+                        <Trash2 size={13} />
+                        <span>Delete</span>
+                      </button>
+                    </div>
                   </div>
 
                   <div className={styles.formGrid} style={{ marginBottom: '20px' }}>

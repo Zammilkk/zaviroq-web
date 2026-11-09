@@ -84,9 +84,13 @@ export async function POST(request: Request) {
       revalidatePath('/[locale]/portfolio', 'page');
       revalidatePath('/services');
       revalidatePath('/[locale]/services', 'page');
+      revalidatePath('/industries');
+      revalidatePath('/industries', 'layout');
+      revalidatePath('/[locale]/industries', 'page');
       if (pageKey) {
         revalidatePath(`/${pageKey}`);
-        revalidatePath(`/[locale]/${pageKey}`);
+        revalidatePath(`/${pageKey}`, 'layout');
+        revalidatePath(`/[locale]/${pageKey}`, 'page');
       }
     } catch (e) {
       // Revalidation non-fatal
