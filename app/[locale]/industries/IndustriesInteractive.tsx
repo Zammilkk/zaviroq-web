@@ -205,11 +205,8 @@ function getStatIcon(name: string) {
   }
 }
 
-export function HeroFloatingCollage({ cards }: { cards?: Array<{ badge?: string; image?: string }> }) {
-  const c1 = cards?.[0];
-  const c2 = cards?.[1];
-  const c3 = cards?.[2];
-  const c4 = cards?.[3];
+export function HeroFloatingCollage({ image, cards }: { image?: string; cards?: Array<{ badge?: string; image?: string }> }) {
+  const heroImg = image || "/assets/images/industries-hero-visual.png";
 
   return (
     <div className={styles.heroCollageWrapper}>
@@ -217,61 +214,13 @@ export function HeroFloatingCollage({ cards }: { cards?: Array<{ badge?: string;
       <div className={styles.luminousRingGlow} />
       <div className={styles.orbitalRibbon} />
 
-      {/* 4 Floating Cards in Perspective */}
-      <div className={`${styles.floatingCard} ${styles.cardSkyscraper}`}>
+      {/* Single Hero Graphic Visual */}
+      <div className={styles.heroSingleGraphicWrapper}>
         <img 
-          src={c1?.image || "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=600&auto=format&fit=crop"} 
-          alt="Corporate Skyscraper Architecture"
-          className={styles.floatingCardImg}
+          src={heroImg} 
+          alt="Industries We Serve"
+          className={styles.heroSingleGraphicImg}
         />
-        <div className={styles.floatingCardGlass}>
-          <div className={styles.floatingCardBadge}>
-            <Building2 size={13} />
-            <span>{c1?.badge || "Corporate"}</span>
-          </div>
-        </div>
-      </div>
-
-      <div className={`${styles.floatingCard} ${styles.cardPlane}`}>
-        <img 
-          src={c2?.image || "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=600&auto=format&fit=crop"} 
-          alt="Travel and Tourism Flight"
-          className={styles.floatingCardImg}
-        />
-        <div className={styles.floatingCardGlass}>
-          <div className={styles.floatingCardBadge}>
-            <Plane size={13} />
-            <span>{c2?.badge || "Tourism"}</span>
-          </div>
-        </div>
-      </div>
-
-      <div className={`${styles.floatingCard} ${styles.cardVilla}`}>
-        <img 
-          src={c3?.image || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop"} 
-          alt="Luxury Real Estate Villa"
-          className={styles.floatingCardImg}
-        />
-        <div className={styles.floatingCardGlass}>
-          <div className={styles.floatingCardBadge}>
-            <Hotel size={13} />
-            <span>{c3?.badge || "Real Estate"}</span>
-          </div>
-        </div>
-      </div>
-
-      <div className={`${styles.floatingCard} ${styles.cardStethoscope}`}>
-        <img 
-          src={c4?.image || "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=600&auto=format&fit=crop"} 
-          alt="Healthcare Stethoscope"
-          className={styles.floatingCardImg}
-        />
-        <div className={styles.floatingCardGlass}>
-          <div className={styles.floatingCardBadge}>
-            <HeartPulse size={13} />
-            <span>{c4?.badge || "Healthcare"}</span>
-          </div>
-        </div>
       </div>
     </div>
   );

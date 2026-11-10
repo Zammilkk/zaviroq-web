@@ -157,8 +157,8 @@ export default async function IndustriesPage({
             </div>
           </div>
 
-          {/* Right Column: 3D Floating Cards Collage */}
-          <HeroFloatingCollage cards={heroFloatingCards} />
+          {/* Right Column: Single 3D Hero Graphic */}
+          <HeroFloatingCollage image={hero.heroImage} />
         </section>
       </RevealOnScroll>
 

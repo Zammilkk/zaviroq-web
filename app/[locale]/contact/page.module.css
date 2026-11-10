@@ -84,26 +84,41 @@
   box-sizing: border-box;
 }
 
-.heroTopBgLayer {
+/* Hero Watermark Background */
+.watermarkBg {
   position: absolute;
-  top: -200px;
+  top: clamp(60px, 8vw, 130px);
   left: 50%;
   transform: translateX(-50%);
-  width: 100vw;
-  height: calc(100% + 200px);
-  z-index: 0;
+  font-size: clamp(4.5rem, 15vw, 14rem);
+  font-weight: 900;
+  white-space: nowrap;
   pointer-events: none;
-  background-image: url('/assets/images/contact-hero-bg.avif');
-  background-size: cover;
-  background-position: top center;
-  background-repeat: no-repeat;
-  opacity: 0.6;
+  z-index: 0;
+  user-select: none;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  font-family: var(--font-inter), sans-serif;
+  line-height: 1;
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.08) 0%, rgba(124, 58, 237, 0.005) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-:global([data-theme="light"]) .heroTopBgLayer {
-  background-image: none !important;
+:global([data-theme="light"]) .watermarkBg {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.008) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:global([data-theme="dark"]) .watermarkBg {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.005) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.heroTopBgLayer {
   display: none !important;
-  opacity: 0 !important;
 }
 
 .heroTopContainer {

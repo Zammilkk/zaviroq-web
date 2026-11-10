@@ -65,8 +65,10 @@ export default async function ServicesPage({
       <div className={styles.bgGlow3} />
       <div className={styles.gridPattern} />
 
-      {/* Layer 2: Abstract fluid wave / contour background layer */}
-      <div className={styles.heroBgLayer} aria-hidden="true" />
+      {/* Hero Watermark Background */}
+      <div className={styles.watermarkBg} aria-hidden="true">
+        SERVICES
+      </div>
 
       {/* Header atmospheric glow filling behind topbar & navbar */}
       <div className={styles.heroHeaderAtmosphere} aria-hidden="true" />

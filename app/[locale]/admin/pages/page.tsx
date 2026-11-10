@@ -1843,8 +1843,18 @@ function PagesContentEditorInner() {
             <div className={styles.editorHeader}>
               <div className={styles.editorHeaderLeft}>
                 <h3 className={styles.editorHeaderTitle}>Hero Section (/industries)</h3>
-                <p className={styles.editorHeaderDesc}>Main headline, gradient accent, introduction copy, and primary action buttons.</p>
+                <p className={styles.editorHeaderDesc}>Main headline, gradient accent, introduction copy, action buttons, and single hero graphic.</p>
               </div>
+              <button
+                type="button"
+                className={styles.saasPrimaryBtn}
+                style={{ padding: '8px 16px', fontSize: '0.84rem' }}
+                onClick={() => handleSaveSection('hero', 'Industries Hero Section')}
+                disabled={savingSection === 'hero'}
+              >
+                <Check size={14} />
+                <span>{savingSection === 'hero' ? 'Saving...' : 'Save Hero Section'}</span>
+              </button>
             </div>
 
             <div className={styles.formGrid}>
@@ -1927,43 +1937,17 @@ function PagesContentEditorInner() {
                   onChange={e => updateNested('hero', 'secondaryCtaLink', e.target.value)}
                 />
               </div>
-            </div>
-          </div>
 
-          {/* 2. HERO 3D FLOATING VISUAL COLLAGE CARDS */}
-          <div className={styles.editorCard}>
-            <div className={styles.editorHeader}>
-              <div className={styles.editorHeaderLeft}>
-                <h3 className={styles.editorHeaderTitle}>Hero 3D Floating Cards (4 Perspective Elements)</h3>
-                <p className={styles.editorHeaderDesc}>Customize the 4 floating cards and upload custom images from your device.</p>
+              {/* Single Hero Image Option */}
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <ImageUploadField 
+                  label="Hero Right Graphic Image (Upload from Device)"
+                  value={pagesData.industries.hero?.heroImage || ''}
+                  onChange={url => updateNested('hero', 'heroImage', url)}
+                  placeholder="/assets/images/industries-hero-visual.png"
+                  helperText="Single composite graphic for the industries hero (upload custom visual artwork or collage)."
+                />
               </div>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
-              {(pagesData.industries.heroFloatingCards || []).map((card: any, idx: number) => (
-                <div key={card.id || idx} style={{ padding: '20px', border: '1px solid #e2e8f0', borderRadius: '16px', background: '#f8fafc' }}>
-                  <span style={{ fontWeight: 700, fontSize: '0.88rem', color: '#0f172a', display: 'block', marginBottom: '12px' }}>
-                    Floating Card #{idx + 1}
-                  </span>
-
-                  <div className={styles.inputGroup} style={{ marginBottom: '12px' }}>
-                    <label className={styles.inputLabel}>Badge Label</label>
-                    <input 
-                      type="text" 
-                      className={styles.textInput}
-                      value={card.badge || ''}
-                      onChange={e => updateArrayItem('heroFloatingCards', idx, 'badge', e.target.value)}
-                    />
-                  </div>
-
-                  <ImageUploadField 
-                    label="Card Image (Upload from Device)"
-                    value={card.image || ''}
-                    onChange={url => updateArrayItem('heroFloatingCards', idx, 'image', url)}
-                    placeholder="https://..."
-                  />
-                </div>
-              ))}
             </div>
           </div>
 

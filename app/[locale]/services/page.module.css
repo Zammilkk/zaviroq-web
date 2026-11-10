@@ -192,36 +192,41 @@
   background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
 }
 
-/* Layer 2: Abstract fluid wave / contour background layer - fills from top: 0 in light theme; hidden in dark theme */
-.heroBgLayer {
+/* Hero Watermark Background */
+.watermarkBg {
   position: absolute;
-  top: 0;
+  top: clamp(80px, 9vw, 150px);
   left: 50%;
   transform: translateX(-50%);
-  width: 100vw;
-  height: 940px;
-  z-index: 0;
+  font-size: clamp(4.5rem, 15vw, 14rem);
+  font-weight: 900;
+  white-space: nowrap;
   pointer-events: none;
-  background-image: none;
-  display: none;
-  opacity: 0;
+  z-index: 0;
+  user-select: none;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  font-family: var(--font-inter), sans-serif;
+  line-height: 1;
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.08) 0%, rgba(124, 58, 237, 0.005) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-:global([data-theme="light"]) .heroBgLayer {
-  background-image: url('/assets/images/services-hero-wave-bg.png') !important;
-  background-size: 100% auto !important;
-  background-position: center -25px !important;
-  background-repeat: no-repeat !important;
-  opacity: 0.95 !important;
-  display: block !important;
-  mix-blend-mode: multiply !important;
-  mask-image: linear-gradient(to bottom, black 85%, transparent 100%) !important;
+:global([data-theme="light"]) .watermarkBg {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.008) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-:global([data-theme="dark"]) .heroBgLayer {
-  background-image: none !important;
+:global([data-theme="dark"]) .watermarkBg {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.005) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.heroBgLayer {
   display: none !important;
-  opacity: 0 !important;
 }
 
 /* Layer 3: Tech micro-dot precision grid */

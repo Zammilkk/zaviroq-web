@@ -68,7 +68,10 @@ export default function ContactPage() {
     <div className={styles.pageWrapper}>
       {/* 🚀 ORIGINAL HERO SECTION */}
       <section className={styles.heroTop}>
-        <div className={styles.heroTopBgLayer}></div>
+        {/* Hero Watermark Background */}
+        <div className={styles.watermarkBg} aria-hidden="true">
+          CONTACT
+        </div>
         <div className={styles.heroTopContainer}>
           <div className={styles.heroTopLeft}>
             {/* 🧭 BREADCRUMB NAVIGATION - PROPERLY INSIDE HERO */}

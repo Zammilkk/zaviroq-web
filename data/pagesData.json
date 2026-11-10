@@ -8,7 +8,8 @@
       "primaryCtaLink": "/contact",
       "primaryCtaText": "Discuss Your Industry Needs",
       "secondaryCtaLink": "/portfolio",
-      "secondaryCtaText": "See Our Work"
+      "secondaryCtaText": "See Our Work",
+      "heroImage": "/assets/images/industries-hero-visual.png"
     },
     "cards": [
       {
@@ -284,29 +285,7 @@
       "title": "Industries",
       "accentTitle": "We Power",
       "description": "From real estate to healthcare, we help businesses across sectors build a stronger digital presence, generate qualified leads, and scale revenue."
-    },
-    "heroFloatingCards": [
-      {
-        "id": "float-1",
-        "badge": "Corporate",
-        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-7--1794223777075.png"
-      },
-      {
-        "id": "float-2",
-        "badge": "Tourism",
-        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-3--1794223629101.png"
-      },
-      {
-        "id": "float-3",
-        "badge": "Real Estate",
-        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-6--1794223692635.png"
-      },
-      {
-        "id": "float-4",
-        "badge": "Healthcare",
-        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-1794223683660.jpg"
-      }
-    ]
+    }
   },
   "services": {
     "hero": {

@@ -180,54 +180,13 @@ export default function ServicesGrid({
       {/* SECTION HEADER */}
       <div className={styles.sectionHeader}>
         <div className={styles.eyebrowBadge}>
-          <span className={styles.eyebrowDash}>—</span> OUR SERVICES <span className={styles.eyebrowDash}>—</span>
+          OUR SERVICES
         </div>
 
         <h2 className={styles.sectionTitle}>
           End-to-End{' '}
           <span className={styles.titleHighlight}>
             Digital Solutions
-            <svg 
-              className={styles.titleUnderline} 
-              viewBox="0 0 280 24" 
-              fill="none" 
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              {/* Soft pulsing ambient neon underglow */}
-              <path 
-                className={styles.underlineGlow}
-                d="M4 16C62 6 182 2 276 8C202 14 92 18 4 16Z" 
-                fill="url(#brushGrad)" 
-              />
-              {/* Main organic hand-drawn brush stroke */}
-              <path 
-                className={styles.underlineBrush}
-                d="M4 16C62 6 182 2 276 8C202 14 92 18 4 16Z" 
-                fill="url(#brushGrad)" 
-              />
-              {/* Traveling neon light shimmer beam along the ridge */}
-              <path 
-                className={styles.underlineHighlight}
-                d="M6 14C65 5 180 3 274 8"
-                stroke="url(#shimmerGrad)"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-              <defs>
-                <linearGradient id="brushGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#7B61FF" />
-                  <stop offset="50%" stopColor="#9333EA" />
-                  <stop offset="100%" stopColor="#C084FC" />
-                </linearGradient>
-                <linearGradient id="shimmerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
-                  <stop offset="45%" stopColor="#FFFFFF" stopOpacity="0.95" />
-                  <stop offset="55%" stopColor="#E9D5FF" stopOpacity="0.95" />
-                  <stop offset="100%" stopColor="#A855F7" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-            </svg>
           </span>
         </h2>
 
