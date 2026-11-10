@@ -53,20 +53,21 @@
 /* Breadcrumb - Properly Aligned Inside Hero */
 .breadcrumb {
   width: 100%;
-  margin: 0 0 22px;
+  margin: 0 0 20px;
   padding: 0;
   display: flex;
   flex-direction: row;
-  flex-wrap: nowrap;
+  flex-wrap: nowrap !important;
   align-items: center;
-  white-space: nowrap;
+  white-space: nowrap !important;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  gap: 10px;
-  font-size: 0.85rem;
+  gap: 8px;
+  font-size: 0.84rem;
+  line-height: 1;
   color: #64748b;
   position: relative;
   z-index: 2;
@@ -79,8 +80,8 @@
 }
 
 .breadcrumb > * {
-  flex-shrink: 0;
-  white-space: nowrap;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
 }
 
 :global([data-theme="dark"]) .breadcrumb {
@@ -90,7 +91,11 @@
 .breadcrumb a {
   color: #64748b;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
   transition: color 0.2s ease;
+  flex-shrink: 0;
 }
 
 :global([data-theme="dark"]) .breadcrumb a {
@@ -102,18 +107,27 @@
 }
 
 .breadcrumbSep {
-  color: #64748b;
-  opacity: 0.6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  opacity: 0.55;
+  flex-shrink: 0;
+  line-height: 1;
 }
 
 :global([data-theme="dark"]) .breadcrumbSep {
-  color: #94a3b8;
-  opacity: 0.6;
+  color: #64748b;
+  opacity: 0.7;
 }
 
 .breadcrumbCurrent {
   color: #0b0f19;
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 :global([data-theme="dark"]) .breadcrumbCurrent {
@@ -132,6 +146,37 @@
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
+}
+
+@media (max-width: 991px) {
+  .heroSection {
+    padding: 95px 20px 24px;
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding: 72px 16px 20px !important;
+    margin-bottom: 20px;
+  }
+  .breadcrumb {
+    margin: 0 0 14px;
+    gap: 6px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroSection {
+    padding: 64px 14px 16px !important;
+    margin-bottom: 16px;
+  }
+  .breadcrumb {
+    margin: 0 0 12px;
+    gap: 5px;
+    font-size: 0.75rem;
+  }
 }
 
 /* Watermark Background - Positioned lower behind hero */
@@ -153,6 +198,13 @@
   background: linear-gradient(180deg, rgba(124, 58, 237, 0.065) 0%, rgba(124, 58, 237, 0.005) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 768px) {
+  .watermarkBg {
+    top: 55px;
+    font-size: clamp(2.2rem, 8vw, 4.5rem);
+  }
 }
 
 :global([data-theme="dark"]) .watermarkBg {

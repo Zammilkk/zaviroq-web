@@ -22,7 +22,8 @@ import {
   Crosshair,
   MessageSquare,
   Scale,
-  Rocket
+  Rocket,
+  ChevronRight
 } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -558,7 +559,7 @@ function getDiagnosticComparisonRows(parentSlug: string) {
 }
 
 export default async function SubServicePage({ params }: Props) {
-  const { category, subservice } = await params;
+  const { locale, category, subservice } = await params;
   const liveCatalog = await getLiveServicesCatalogAsync();
   const parent = liveCatalog.find((c) => c.slug === category) || servicesMasterData.find((c) => c.slug === category);
   if (!parent) notFound();
@@ -711,11 +712,11 @@ export default async function SubServicePage({ params }: Props) {
           {/* Breadcrumb Navigation - Properly Inside Hero Container */}
           <nav className={styles.breadcrumb} aria-label="Breadcrumb">
             <Link href="/">Home</Link>
-            <span className={styles.breadcrumbSep}>›</span>
+            <ChevronRight size={13} className={styles.breadcrumbSep} />
             <Link href="/services">Services</Link>
-            <span className={styles.breadcrumbSep}>›</span>
+            <ChevronRight size={13} className={styles.breadcrumbSep} />
             <Link href={`/services/${parent.slug}`}>{parent.shortTitle}</Link>
-            <span className={styles.breadcrumbSep}>›</span>
+            <ChevronRight size={13} className={styles.breadcrumbSep} />
             <span className={styles.breadcrumbCurrent}>{sub.title}</span>
           </nav>
 

@@ -203,8 +203,10 @@ export default async function LocaleLayout({
                   "priceRange": "$$",
                   "sameAs": [
                     "https://www.linkedin.com/company/zaviroq",
-                    "https://www.instagram.com/zaviroq",
-                    "https://www.facebook.com/zaviroq"
+                    "https://www.instagram.com/zaviroq.digital/",
+                    "https://www.facebook.com/profile.php?id=61594569230671",
+                    "https://x.com/Zaviroq",
+                    "https://www.pinterest.com/Zaviroq00/"
                   ],
                   "areaServed": [
                     { "@type": "AdministrativeArea", "name": "Mangalore" },

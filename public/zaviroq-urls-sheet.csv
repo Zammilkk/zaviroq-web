@@ -1,0 +1,91 @@
+ID,Category,Page Name,Relative URL,Full Production URL,SEO Priority,Change Frequency
+1,"Core Page","Homepage",/,https://www.zaviroq.com/,1.0,daily
+2,"Core Page","About Us",/about,https://www.zaviroq.com/about,0.8,monthly
+3,"Core Page","All Services Hub",/services,https://www.zaviroq.com/services,0.9,weekly
+4,"Core Page","Portfolio & Case Studies",/portfolio,https://www.zaviroq.com/portfolio,0.8,weekly
+5,"Core Page","Blog & Digital Insights",/blog,https://www.zaviroq.com/blog,0.7,weekly
+6,"Core Page","Contact Us",/contact,https://www.zaviroq.com/contact,0.9,monthly
+7,"Core Page","Industry Verticals",/industries,https://www.zaviroq.com/industries,0.8,weekly
+8,"Legal","Privacy Policy",/privacy,https://www.zaviroq.com/privacy,0.3,yearly
+9,"Legal","Terms of Service",/terms,https://www.zaviroq.com/terms,0.3,yearly
+10,"Master Service Category","Digital Marketing Services",/services/digital-marketing,https://www.zaviroq.com/services/digital-marketing,0.9,weekly
+11,"Sub-Service (Digital Marketing Services)","Content Marketing",/services/digital-marketing/content-marketing,https://www.zaviroq.com/services/digital-marketing/content-marketing,0.85,weekly
+12,"Sub-Service (Digital Marketing Services)","Lead Generation",/services/digital-marketing/lead-generation,https://www.zaviroq.com/services/digital-marketing/lead-generation,0.85,weekly
+13,"Sub-Service (Digital Marketing Services)","Digital Strategy",/services/digital-marketing/digital-strategy,https://www.zaviroq.com/services/digital-marketing/digital-strategy,0.85,weekly
+14,"Sub-Service (Digital Marketing Services)","Marketing Automation",/services/digital-marketing/marketing-automation,https://www.zaviroq.com/services/digital-marketing/marketing-automation,0.85,weekly
+15,"Sub-Service (Digital Marketing Services)","Online Reputation Management",/services/digital-marketing/online-reputation-management,https://www.zaviroq.com/services/digital-marketing/online-reputation-management,0.85,weekly
+16,"Master Service Category","Search Engine Optimization (SEO)",/services/seo,https://www.zaviroq.com/services/seo,0.9,weekly
+17,"Sub-Service (Search Engine Optimization (SEO))","On-Page SEO",/services/seo/on-page-seo,https://www.zaviroq.com/services/seo/on-page-seo,0.85,weekly
+18,"Sub-Service (Search Engine Optimization (SEO))","Off-Page SEO",/services/seo/off-page-seo,https://www.zaviroq.com/services/seo/off-page-seo,0.85,weekly
+19,"Sub-Service (Search Engine Optimization (SEO))","Technical SEO",/services/seo/technical-seo,https://www.zaviroq.com/services/seo/technical-seo,0.85,weekly
+20,"Sub-Service (Search Engine Optimization (SEO))","Local SEO",/services/seo/local-seo,https://www.zaviroq.com/services/seo/local-seo,0.85,weekly
+21,"Sub-Service (Search Engine Optimization (SEO))","E-commerce SEO",/services/seo/ecommerce-seo,https://www.zaviroq.com/services/seo/ecommerce-seo,0.85,weekly
+22,"Sub-Service (Search Engine Optimization (SEO))","SEO Audit",/services/seo/seo-audit,https://www.zaviroq.com/services/seo/seo-audit,0.85,weekly
+23,"Sub-Service (Search Engine Optimization (SEO))","Keyword Research",/services/seo/keyword-research,https://www.zaviroq.com/services/seo/keyword-research,0.85,weekly
+24,"Sub-Service (Search Engine Optimization (SEO))","Link Building",/services/seo/link-building,https://www.zaviroq.com/services/seo/link-building,0.85,weekly
+25,"Master Service Category","Google Ads & Paid Advertising",/services/paid-advertising,https://www.zaviroq.com/services/paid-advertising,0.9,weekly
+26,"Sub-Service (Google Ads & Paid Advertising)","Google Ads",/services/paid-advertising/google-ads,https://www.zaviroq.com/services/paid-advertising/google-ads,0.85,weekly
+27,"Sub-Service (Google Ads & Paid Advertising)","Meta Ads",/services/paid-advertising/meta-ads,https://www.zaviroq.com/services/paid-advertising/meta-ads,0.85,weekly
+28,"Sub-Service (Google Ads & Paid Advertising)","YouTube Advertising",/services/paid-advertising/youtube-advertising,https://www.zaviroq.com/services/paid-advertising/youtube-advertising,0.85,weekly
+29,"Sub-Service (Google Ads & Paid Advertising)","PPC Management",/services/paid-advertising/ppc-management,https://www.zaviroq.com/services/paid-advertising/ppc-management,0.85,weekly
+30,"Sub-Service (Google Ads & Paid Advertising)","Remarketing",/services/paid-advertising/remarketing,https://www.zaviroq.com/services/paid-advertising/remarketing,0.85,weekly
+31,"Sub-Service (Google Ads & Paid Advertising)","Performance Marketing",/services/paid-advertising/performance-marketing,https://www.zaviroq.com/services/paid-advertising/performance-marketing,0.85,weekly
+32,"Master Service Category","Social Media Marketing",/services/social-media-marketing,https://www.zaviroq.com/services/social-media-marketing,0.9,weekly
+33,"Sub-Service (Social Media Marketing)","Social Media Management",/services/social-media-marketing/social-media-management,https://www.zaviroq.com/services/social-media-marketing/social-media-management,0.85,weekly
+34,"Sub-Service (Social Media Marketing)","Social Media Strategy",/services/social-media-marketing/social-media-strategy,https://www.zaviroq.com/services/social-media-marketing/social-media-strategy,0.85,weekly
+35,"Sub-Service (Social Media Marketing)","Social Media Content",/services/social-media-marketing/social-media-content,https://www.zaviroq.com/services/social-media-marketing/social-media-content,0.85,weekly
+36,"Sub-Service (Social Media Marketing)","Instagram Marketing",/services/social-media-marketing/instagram-marketing,https://www.zaviroq.com/services/social-media-marketing/instagram-marketing,0.85,weekly
+37,"Sub-Service (Social Media Marketing)","Reels Creation & Production",/services/social-media-marketing/reels-creation,https://www.zaviroq.com/services/social-media-marketing/reels-creation,0.85,weekly
+38,"Sub-Service (Social Media Marketing)","Social Media Advertising",/services/social-media-marketing/social-media-advertising,https://www.zaviroq.com/services/social-media-marketing/social-media-advertising,0.85,weekly
+39,"Master Service Category","Website Design & UI/UX",/services/website-design,https://www.zaviroq.com/services/website-design,0.9,weekly
+40,"Sub-Service (Website Design & UI/UX)","UI/UX Design",/services/website-design/ui-ux-design,https://www.zaviroq.com/services/website-design/ui-ux-design,0.85,weekly
+41,"Sub-Service (Website Design & UI/UX)","Landing Page Design",/services/website-design/landing-page-design,https://www.zaviroq.com/services/website-design/landing-page-design,0.85,weekly
+42,"Sub-Service (Website Design & UI/UX)","Corporate Website Design",/services/website-design/corporate-website-design,https://www.zaviroq.com/services/website-design/corporate-website-design,0.85,weekly
+43,"Sub-Service (Website Design & UI/UX)","E-commerce Website Design",/services/website-design/ecommerce-website-design,https://www.zaviroq.com/services/website-design/ecommerce-website-design,0.85,weekly
+44,"Sub-Service (Website Design & UI/UX)","Website Redesign",/services/website-design/website-redesign,https://www.zaviroq.com/services/website-design/website-redesign,0.85,weekly
+45,"Master Service Category","Website Development",/services/website-development,https://www.zaviroq.com/services/website-development,0.9,weekly
+46,"Sub-Service (Website Development)","Custom Website Development",/services/website-development/custom-website-development,https://www.zaviroq.com/services/website-development/custom-website-development,0.85,weekly
+47,"Sub-Service (Website Development)","WordPress Development",/services/website-development/wordpress-development,https://www.zaviroq.com/services/website-development/wordpress-development,0.85,weekly
+48,"Sub-Service (Website Development)","React.js Development",/services/website-development/react-development,https://www.zaviroq.com/services/website-development/react-development,0.85,weekly
+49,"Sub-Service (Website Development)","Next.js Development",/services/website-development/nextjs-development,https://www.zaviroq.com/services/website-development/nextjs-development,0.85,weekly
+50,"Sub-Service (Website Development)","Web Application Development",/services/website-development/web-application-development,https://www.zaviroq.com/services/website-development/web-application-development,0.85,weekly
+51,"Sub-Service (Website Development)","Website Maintenance & Support",/services/website-development/website-maintenance,https://www.zaviroq.com/services/website-development/website-maintenance,0.85,weekly
+52,"Sub-Service (Website Development)","Website Performance Optimization",/services/website-development/website-performance-optimization,https://www.zaviroq.com/services/website-development/website-performance-optimization,0.85,weekly
+53,"Master Service Category","E-commerce Development",/services/ecommerce-development,https://www.zaviroq.com/services/ecommerce-development,0.9,weekly
+54,"Sub-Service (E-commerce Development)","Shopify Store Development",/services/ecommerce-development/shopify-development,https://www.zaviroq.com/services/ecommerce-development/shopify-development,0.85,weekly
+55,"Sub-Service (E-commerce Development)","WooCommerce Development",/services/ecommerce-development/woocommerce-development,https://www.zaviroq.com/services/ecommerce-development/woocommerce-development,0.85,weekly
+56,"Sub-Service (E-commerce Development)","Custom Headless E-commerce",/services/ecommerce-development/custom-ecommerce,https://www.zaviroq.com/services/ecommerce-development/custom-ecommerce,0.85,weekly
+57,"Sub-Service (E-commerce Development)","Payment Gateway Integration",/services/ecommerce-development/payment-gateway-integration,https://www.zaviroq.com/services/ecommerce-development/payment-gateway-integration,0.85,weekly
+58,"Master Service Category","Branding & Graphic Design",/services/branding,https://www.zaviroq.com/services/branding,0.9,weekly
+59,"Sub-Service (Branding & Graphic Design)","Custom Logo Design",/services/branding/logo-design,https://www.zaviroq.com/services/branding/logo-design,0.85,weekly
+60,"Sub-Service (Branding & Graphic Design)","Brand Identity Guidelines",/services/branding/brand-identity,https://www.zaviroq.com/services/branding/brand-identity,0.85,weekly
+61,"Sub-Service (Branding & Graphic Design)","Graphic Design",/services/branding/graphic-design,https://www.zaviroq.com/services/branding/graphic-design,0.85,weekly
+62,"Sub-Service (Branding & Graphic Design)","Social Media Design",/services/branding/social-media-design,https://www.zaviroq.com/services/branding/social-media-design,0.85,weekly
+63,"Sub-Service (Branding & Graphic Design)","Company Profile Design",/services/branding/company-profile-design,https://www.zaviroq.com/services/branding/company-profile-design,0.85,weekly
+64,"Sub-Service (Branding & Graphic Design)","Business Card & Stationery",/services/branding/business-card-design,https://www.zaviroq.com/services/branding/business-card-design,0.85,weekly
+65,"Sub-Service (Branding & Graphic Design)","Packaging & Label Design",/services/branding/packaging-design,https://www.zaviroq.com/services/branding/packaging-design,0.85,weekly
+66,"Master Service Category","Video Editing & Production",/services/video-production,https://www.zaviroq.com/services/video-production,0.9,weekly
+67,"Sub-Service (Video Editing & Production)","Commercial Video Editing",/services/video-production/video-editing,https://www.zaviroq.com/services/video-production/video-editing,0.85,weekly
+68,"Sub-Service (Video Editing & Production)","Reels & Shorts Editing",/services/video-production/reels-creation,https://www.zaviroq.com/services/video-production/reels-creation,0.85,weekly
+69,"Sub-Service (Video Editing & Production)","Promotional Ad Videos",/services/video-production/promotional-videos,https://www.zaviroq.com/services/video-production/promotional-videos,0.85,weekly
+70,"Sub-Service (Video Editing & Production)","Corporate Brand Films",/services/video-production/corporate-videos,https://www.zaviroq.com/services/video-production/corporate-videos,0.85,weekly
+71,"Sub-Service (Video Editing & Production)","Brand Story Videos",/services/video-production/brand-videos,https://www.zaviroq.com/services/video-production/brand-videos,0.85,weekly
+72,"Master Service Category","Email Marketing",/services/email-marketing,https://www.zaviroq.com/services/email-marketing,0.9,weekly
+73,"Sub-Service (Email Marketing)","Newsletter Campaigns",/services/email-marketing/newsletter-campaigns,https://www.zaviroq.com/services/email-marketing/newsletter-campaigns,0.85,weekly
+74,"Sub-Service (Email Marketing)","Automated Drip Sequences",/services/email-marketing/drip-sequences,https://www.zaviroq.com/services/email-marketing/drip-sequences,0.85,weekly
+75,"Sub-Service (Email Marketing)","E-commerce Email Flows",/services/email-marketing/ecommerce-email-flows,https://www.zaviroq.com/services/email-marketing/ecommerce-email-flows,0.85,weekly
+76,"Sub-Service (Email Marketing)","B2B Cold Email Outreach",/services/email-marketing/b2b-cold-email,https://www.zaviroq.com/services/email-marketing/b2b-cold-email,0.85,weekly
+77,"Master Service Category","AI Automation & Workflows",/services/ai-automation,https://www.zaviroq.com/services/ai-automation,0.9,weekly
+78,"Sub-Service (AI Automation & Workflows)","AI Content & Blog Automation",/services/ai-automation/ai-blog-automation,https://www.zaviroq.com/services/ai-automation/ai-blog-automation,0.85,weekly
+79,"Sub-Service (AI Automation & Workflows)","Business Process Automation",/services/ai-automation/business-process-automation,https://www.zaviroq.com/services/ai-automation/business-process-automation,0.85,weekly
+80,"Sub-Service (AI Automation & Workflows)","Custom AI Chatbot Development",/services/ai-automation/ai-chatbot-development,https://www.zaviroq.com/services/ai-automation/ai-chatbot-development,0.85,weekly
+81,"Sub-Service (AI Automation & Workflows)","Workflow Automation (Zapier & Make)",/services/ai-automation/workflow-automation,https://www.zaviroq.com/services/ai-automation/workflow-automation,0.85,weekly
+82,"Master Service Category","Business Software Solutions",/services/business-software,https://www.zaviroq.com/services/business-software,0.9,weekly
+83,"Sub-Service (Business Software Solutions)","Hotel & Resort ERP Systems",/services/business-software/hotel-erp-system,https://www.zaviroq.com/services/business-software/hotel-erp-system,0.85,weekly
+84,"Sub-Service (Business Software Solutions)","Custom Business Software",/services/business-software/custom-business-software,https://www.zaviroq.com/services/business-software/custom-business-software,0.85,weekly
+85,"Sub-Service (Business Software Solutions)","Business Dashboard Development",/services/business-software/business-dashboard-development,https://www.zaviroq.com/services/business-software/business-dashboard-development,0.85,weekly
+86,"Internal Portal","Admin Dashboard",/admin,https://www.zaviroq.com/admin,0.0,never
+87,"Internal Portal","Leads Management",/admin/leads,https://www.zaviroq.com/admin/leads,0.0,never
+88,"Internal Portal","Pages Management",/admin/pages,https://www.zaviroq.com/admin/pages,0.0,never
+89,"Internal Portal","SEO Management",/admin/seo,https://www.zaviroq.com/admin/seo,0.0,never
+90,"Internal Portal","Services Management",/admin/services,https://www.zaviroq.com/admin/services,0.0,never

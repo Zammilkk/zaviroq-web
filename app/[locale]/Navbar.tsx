@@ -21,7 +21,7 @@ import {
   TrendingUp,
   Video,
 } from 'lucide-react';
-import { Linkedin, Instagram, Youtube, Facebook } from '../components/SocialIcons';
+import { Linkedin, Instagram, Youtube, Facebook, XTwitter, Pinterest } from '../components/SocialIcons';
 import styles from './Navbar.module.css';
 import ThemeToggle from '../components/ThemeToggle';
 
@@ -166,17 +166,20 @@ export default function Navbar() {
             </div>
             <div className={styles.topbarDivider}></div>
             <div className={styles.socialIcons}>
-              <a href="https://linkedin.com/company/zaviroq" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/company/zaviroq" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <Linkedin size={13} />
               </a>
-              <a href="https://instagram.com/zaviroq" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <a href="https://www.instagram.com/zaviroq.digital/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <Instagram size={13} />
               </a>
-              <a href="https://youtube.com/@zaviroq" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                <Youtube size={13} />
-              </a>
-              <a href="https://facebook.com/zaviroq" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <a href="https://www.facebook.com/profile.php?id=61594569230671" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                 <Facebook size={13} />
+              </a>
+              <a href="https://x.com/Zaviroq" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+                <XTwitter size={12} />
+              </a>
+              <a href="https://www.pinterest.com/Zaviroq00/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+                <Pinterest size={13} />
               </a>
             </div>
           </div>
@@ -765,17 +768,20 @@ export default function Navbar() {
                 </div>
 
                 <div className={styles.mobileSocials}>
-                  <a href="https://linkedin.com/company/zaviroq" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <a href="https://www.linkedin.com/company/zaviroq" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                     <Linkedin size={16} />
                   </a>
-                  <a href="https://instagram.com/zaviroq" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                  <a href="https://www.instagram.com/zaviroq.digital/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                     <Instagram size={16} />
                   </a>
-                  <a href="https://youtube.com/@zaviroq" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                    <Youtube size={16} />
-                  </a>
-                  <a href="https://facebook.com/zaviroq" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                  <a href="https://www.facebook.com/profile.php?id=61594569230671" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                     <Facebook size={16} />
+                  </a>
+                  <a href="https://x.com/Zaviroq" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+                    <XTwitter size={15} />
+                  </a>
+                  <a href="https://www.pinterest.com/Zaviroq00/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+                    <Pinterest size={16} />
                   </a>
                 </div>
 

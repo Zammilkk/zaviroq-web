@@ -230,5 +230,16 @@ div[class*="breadcrumb" i] > *,
 [class*="breadcrumbBar" i] > * {
   flex-shrink: 0 !important;
   white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 1 !important;
+}
+
+nav[class*="breadcrumb" i] svg,
+nav[aria-label="Breadcrumb"] svg {
+  display: inline-flex !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+  opacity: 0.6;
 }
 

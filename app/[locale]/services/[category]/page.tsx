@@ -437,9 +437,9 @@ export default async function CategoryPage({ params }: Props) {
           {/* Breadcrumb Navigation - Properly Inside Hero Container */}
           <nav className={styles.breadcrumb} aria-label="Breadcrumb">
             <Link href="/">Home</Link>
-            <span className={styles.breadcrumbSep}>›</span>
+            <ChevronRight size={13} className={styles.breadcrumbSep} />
             <Link href="/services">Services</Link>
-            <span className={styles.breadcrumbSep}>›</span>
+            <ChevronRight size={13} className={styles.breadcrumbSep} />
             <span className={styles.breadcrumbCurrent}>{data.shortTitle}</span>
           </nav>
 
