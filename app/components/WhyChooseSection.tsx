@@ -1,24 +1,18 @@
 "use client";
 
-import React, { useState, useRef } from 'react';
+import React, { useRef } from 'react';
 import styles from './WhyChooseSection.module.css';
 import Image from 'next/image';
-import { Home, Users, Headphones, BarChart2, Volume2, VolumeX } from 'lucide-react';
+import { Home, Users, Headphones, BarChart2 } from 'lucide-react';
 import { WhyChooseContent, defaultHomepageData } from '@/lib/homepageDefaults';
 
 const defaultIcons = [Home, Users, Headphones, BarChart2];
 
 export default function WhyChooseSection({ content }: { content?: WhyChooseContent }) {
-  const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const data = content || defaultHomepageData.why_choose;
   const cards = data.cards && data.cards.length > 0 ? data.cards : defaultHomepageData.why_choose.cards;
-
-  const toggleMute = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIsMuted(!isMuted);
-  };
 
   return (
     <section className={styles.whyChooseSection}>
@@ -50,16 +44,7 @@ export default function WhyChooseSection({ content }: { content?: WhyChooseConte
           </div>
           <div 
             className={styles.imageContent}
-            onMouseEnter={() => {
-              if (videoRef.current) videoRef.current.play().catch(() => {});
-            }}
-            onMouseLeave={() => {
-              if (videoRef.current) {
-                videoRef.current.pause();
-                videoRef.current.currentTime = 0;
-              }
-            }}
-            style={{ cursor: 'pointer', position: 'relative' }}
+            style={{ position: 'relative' }}
           >
             <div className={styles.imageWrapper}>
               <video 
@@ -67,19 +52,12 @@ export default function WhyChooseSection({ content }: { content?: WhyChooseConte
                 src={data.videoUrl || "/assets/images/zaviroq-videos.mp4"} 
                 poster={data.posterUrl || "/assets/images/why-img.avif"}
                 className={styles.mockupImg}
+                autoPlay
                 loop
                 playsInline
-                muted={isMuted}
+                muted
               />
             </div>
-            
-            <button 
-              onClick={toggleMute}
-              className={styles.muteBtn}
-              aria-label={isMuted ? "Unmute video" : "Mute video"}
-            >
-              {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
-            </button>
           </div>
         </div>
 
