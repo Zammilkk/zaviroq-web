@@ -197,6 +197,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const isServicesActive = pathname.startsWith(`${localePrefix}/admin/services`) || pathname.startsWith(`/admin/services`);
   const isLeadsActive = pathname.startsWith(`${localePrefix}/admin/leads`) || pathname.startsWith(`/admin/leads`);
   const isSeoActive = pathname.startsWith(`${localePrefix}/admin/seo`) || pathname.startsWith(`/admin/seo`);
+  const isMediaActive = pathname.startsWith(`${localePrefix}/admin/media`) || pathname.startsWith(`/admin/media`);
 
   return (
     <div className={styles.saasAdminRoot}>
@@ -470,8 +471,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
           {/* 7. Media Library */}
           <Link 
-            href={`${localePrefix}/admin/pages?tab=images`}
-            className={styles.saasNavItem}
+            href={`${localePrefix}/admin/media`}
+            className={`${styles.saasNavItem} ${isMediaActive ? styles.saasNavItemActive : ''}`}
             onClick={() => setSidebarOpen(false)}
           >
             <div className={styles.saasNavLeft}>
