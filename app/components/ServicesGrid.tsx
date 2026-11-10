@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { 
   LayoutGrid, Laptop, Megaphone, Palette, Layers, 
   Search, Code, PenTool, TrendingUp, ShoppingCart, ArrowRight,
-  Share2, Layout, Video, Mail, Cpu
+  Share2, Layout, Video, Mail, Cpu, Sparkles
 } from 'lucide-react';
 import styles from './ServicesGrid.module.css';
 
@@ -30,6 +30,21 @@ interface ServiceCardItem {
   href: string;
   graphic: string;
 }
+
+const iconMap: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+  'digital-marketing': Megaphone,
+  'seo': Search,
+  'paid-advertising': TrendingUp,
+  'social-media-marketing': Share2,
+  'website-design': Layout,
+  'website-development': Code,
+  'ecommerce-development': ShoppingCart,
+  'branding': PenTool,
+  'video-production': Video,
+  'email-marketing': Mail,
+  'ai-automation': Cpu,
+  'business-software': Layers,
+};
 
 const defaultServices: ServiceCardItem[] = [
   {
@@ -162,36 +177,75 @@ const filterTabs = [
   { key: 'business-solutions', label: 'Business Solutions', Icon: Layers },
 ];
 
-export default function ServicesGrid({ 
-  categories, 
-  locale = 'en'
-}: { 
+export interface ServicesGridProps {
   categories?: ServiceCategory[];
   locale?: string;
-}) {
+  servicesList?: Array<{
+    id: string;
+    key?: string;
+    categoryKey: string;
+    title: string;
+    desc: string;
+    href: string;
+    graphic: string;
+  }>;
+  sectionHeader?: {
+    badge?: string;
+    titlePrefix?: string;
+    titleHighlight?: string;
+    description?: string;
+  };
+}
+
+export default function ServicesGrid({ 
+  categories, 
+  locale = 'en',
+  servicesList,
+  sectionHeader
+}: ServicesGridProps) {
   const [activeTab, setActiveTab] = useState('all');
 
+  const allServices: ServiceCardItem[] = useMemo(() => {
+    if (!servicesList || servicesList.length === 0) {
+      return defaultServices;
+    }
+    return servicesList.map((item, index) => {
+      const defaultMatch = defaultServices.find(d => d.id === item.id || d.key === item.key);
+      const IconComponent = iconMap[item.id] || iconMap[item.key || ''] || defaultMatch?.icon || Sparkles || Layers;
+      return {
+        id: item.id || `service-${index}`,
+        key: item.key || item.id || `service-${index}`,
+        categoryKey: item.categoryKey || defaultMatch?.categoryKey || 'digital-marketing',
+        title: item.title || defaultMatch?.title || 'Service',
+        desc: item.desc || defaultMatch?.desc || '',
+        icon: IconComponent,
+        href: item.href || defaultMatch?.href || '#',
+        graphic: item.graphic || defaultMatch?.graphic || '/assets/images/service-performance-graphic.png',
+      };
+    });
+  }, [servicesList]);
+
   const filteredServices = activeTab === 'all' 
-    ? defaultServices 
-    : defaultServices.filter(s => s.categoryKey === activeTab);
+    ? allServices 
+    : allServices.filter(s => s.categoryKey === activeTab);
 
   return (
     <section className={styles.servicesSection} id="all">
       {/* SECTION HEADER */}
       <div className={styles.sectionHeader}>
         <div className={styles.eyebrowBadge}>
-          OUR SERVICES
+          {sectionHeader?.badge || "OUR SERVICES"}
         </div>
 
         <h2 className={styles.sectionTitle}>
-          End-to-End{' '}
+          {sectionHeader?.titlePrefix || "End-to-End"}{' '}
           <span className={styles.titleHighlight}>
-            Digital Solutions
+            {sectionHeader?.titleHighlight || "Digital Solutions"}
           </span>
         </h2>
 
         <p className={styles.sectionSubtitle}>
-          Powerful, creative, and results-driven services to grow your business online.
+          {sectionHeader?.description || "Powerful, creative, and results-driven services to grow your business online."}
         </p>
       </div>
 
@@ -249,7 +303,7 @@ export default function ServicesGrid({
               <div className={styles.cardRight}>
                 <div className={styles.graphicAura} aria-hidden="true" />
                 <img 
-                  src={service.graphic} 
+                  src={service.graphic || '/assets/images/service-performance-graphic.png'} 
                   alt={`${service.title} Illustration`} 
                   className={styles.cardGraphic} 
                   loading="lazy"

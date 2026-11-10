@@ -157,7 +157,12 @@ export default async function ServicesPage({
         </div>
       </section>
 
-      <ServicesGrid categories={categoriesMeta} locale={locale} />
+      <ServicesGrid 
+        categories={categoriesMeta} 
+        locale={locale} 
+        servicesList={servicesData?.servicesList}
+        sectionHeader={servicesData?.sectionHeader}
+      />
     </div>
   );
 }

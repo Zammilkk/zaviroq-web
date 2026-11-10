@@ -12,7 +12,7 @@ import {
   Cpu, Rocket, Check, ArrowRight, MapPin, BarChart3,
   Users, Phone, Mail, Award, Clock, ShieldCheck, HeartHandshake,
   Image as ImageIcon, Edit3, MoreVertical, EyeOff, Search,
-  SlidersHorizontal, ArrowLeft, ChevronRight, Home, Briefcase
+  SlidersHorizontal, ArrowLeft, ChevronRight, Home, Briefcase, RefreshCw
 } from 'lucide-react';
 
 function PagesContentEditorInner() {
@@ -231,6 +231,58 @@ function PagesContentEditorInner() {
         industries: {
           ...prev.industries,
           cards: list
+        }
+      };
+    });
+  };
+
+  const addServicesCard = () => {
+    setPagesData((prev: any) => {
+      const list = [...(prev.services?.servicesList || [])];
+      const newIdx = list.length + 1;
+      const newCard = {
+        id: `service-${Date.now()}`,
+        key: `service-${Date.now()}`,
+        categoryKey: 'web-development',
+        title: `New Service ${newIdx}`,
+        desc: 'High-performance digital service engineered for modern businesses.',
+        href: '/services/web-development',
+        graphic: '/assets/images/service-web-dev-graphic.png'
+      };
+      return {
+        ...prev,
+        services: {
+          ...prev.services,
+          servicesList: [...list, newCard]
+        }
+      };
+    });
+  };
+
+  const removeServicesCard = (cardIdx: number) => {
+    if (!confirm('Are you sure you want to remove this service card?')) return;
+    setPagesData((prev: any) => {
+      const list = [...(prev.services?.servicesList || [])];
+      list.splice(cardIdx, 1);
+      return {
+        ...prev,
+        services: {
+          ...prev.services,
+          servicesList: list
+        }
+      };
+    });
+  };
+
+  const updateServicesCard = (index: number, field: string, val: any) => {
+    setPagesData((prev: any) => {
+      const list = [...(prev.services?.servicesList || [])];
+      list[index] = { ...list[index], [field]: val };
+      return {
+        ...prev,
+        services: {
+          ...prev.services,
+          servicesList: list
         }
       };
     });
@@ -2315,45 +2367,337 @@ function PagesContentEditorInner() {
           PAGE 5: MASTER SERVICES HUB (/services)
           ========================================================================= */}
       {activePage === 'services' && pagesData.services && (
-        <div className={styles.editorCard}>
-          <div className={styles.editorHeader}>
-            <div className={styles.editorHeaderLeft}>
-              <h3 className={styles.editorHeaderTitle}>Master Services Hub (/services)</h3>
-              <p className={styles.editorHeaderDesc}>Hero headline and introductory copy for the services directory.</p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          
+          {/* 1. HERO SECTION */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>1. Master Services Hero Section</h3>
+                <p className={styles.editorHeaderDesc}>Hero headline, copy, and right-hand 3D device mockup artwork.</p>
+              </div>
+              <button 
+                type="button" 
+                className={styles.saasPrimaryBtn}
+                style={{ padding: '8px 16px', fontSize: '0.85rem' }}
+                disabled={savingSection === 'hero'}
+                onClick={() => handleSaveSection('hero', 'Services Hero Section')}
+              >
+                {savingSection === 'hero' ? <RefreshCw className={styles.spin} size={14} /> : <Check size={14} />}
+                <span>{savingSection === 'hero' ? 'Saving...' : 'Save Hero Section'}</span>
+              </button>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Hero Badge / Eyebrow</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.services.hero?.eyebrow || pagesData.services.hero?.badge || ''}
+                  onChange={e => {
+                    updateNested('hero', 'eyebrow', e.target.value);
+                    updateNested('hero', 'badge', e.target.value);
+                  }}
+                  placeholder="ENTERPRISE ENGINEERING & MARKETING"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Hero Title</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.services.hero?.title || ''}
+                  onChange={e => updateNested('hero', 'title', e.target.value)}
+                  placeholder="Master Services Ecosystem"
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Description</label>
+                <textarea 
+                  className={styles.textArea}
+                  rows={2}
+                  value={pagesData.services.hero?.description || ''}
+                  onChange={e => updateNested('hero', 'description', e.target.value)}
+                  placeholder="Engineered for aggressive pipeline growth, sub-second web speed..."
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Primary CTA Button Text</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.services.hero?.primaryCtaText || ''}
+                  onChange={e => updateNested('hero', 'primaryCtaText', e.target.value)}
+                  placeholder="Explore Sub-Services"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Primary CTA Link</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.services.hero?.primaryCtaLink || ''}
+                  onChange={e => updateNested('hero', 'primaryCtaLink', e.target.value)}
+                  placeholder="#all"
+                />
+              </div>
+
+              {/* 3D Laptop Mockup Image Upload */}
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <ImageUploadField 
+                  label="Hero Right 3D Laptop Mockup Artwork (Upload from Device)"
+                  value={pagesData.services.hero?.image || ''}
+                  onChange={url => updateNested('hero', 'image', url)}
+                  placeholder="/assets/images/services-bg.png"
+                  helperText="Main floating 3D device mockup artwork displayed on the right of the Services hero."
+                />
+              </div>
             </div>
           </div>
 
-          <div className={styles.formGrid}>
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Hero Badge</label>
-              <input 
-                type="text" 
-                className={styles.textInput}
-                value={pagesData.services.hero?.badge || ''}
-                onChange={e => updateNested('hero', 'badge', e.target.value)}
-              />
+          {/* 2. SERVICES GRID SECTION HEADER */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>2. Services Listing Grid Header</h3>
+                <p className={styles.editorHeaderDesc}>Eyebrow badge, section title, and subtitle text above the service cards.</p>
+              </div>
+              <button 
+                type="button" 
+                className={styles.saasPrimaryBtn}
+                style={{ padding: '8px 16px', fontSize: '0.85rem' }}
+                disabled={savingSection === 'sectionHeader'}
+                onClick={() => handleSaveSection('sectionHeader', 'Grid Section Header')}
+              >
+                {savingSection === 'sectionHeader' ? <RefreshCw className={styles.spin} size={14} /> : <Check size={14} />}
+                <span>{savingSection === 'sectionHeader' ? 'Saving...' : 'Save Section Header'}</span>
+              </button>
             </div>
 
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>Hero Title</label>
-              <input 
-                type="text" 
-                className={styles.textInput}
-                value={pagesData.services.hero?.title || ''}
-                onChange={e => updateNested('hero', 'title', e.target.value)}
-              />
-            </div>
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Eyebrow Badge</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.services.sectionHeader?.badge || ''}
+                  onChange={e => updateNested('sectionHeader', 'badge', e.target.value)}
+                  placeholder="OUR SERVICES"
+                />
+              </div>
 
-            <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.inputLabel}>Description</label>
-              <textarea 
-                className={styles.textArea}
-                rows={2}
-                value={pagesData.services.hero?.description || ''}
-                onChange={e => updateNested('hero', 'description', e.target.value)}
-              />
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Title Prefix</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.services.sectionHeader?.titlePrefix || ''}
+                  onChange={e => updateNested('sectionHeader', 'titlePrefix', e.target.value)}
+                  placeholder="End-to-End"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Title Highlight Accent</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.services.sectionHeader?.titleHighlight || ''}
+                  onChange={e => updateNested('sectionHeader', 'titleHighlight', e.target.value)}
+                  placeholder="Digital Solutions"
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Subtitle / Description</label>
+                <textarea 
+                  className={styles.textArea}
+                  rows={2}
+                  value={pagesData.services.sectionHeader?.description || ''}
+                  onChange={e => updateNested('sectionHeader', 'description', e.target.value)}
+                  placeholder="Powerful, creative, and results-driven services to grow your business online."
+                />
+              </div>
             </div>
           </div>
+
+          {/* 3. ALL SERVICES LISTING CARDS & 3D ARTWORK (IMAGES) */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>
+                  3. Services Listing Cards &amp; Artwork Images ({pagesData.services.servicesList?.length || 0})
+                </h3>
+                <p className={styles.editorHeaderDesc}>
+                  Update card titles, categories, descriptions, URLs, and upload custom 3D artwork/illustrations for each card on the listing page.
+                </p>
+              </div>
+              <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                <button
+                  type="button"
+                  onClick={addServicesCard}
+                  className={styles.saasPrimaryBtn}
+                  style={{ padding: '8px 16px', fontSize: '0.82rem' }}
+                >
+                  <Plus size={15} />
+                  <span>Add Service Card</span>
+                </button>
+                <button 
+                  type="button" 
+                  className={styles.saasPrimaryBtn}
+                  style={{ padding: '8px 16px', fontSize: '0.85rem' }}
+                  disabled={savingSection === 'servicesList'}
+                  onClick={() => handleSaveSection('servicesList', 'Services Cards & Artwork')}
+                >
+                  {savingSection === 'servicesList' ? <RefreshCw className={styles.spin} size={14} /> : <Check size={14} />}
+                  <span>{savingSection === 'servicesList' ? 'Saving...' : 'Save Services Cards'}</span>
+                </button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+              {(pagesData.services.servicesList || []).map((card: any, idx: number) => (
+                <div 
+                  key={card.id || idx} 
+                  style={{ 
+                    padding: '24px', 
+                    border: '1px solid #cbd5e1', 
+                    borderRadius: '18px', 
+                    background: '#f8fafc' 
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <span className={styles.statusDotPulse} style={{ width: '10px', height: '10px' }} />
+                      <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0f172a' }}>
+                        Card #{idx + 1}: {card.title || 'Untitled Service'}
+                      </h4>
+                      <span style={{ 
+                        fontSize: '0.75rem', 
+                        padding: '3px 8px', 
+                        borderRadius: '6px', 
+                        background: '#e0e7ff', 
+                        color: '#4338ca', 
+                        fontWeight: 600,
+                        textTransform: 'uppercase'
+                      }}>
+                        {card.categoryKey || 'General'}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => removeServicesCard(idx)}
+                      style={{ 
+                        color: '#ef4444', 
+                        background: '#fef2f2', 
+                        border: '1px solid #fecaca', 
+                        borderRadius: '8px', 
+                        padding: '6px 12px', 
+                        cursor: 'pointer', 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        gap: '6px', 
+                        fontSize: '0.8rem',
+                        fontWeight: 600
+                      }}
+                    >
+                      <Trash2 size={14} />
+                      <span>Delete Card</span>
+                    </button>
+                  </div>
+
+                  <div className={styles.formGrid}>
+                    <div className={styles.inputGroup}>
+                      <label className={styles.inputLabel}>Service Title</label>
+                      <input 
+                        type="text" 
+                        className={styles.textInput}
+                        value={card.title || ''}
+                        onChange={e => updateServicesCard(idx, 'title', e.target.value)}
+                        placeholder="e.g. Website Development"
+                      />
+                    </div>
+
+                    <div className={styles.inputGroup}>
+                      <label className={styles.inputLabel}>Category Tab Filter</label>
+                      <select 
+                        className={styles.textInput}
+                        value={card.categoryKey || 'digital-marketing'}
+                        onChange={e => updateServicesCard(idx, 'categoryKey', e.target.value)}
+                      >
+                        <option value="digital-marketing">Digital Marketing</option>
+                        <option value="web-development">Web &amp; Development</option>
+                        <option value="creative-media">Creative &amp; Media</option>
+                        <option value="business-solutions">Business Solutions</option>
+                      </select>
+                    </div>
+
+                    <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                      <label className={styles.inputLabel}>Target Page URL / Slug</label>
+                      <input 
+                        type="text" 
+                        className={styles.textInput}
+                        value={card.href || ''}
+                        onChange={e => updateServicesCard(idx, 'href', e.target.value)}
+                        placeholder="/services/website-development"
+                      />
+                    </div>
+
+                    <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                      <label className={styles.inputLabel}>Short Description</label>
+                      <textarea 
+                        className={styles.textArea}
+                        rows={2}
+                        value={card.desc || ''}
+                        onChange={e => updateServicesCard(idx, 'desc', e.target.value)}
+                        placeholder="Turn searchers into qualified buyers with ROI-focused funnels."
+                      />
+                    </div>
+
+                    {/* Card 3D Illustration / Artwork Image Upload */}
+                    <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                      <ImageUploadField 
+                        label={`Card Artwork / Graphic for "${card.title || 'Service'}" (Upload from Device)`}
+                        value={card.graphic || ''}
+                        onChange={url => updateServicesCard(idx, 'graphic', url)}
+                        placeholder="/assets/images/service-performance-graphic.png"
+                        helperText="The 3D floating illustration image rendered inside this service card on the listing page."
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '12px' }}>
+                <button
+                  type="button"
+                  onClick={addServicesCard}
+                  className={styles.saasPrimaryBtn}
+                  style={{ padding: '10px 20px', fontSize: '0.88rem' }}
+                >
+                  <Plus size={16} />
+                  <span>Add Another Service Card</span>
+                </button>
+
+                <button 
+                  type="button" 
+                  className={styles.saasPrimaryBtn}
+                  style={{ padding: '10px 24px', fontSize: '0.9rem' }}
+                  disabled={savingSection === 'servicesList'}
+                  onClick={() => handleSaveSection('servicesList', 'Services Cards & Artwork')}
+                >
+                  {savingSection === 'servicesList' ? <RefreshCw className={styles.spin} size={16} /> : <Check size={16} />}
+                  <span>{savingSection === 'servicesList' ? 'Saving...' : 'Save All Services Cards & Artwork'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
         </div>
       )}
 
