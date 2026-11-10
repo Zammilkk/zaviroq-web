@@ -29,27 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     c.subservices.map((s) => `/services/${c.slug}/${s.slug}`)
   );
 
-  // Regional Target Hubs
-  const regionalRoutes = [
-    // Mangalore & India
-    '/locations/mangalore',
-    '/services/seo/mangalore',
-    '/services/agency-seo/mangalore',
-    '/digital-marketing-india',
-
-    // Dubai & UAE
-    '/locations/dubai',
-    '/services/seo/dubai',
-    '/services/agency-seo/dubai',
-    '/web-design-dubai',
-
-    // Riyadh & Saudi Arabia
-    '/locations/riyadh',
-    '/services/seo/riyadh',
-    '/services/agency-seo/riyadh',
-    '/seo-services-saudi-arabia',
-  ];
-
   // Industry Vertical Overview Page
   const industryRoutes = [
     '/industries',
@@ -67,7 +46,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: {
         languages: {
           'en-IN': `${baseUrl}${route.path || '/'}`,
-          ar: `${baseUrl}/ar${route.path}`,
           'x-default': `${baseUrl}${route.path || '/'}`,
         },
       },
@@ -84,7 +62,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: {
         languages: {
           'en-IN': `${baseUrl}${route.path}`,
-          ar: `${baseUrl}/ar${route.path}`,
           'x-default': `${baseUrl}${route.path}`,
         },
       },
@@ -93,16 +70,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Add All Sub-Service Routes
   subServiceRoutes.forEach((path) => {
-    sitemapEntries.push({
-      url: `${baseUrl}${path}`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    });
-  });
-
-  // Add Regional Target Hubs
-  regionalRoutes.forEach((path) => {
     sitemapEntries.push({
       url: `${baseUrl}${path}`,
       lastModified,

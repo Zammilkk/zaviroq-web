@@ -138,16 +138,19 @@
   border-radius: 20px;
   overflow: hidden;
   background: #030305;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(139, 92, 246, 0.08);
 }
 
 .imageWrapper::after {
   content: '';
   position: absolute;
-  inset: -2px;
+  inset: 0;
+  border-radius: inherit;
   background: 
-    linear-gradient(to right, #030305 0%, rgba(3, 3, 5, 0) 25%),
-    linear-gradient(to top, #030305 0%, rgba(3, 3, 5, 0) 12%),
-    linear-gradient(to bottom, #030305 0%, rgba(3, 3, 5, 0) 12%);
+    linear-gradient(to right, rgba(3, 3, 5, 0.75) 0%, rgba(3, 3, 5, 0) 22%),
+    linear-gradient(to top, rgba(3, 3, 5, 0.65) 0%, rgba(3, 3, 5, 0) 12%),
+    linear-gradient(to bottom, rgba(3, 3, 5, 0.65) 0%, rgba(3, 3, 5, 0) 12%);
   z-index: 2;
   pointer-events: none;
 }
@@ -342,8 +345,8 @@
 }
 
 :global([data-theme="light"]) .imageWrapper {
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
   background: #ffffff;
 }
 
