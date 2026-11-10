@@ -89,24 +89,27 @@ export default function ClientCarousel({ content }: { content?: ClientsContent }
         {/* Carousel Tracks */}
         <div className={styles.scene}>
           <div className={styles.track}>
-            {clients.map((client, index) => (
-              <div
-                key={client.id || index}
-                className={`${styles.card} ${
-                  index === activeIndex ? styles.activeCard : ""
-                }`}
-                style={getPositionStyles(index)}
-                onClick={() => setActiveIndex(index)}
-              >
-                <div className={styles.cardInner}>
-                  <img src={client.logo} alt={client.name ? `${client.name} collaborating with Zaviroq` : `Partner brand ${client.id || index + 1} collaborating with Zaviroq`} />
+            {clients.map((client, index) => {
+              const isDarkCard = client.bg === 'black' || client.bg === 'dark' || client.bg === '#000' || client.bg === '#000000';
+              return (
+                <div
+                  key={client.id || index}
+                  className={`${styles.card} ${
+                    index === activeIndex ? styles.activeCard : ""
+                  } ${isDarkCard ? styles.darkCard : ""}`}
+                  style={getPositionStyles(index)}
+                  onClick={() => setActiveIndex(index)}
+                >
+                  <div className={styles.cardInner}>
+                    <img src={client.logo} alt={client.name ? `${client.name} collaborating with Zaviroq` : `Partner brand ${client.id || index + 1} collaborating with Zaviroq`} />
+                  </div>
+                  {/* Reflection effect */}
+                  <div className={styles.reflection}>
+                    <img src={client.logo} alt="" />
+                  </div>
                 </div>
-                {/* Reflection effect */}
-                <div className={styles.reflection}>
-                  <img src={client.logo} alt="" />
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

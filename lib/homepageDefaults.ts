@@ -20,6 +20,7 @@ export interface ClientItem {
   id: number;
   logo: string;
   name?: string;
+  bg?: string;
 }
 
 export interface ClientsContent {
@@ -165,7 +166,7 @@ export const defaultHomepageData: HomepageFullData = {
       { id: 1, logo: "/partners/1.webp", name: "Partner 1" },
       { id: 2, logo: "/partners/2.webp", name: "Partner 2" },
       { id: 3, logo: "/partners/3.webp", name: "Partner 3" },
-      { id: 4, logo: "/partners/4.webp", name: "Partner 4" },
+      { id: 4, logo: "/partners/4.webp", name: "Partner 4", bg: "black" },
       { id: 5, logo: "/partners/5.webp", name: "Partner 5" },
       { id: 6, logo: "/partners/6.webp", name: "Partner 6" },
       { id: 7, logo: "/partners/7.webp", name: "Partner 7" },
@@ -306,7 +307,7 @@ export const defaultHomepageData: HomepageFullData = {
     items: [
       { name: "Google Ads", icon: "https://cdn.simpleicons.org/googleads/4285F4" },
       { name: "Meta Ads", icon: "https://cdn.simpleicons.org/meta/0668E1" },
-      { name: "LinkedIn Ads", icon: "https://cdn.simpleicons.org/linkedin/0A66C2" },
+      { name: "LinkedIn Ads", icon: "https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" },
       { name: "Microsoft Advertising", icon: "https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" },
       { name: "Google Analytics", icon: "https://cdn.simpleicons.org/googleanalytics/F9AB00" },
       { name: "Search Console", icon: "https://cdn.simpleicons.org/googlesearchconsole/4285F4" },
@@ -346,6 +347,10 @@ export const defaultHomepageData: HomepageFullData = {
       {
         question: "How can I get started?",
         answer: "Simply reach out via our contact form or book a free consultation call. We'll audit your current setup and propose a strategic roadmap."
+      },
+      {
+        question: "Do you work with international clients?",
+        answer: "Yes, we partner with businesses worldwide, including India, the UAE, Saudi Arabia, and beyond, with seamless remote collaboration and timezone-aligned support."
       }
     ]
   },

@@ -132,6 +132,13 @@ export default function AdminDashboard() {
     }));
   };
 
+  const updatePlatforms = (field: keyof typeof defaultHomepageData.platforms_section, val: any) => {
+    setContent(prev => ({
+      ...prev,
+      platforms_section: { ...prev.platforms_section, [field]: val }
+    }));
+  };
+
   const updateFaqs = (field: keyof typeof defaultHomepageData.faqs, val: any) => {
     setContent(prev => ({
       ...prev,
@@ -590,17 +597,30 @@ export default function AdminDashboard() {
 
           {/* Section Navigation Tabs */}
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', margin: '20px 0' }}>
-            {(['hero', 'clients', 'approach', 'services', 'why', 'faqs', 'images', 'seo'] as const).map(tab => (
-              <button
-                key={tab}
-                type="button"
-                className={activeTab === tab ? styles.saasPrimaryBtn : styles.btnSecondaryGlass}
-                onClick={() => setActiveTab(tab)}
-                style={{ padding: '8px 16px', fontSize: '0.84rem' }}
-              >
-                <span style={{ textTransform: 'capitalize' }}>{tab} Section</span>
-              </button>
-            ))}
+            {(['hero', 'clients', 'platforms', 'approach', 'services', 'why', 'faqs', 'images', 'seo'] as const).map(tab => {
+              const tabNames: Record<string, string> = {
+                hero: 'Hero Section',
+                clients: 'Clients / Partners',
+                platforms: 'Platforms (Ecosystem)',
+                approach: 'Approach',
+                services: 'Services Section',
+                why: 'Why Choose Us',
+                faqs: 'FAQs',
+                images: 'Image Assets',
+                seo: 'SEO Settings'
+              };
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  className={activeTab === tab ? styles.saasPrimaryBtn : styles.btnSecondaryGlass}
+                  onClick={() => setActiveTab(tab)}
+                  style={{ padding: '8px 16px', fontSize: '0.84rem' }}
+                >
+                  <span>{tabNames[tab] || `${tab} Section`}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Tab 1: Hero */}
@@ -867,6 +887,142 @@ export default function AdminDashboard() {
             </div>
           )}
 
+          {/* Tab: Platforms (Ecosystem) */}
+          {activeTab === 'platforms' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+              <div className={styles.formGrid}>
+                <div className={styles.inputGroup}>
+                  <label className={styles.inputLabel}>Badge Tagline</label>
+                  <input 
+                    type="text" 
+                    className={styles.textInput} 
+                    value={content.platforms_section?.eyebrow || ''}
+                    onChange={e => updatePlatforms('eyebrow', e.target.value)}
+                    placeholder="PERFORMANCE ECOSYSTEM"
+                  />
+                </div>
+
+                <div className={styles.inputGroup}>
+                  <label className={styles.inputLabel}>Section Title</label>
+                  <input 
+                    type="text" 
+                    className={styles.textInput} 
+                    value={content.platforms_section?.title || ''}
+                    onChange={e => updatePlatforms('title', e.target.value)}
+                    placeholder="Platforms"
+                  />
+                </div>
+
+                <div className={styles.inputGroup}>
+                  <label className={styles.inputLabel}>Title Accent (Colored Text)</label>
+                  <input 
+                    type="text" 
+                    className={styles.textInput} 
+                    value={content.platforms_section?.titleAccent || ''}
+                    onChange={e => updatePlatforms('titleAccent', e.target.value)}
+                    placeholder="We Work Across"
+                  />
+                </div>
+              </div>
+
+              <div className={styles.itemsManagerSection}>
+                <div className={styles.itemsManagerHeader}>
+                  <h4 className={styles.itemsManagerTitle}>
+                    Platform Cards ({content.platforms_section?.items?.length || 0})
+                  </h4>
+                  <button
+                    type="button"
+                    className={styles.saasPrimaryBtn}
+                    style={{ padding: '6px 14px', fontSize: '0.8rem' }}
+                    onClick={() => {
+                      const updated = [...(content.platforms_section?.items || [])];
+                      updated.push({ name: 'New Platform', icon: '' });
+                      setContent(prev => ({
+                        ...prev,
+                        platforms_section: { ...prev.platforms_section, items: updated }
+                      }));
+                    }}
+                  >
+                    <Plus size={14} />
+                    <span>Add Platform</span>
+                  </button>
+                </div>
+
+                <div className={styles.formGrid}>
+                  {content.platforms_section?.items?.map((item, idx) => (
+                    <div key={idx} className={styles.itemCard}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                        <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0f172a' }}>Platform #{idx + 1}</span>
+                        <button
+                          type="button"
+                          className={styles.actionBtnIcon}
+                          style={{ color: '#ef4444' }}
+                          title="Delete Platform"
+                          onClick={() => {
+                            const updated = content.platforms_section?.items?.filter((_, i) => i !== idx) || [];
+                            setContent(prev => ({
+                              ...prev,
+                              platforms_section: { ...prev.platforms_section, items: updated }
+                            }));
+                          }}
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      </div>
+
+                      <div className={styles.inputGroup} style={{ marginBottom: '12px' }}>
+                        <label className={styles.inputLabel}>Platform Name</label>
+                        <input 
+                          type="text" 
+                          className={styles.textInput} 
+                          value={item.name}
+                          onChange={e => {
+                            const updated = [...(content.platforms_section?.items || [])];
+                            updated[idx] = { ...updated[idx], name: e.target.value };
+                            setContent(prev => ({
+                              ...prev,
+                              platforms_section: { ...prev.platforms_section, items: updated }
+                            }));
+                          }}
+                          placeholder="e.g. Google Ads, Meta Ads"
+                        />
+                      </div>
+
+                      <ImageUploadField
+                        label="Platform Logo / Icon URL"
+                        value={item.icon}
+                        onChange={val => {
+                          const updated = [...(content.platforms_section?.items || [])];
+                          updated[idx] = { ...updated[idx], icon: val };
+                          setContent(prev => ({
+                            ...prev,
+                            platforms_section: { ...prev.platforms_section, items: updated }
+                          }));
+                        }}
+                        placeholder="https://... or /assets/..."
+                      />
+
+                      {item.icon && (
+                        <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '10px', background: '#f8fafc', padding: '8px 12px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                          <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Preview:</span>
+                          <img 
+                            src={item.icon} 
+                            alt={item.name} 
+                            style={{ width: '24px', height: '24px', objectFit: 'contain' }}
+                            onError={(e) => {
+                              (e.target as HTMLElement).style.display = 'none';
+                            }}
+                          />
+                          <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#0f172a' }}>{item.name}</span>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Tab 5: FAQs */}
           {activeTab === 'faqs' && (
             <div className={styles.formGrid}>
@@ -894,49 +1050,240 @@ export default function AdminDashboard() {
 
           {/* Tab 6: Clients / Partners */}
           {activeTab === 'clients' && (
-            <div className={styles.itemsManagerSection}>
-              <div className={styles.itemsManagerHeader}>
-                <h4 className={styles.itemsManagerTitle}>
-                  Client Partner Brand Logos ({content.clients_section?.items?.length || 0})
-                </h4>
-              </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
               <div className={styles.formGrid}>
-                {content.clients_section?.items?.map((item, idx) => (
-                  <div key={item.id || idx} className={styles.itemCard}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                      <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0f172a' }}>Client Logo #{idx + 1}</span>
-                    </div>
-                    <div className={styles.inputGroup}>
-                      <label className={styles.inputLabel}>Brand Name</label>
-                      <input 
-                        type="text" 
-                        className={styles.textInput} 
-                        value={item.name}
-                        onChange={e => {
-                          const updated = [...(content.clients_section?.items || [])];
-                          updated[idx] = { ...updated[idx], name: e.target.value };
-                          setContent(prev => ({
-                            ...prev,
-                            clients_section: { ...prev.clients_section, items: updated }
-                          }));
-                        }}
-                      />
-                    </div>
-                    <ImageUploadField
-                      label="Logo Image (Device File or Path)"
-                      value={item.logo}
-                      onChange={val => {
-                        const updated = [...(content.clients_section?.items || [])];
-                        updated[idx] = { ...updated[idx], logo: val };
-                        setContent(prev => ({
-                          ...prev,
-                          clients_section: { ...prev.clients_section, items: updated }
-                        }));
-                      }}
-                      placeholder="/assets/images/clients/..."
-                    />
-                  </div>
-                ))}
+                <div className={styles.inputGroup}>
+                  <label className={styles.inputLabel}>Badge Tagline</label>
+                  <input 
+                    type="text" 
+                    className={styles.textInput} 
+                    value={content.clients_section?.eyebrow || ''}
+                    onChange={e => {
+                      setContent(prev => ({
+                        ...prev,
+                        clients_section: { ...prev.clients_section, eyebrow: e.target.value }
+                      }));
+                    }}
+                    placeholder="TRUSTED BY AMBITIOUS BRANDS"
+                  />
+                </div>
+
+                <div className={styles.inputGroup}>
+                  <label className={styles.inputLabel}>Section Title</label>
+                  <input 
+                    type="text" 
+                    className={styles.textInput} 
+                    value={content.clients_section?.title || ''}
+                    onChange={e => {
+                      setContent(prev => ({
+                        ...prev,
+                        clients_section: { ...prev.clients_section, title: e.target.value }
+                      }));
+                    }}
+                    placeholder="Ambitious Brands in"
+                  />
+                </div>
+
+                <div className={styles.inputGroup}>
+                  <label className={styles.inputLabel}>Title Accent (Colored Text)</label>
+                  <input 
+                    type="text" 
+                    className={styles.textInput} 
+                    value={content.clients_section?.titleAccent || ''}
+                    onChange={e => {
+                      setContent(prev => ({
+                        ...prev,
+                        clients_section: { ...prev.clients_section, titleAccent: e.target.value }
+                      }));
+                    }}
+                    placeholder="Mangalore & Beyond"
+                  />
+                </div>
+              </div>
+
+              <div className={styles.itemsManagerSection}>
+                <div className={styles.itemsManagerHeader}>
+                  <h4 className={styles.itemsManagerTitle}>
+                    Client Partner Brand Logos ({content.clients_section?.items?.length || 0})
+                  </h4>
+                  <button
+                    type="button"
+                    className={styles.saasPrimaryBtn}
+                    style={{ padding: '6px 14px', fontSize: '0.8rem' }}
+                    onClick={() => {
+                      const updated = [...(content.clients_section?.items || [])];
+                      const newId = updated.length > 0 ? Math.max(...updated.map(i => i.id || 0)) + 1 : 1;
+                      updated.push({ id: newId, name: `Partner ${newId}`, logo: '', bg: 'default' });
+                      setContent(prev => ({
+                        ...prev,
+                        clients_section: { ...prev.clients_section, items: updated }
+                      }));
+                    }}
+                  >
+                    <Plus size={14} />
+                    <span>Add Partner Logo</span>
+                  </button>
+                </div>
+
+                <div className={styles.formGrid}>
+                  {content.clients_section?.items?.map((item, idx) => {
+                    const isDark = item.bg === 'black' || item.bg === 'dark' || item.bg === '#000' || item.bg === '#000000';
+                    return (
+                      <div key={item.id || idx} className={styles.itemCard}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                          <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0f172a' }}>Client Logo #{idx + 1}</span>
+                          <button
+                            type="button"
+                            className={styles.actionBtnIcon}
+                            style={{ color: '#ef4444' }}
+                            title="Delete Client Logo"
+                            onClick={() => {
+                              const updated = content.clients_section?.items?.filter((_, i) => i !== idx) || [];
+                              setContent(prev => ({
+                                ...prev,
+                                clients_section: { ...prev.clients_section, items: updated }
+                              }));
+                            }}
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </div>
+
+                        <div className={styles.inputGroup} style={{ marginBottom: '12px' }}>
+                          <label className={styles.inputLabel}>Brand Name</label>
+                          <input 
+                            type="text" 
+                            className={styles.textInput} 
+                            value={item.name || ''}
+                            onChange={e => {
+                              const updated = [...(content.clients_section?.items || [])];
+                              updated[idx] = { ...updated[idx], name: e.target.value };
+                              setContent(prev => ({
+                                ...prev,
+                                clients_section: { ...prev.clients_section, items: updated }
+                              }));
+                            }}
+                            placeholder="e.g. Skyline Hotel, ZAAZ"
+                          />
+                        </div>
+
+                        <ImageUploadField
+                          label="Logo Image (Device File or Path)"
+                          value={item.logo}
+                          onChange={val => {
+                            const updated = [...(content.clients_section?.items || [])];
+                            updated[idx] = { ...updated[idx], logo: val };
+                            setContent(prev => ({
+                              ...prev,
+                              clients_section: { ...prev.clients_section, items: updated }
+                            }));
+                          }}
+                          placeholder="/partners/4.webp or /assets/..."
+                        />
+
+                        {/* Card Background Option */}
+                        <div className={styles.inputGroup} style={{ marginTop: '12px' }}>
+                          <label className={styles.inputLabel}>Card Background Style</label>
+                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                            <button
+                              type="button"
+                              style={{
+                                padding: '8px 12px',
+                                borderRadius: '8px',
+                                border: !isDark ? '2px solid #8b5cf6' : '1px solid #e2e8f0',
+                                background: !isDark ? '#f5f3ff' : '#ffffff',
+                                color: !isDark ? '#7c3aed' : '#64748b',
+                                fontWeight: 600,
+                                fontSize: '0.8rem',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: '6px'
+                              }}
+                              onClick={() => {
+                                const updated = [...(content.clients_section?.items || [])];
+                                updated[idx] = { ...updated[idx], bg: 'default' };
+                                setContent(prev => ({
+                                  ...prev,
+                                  clients_section: { ...prev.clients_section, items: updated }
+                                }));
+                              }}
+                            >
+                              <span>⚪ Default (Light)</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              style={{
+                                padding: '8px 12px',
+                                borderRadius: '8px',
+                                border: isDark ? '2px solid #8b5cf6' : '1px solid #334155',
+                                background: isDark ? '#09090b' : '#1e293b',
+                                color: '#ffffff',
+                                fontWeight: 600,
+                                fontSize: '0.8rem',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: '6px'
+                              }}
+                              onClick={() => {
+                                const updated = [...(content.clients_section?.items || [])];
+                                updated[idx] = { ...updated[idx], bg: 'black' };
+                                setContent(prev => ({
+                                  ...prev,
+                                  clients_section: { ...prev.clients_section, items: updated }
+                                }));
+                              }}
+                            >
+                              <span>⚫ Black Card (Dark)</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Live Card Preview */}
+                        {item.logo && (
+                          <div style={{ marginTop: '14px' }}>
+                            <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                              Carousel Card Preview:
+                            </span>
+                            <div 
+                              style={{ 
+                                marginTop: '6px',
+                                width: '100%',
+                                height: '90px',
+                                borderRadius: '12px',
+                                background: isDark ? '#000000' : '#ffffff',
+                                border: isDark ? '1px solid rgba(255, 255, 255, 0.15)' : '1px solid rgba(0, 0, 0, 0.1)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                padding: '12px',
+                                boxShadow: isDark ? '0 8px 20px rgba(0,0,0,0.5)' : '0 4px 15px rgba(0,0,0,0.06)'
+                              }}
+                            >
+                              <img 
+                                src={item.logo} 
+                                alt={item.name || ''} 
+                                style={{ 
+                                  maxWidth: '100%', 
+                                  maxHeight: '100%', 
+                                  objectFit: 'contain' 
+                                }}
+                                onError={(e) => {
+                                  (e.target as HTMLElement).style.display = 'none';
+                                }}
+                              />
+                            </div>
+                          </div>
+                        )}
+
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           )}

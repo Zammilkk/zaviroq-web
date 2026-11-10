@@ -159,6 +159,41 @@
   opacity: 1;
 }
 
+/* DARK CARD VARIANT (For logos with black/dark backgrounds) */
+.darkCard .cardInner {
+  background: #000000 !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+.darkCard .cardInner img {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 0.95 !important;
+}
+
+.darkCard:hover .cardInner {
+  border-color: rgba(168, 85, 247, 0.6) !important;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(168, 85, 247, 0.3) !important;
+}
+
+.darkCard.activeCard .cardInner {
+  background: #000000 !important;
+  border: 2px solid #8b5cf6 !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(168, 85, 247, 0.35) !important;
+}
+
+.darkCard.activeCard .cardInner img {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+}
+
+.darkCard .reflection img {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
 .reflection {
   position: absolute;
   bottom: -125px;
@@ -286,6 +321,35 @@
   filter: none;
   mix-blend-mode: normal;
   opacity: 1;
+}
+
+:global([data-theme="light"]) .darkCard .cardInner {
+  background: #000000 !important;
+  border-color: rgba(0, 0, 0, 0.4) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25) !important;
+}
+
+:global([data-theme="light"]) .darkCard .cardInner img {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 0.95 !important;
+}
+
+:global([data-theme="light"]) .darkCard.activeCard .cardInner {
+  background: #000000 !important;
+  border: 2px solid #8b5cf6 !important;
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.35) !important;
+}
+
+:global([data-theme="light"]) .darkCard.activeCard .cardInner img {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+}
+
+:global([data-theme="light"]) .darkCard .reflection img {
+  filter: none !important;
+  mix-blend-mode: normal !important;
 }
 
 :global([data-theme="light"]) .reflection img {
