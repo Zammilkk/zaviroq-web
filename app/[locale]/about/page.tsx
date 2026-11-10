@@ -134,10 +134,10 @@ export default async function AboutPage({params}: {params: Promise<{locale: stri
       </div>
       
       {/* 🌟 THE THINKING BEHIND ZAVIROQ SECTION */}
-      <ThinkingSection />
+      <ThinkingSection content={aboutData?.thinking} />
 
       {/* 🌟 PREMIUM ABOUT SECTIONS */}
-      <PremiumAbout />
+      <PremiumAbout values={aboutData?.values} approach={aboutData?.approach} />
 
     </div>
   );

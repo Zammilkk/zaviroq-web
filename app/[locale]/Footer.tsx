@@ -123,20 +123,6 @@ export default function Footer({ locale = 'en', theme = 'lite' }: { locale?: str
           </div>
         </div>
 
-        {/* Global Wireframe Graphic Layer */}
-        <div className={styles.globeGraphic}>
-           <Image 
-             src="/assets/images/footer-mockup.png" 
-             alt="Globe Wireframe" 
-             fill 
-             className={styles.globeImg} 
-             unoptimized 
-           />
-           <div className={styles.globeText}>
-             SAME<br/>PASSION<br/>EVERYWHERE
-           </div>
-        </div>
-
         {/* 4-Column Aligned Bottom Bar */}
         <div className={styles.bottomBar}>
           <div className={styles.copyright}>

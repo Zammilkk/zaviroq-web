@@ -617,13 +617,15 @@
   },
   "about": {
     "hero": {
-      "badge": "Our Agency Identity",
+      "badge": "OUR AGENCY IDENTITY",
       "title": "People. Strategy.",
       "accentTitle": "Real Growth.",
       "description": "We design, develop and market digital experiences that help businesses grow — in the UAE, Saudi Arabia and India.",
       "founderImage": "/assets/images/why-img.avif",
       "ctaPrimaryText": "Work With Us",
-      "ctaSecondaryText": "Explore Services"
+      "ctaPrimaryLink": "/contact",
+      "ctaSecondaryText": "Explore Services",
+      "ctaSecondaryLink": "/services"
     },
     "stats": [
       {
@@ -643,49 +645,92 @@
         "value": "100%"
       }
     ],
-    "values": {
-      "badge": "Execution Standards",
-      "items": [
-        {
-          "desc": "Clients retain 100% intellectual property, repository access, and database credentials.",
-          "title": "Total Code Ownership"
-        },
-        {
-          "desc": "Every application is custom-coded in clean TypeScript with zero bloated drag-and-drop themes.",
-          "title": "Zero Template Shortcuts"
-        },
-        {
-          "desc": "Real-time telemetry, transparent sprint reviews, and verified business revenue attribution.",
-          "title": "Radical Transparency"
-        },
-        {
-          "desc": "We optimize every deployment for 100/100 Google Core Web Vitals performance.",
-          "title": "Sub-Second Speeds"
-        }
-      ],
-      "title": "Uncompromising Principles"
-    },
     "thinking": {
-      "badge": "Our Core Philosophy",
-      "title": "The Thinking Behind Zaviroq",
+      "eyebrow": "THE THINKING BEHIND ZAVIROQ",
+      "title": "Different Perspectives. One Vision. Building What’s Next.",
+      "description": "Zaviroq brings strategy, creativity and technology together to help ambitious brands build a stronger digital presence and achieve meaningful growth.",
+      "ctaText": "Explore Our Vision",
+      "ctaLink": "/services",
+      "visualImage": "/assets/images/thinking-3d-visual.webp",
       "pillars": [
         {
-          "tag": "Infrastructure",
-          "desc": "Decoupled, zero-latency Next.js frameworks that outpace competitors in speed, security, and scalability.",
-          "title": "Architectural Engineering"
+          "title": "Strategy-led Thinking",
+          "tag": "01",
+          "desc": "Every project begins with deep market research and commercial alignment."
         },
         {
-          "tag": "Search Science",
-          "desc": "Deep semantic mapping that reverses Google algorithmic updates to capture the top commercial queries.",
-          "title": "Algorithmic Dominance"
+          "title": "Creative Collaboration",
+          "tag": "02",
+          "desc": "Close partnership between designers, developers, and your internal team."
         },
         {
-          "tag": "Spatial Aesthetics",
-          "desc": "Bespoke UI/UX design systems crafted to maximize conversion rates and brand valuation in luxury markets.",
-          "title": "Obsessive Conversion Design"
+          "title": "Technology & Innovation",
+          "tag": "03",
+          "desc": "Sub-second speed architectures and automated performance funnels."
         }
-      ],
-      "subtitle": "We blend high-throughput computer engineering with aggressive search intent mapping and spatial aesthetics."
+      ]
+    },
+    "values": {
+      "eyebrow": "WHAT DRIVES US",
+      "title": "Our Core Values",
+      "quote": "More Than a Digital Agency. A Growth Partner.",
+      "items": [
+        {
+          "num": "01",
+          "title": "Quality",
+          "desc": "We deliver excellence in everything we do."
+        },
+        {
+          "num": "02",
+          "title": "Transparency",
+          "desc": "Clear communication, always."
+        },
+        {
+          "num": "03",
+          "title": "Innovation",
+          "desc": "We embrace new ideas and technology."
+        },
+        {
+          "num": "04",
+          "title": "Client Success",
+          "desc": "Your growth is our success."
+        }
+      ]
+    },
+    "approach": {
+      "eyebrow": "OUR APPROACH",
+      "title": "A Simple Process.",
+      "accentTitle": "Powerful Results.",
+      "description": "We follow a clear and proven process to ensure every project delivers real value.",
+      "ctaText": "Let's Start Your Project",
+      "ctaLink": "/contact",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Discover",
+          "desc": "Understand your goals and challenges."
+        },
+        {
+          "num": "02",
+          "title": "Plan",
+          "desc": "Create a tailored strategy."
+        },
+        {
+          "num": "03",
+          "title": "Execute",
+          "desc": "Bring ideas to life with precision."
+        },
+        {
+          "num": "04",
+          "title": "Grow",
+          "desc": "Measure, optimize and scale."
+        }
+      ]
+    },
+    "seo": {
+      "title": "About Zaviroq | Digital Marketing & Web Development Agency",
+      "description": "Learn about Zaviroq, our mission, and our team of digital marketing, SEO, and web development specialists scaling brands across Mangalore, India, the UAE, and Saudi Arabia.",
+      "ogImage": "/og-image.png"
     }
   },
   "contact": {

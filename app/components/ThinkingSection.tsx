@@ -1,10 +1,35 @@
 import React from 'react';
 import styles from './ThinkingSection.module.css';
 import RevealOnScroll from './RevealOnScroll';
-import { ArrowRight, Lightbulb, Cpu } from 'lucide-react';
+import { ArrowRight, Lightbulb, Cpu, Compass } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 
-export default function ThinkingSection() {
+export interface ThinkingData {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  ctaText?: string;
+  ctaLink?: string;
+  visualImage?: string;
+  pillars?: Array<{ title: string; desc?: string; tag?: string }>;
+}
+
+export default function ThinkingSection({ content }: { content?: ThinkingData }) {
+  const eyebrow = content?.eyebrow || "THE THINKING BEHIND ZAVIROQ";
+  const title = content?.title || "Different Perspectives. One Vision. Building What’s Next.";
+  const description = content?.description || "Zaviroq brings strategy, creativity and technology together to help ambitious brands build a stronger digital presence and achieve meaningful growth.";
+  const ctaText = content?.ctaText || "Explore Our Vision";
+  const ctaLink = content?.ctaLink || "/services";
+  const visualImage = content?.visualImage || "/assets/images/thinking-3d-visual.webp";
+
+  const defaultPillars = [
+    { title: "Strategy-led Thinking" },
+    { title: "Creative Collaboration" },
+    { title: "Technology with Purpose" }
+  ];
+
+  const pillars = content?.pillars && content.pillars.length > 0 ? content.pillars : defaultPillars;
+
   return (
     <section className={styles.section} id="vision">
       <div className={styles.container}>
@@ -22,22 +47,20 @@ export default function ThinkingSection() {
               <RevealOnScroll>
                 <div className={styles.eyebrow}>
                   <span className={styles.eyebrowDash}></span>
-                  <span className={styles.eyebrowText}>THE THINKING BEHIND ZAVIROQ</span>
+                  <span className={styles.eyebrowText}>{eyebrow}</span>
                 </div>
 
                 <h2 className={styles.title}>
-                  Different Perspectives.<br />
-                  One Vision.<br />
-                  <span className={styles.gradientHeading}>Building What’s Next.</span>
+                  {title}
                 </h2>
 
                 <p className={styles.description}>
-                  Zaviroq brings strategy, creativity and technology together to help ambitious brands build a stronger digital presence and achieve meaningful growth.
+                  {description}
                 </p>
 
                 <div className={styles.ctaRow}>
-                  <Link href="/services" className={styles.btnVision}>
-                    <span>Explore Our Vision</span>
+                  <Link href={ctaLink} className={styles.btnVision}>
+                    <span>{ctaText}</span>
                     <ArrowRight size={17} className={styles.btnArrow} />
                   </Link>
                   <div className={styles.ctaLine}></div>
@@ -51,8 +74,8 @@ export default function ThinkingSection() {
                 <div className={styles.visualContainer}>
                   <div className={styles.visualGlow}></div>
                   <img
-                    src="/assets/images/thinking-3d-visual.webp"
-                    alt="The Thinking Behind Zaviroq - 3D Vision"
+                    src={visualImage}
+                    alt={title}
                     className={styles.visualImg}
                   />
                 </div>
@@ -64,49 +87,19 @@ export default function ThinkingSection() {
           {/* BOTTOM FEATURE BAR (3 PILLARS) */}
           <RevealOnScroll delay={250}>
             <div className={styles.pillarsBar}>
-              
-              {/* PILLAR 1: Strategy-led Thinking */}
-              <div className={styles.pillarItem}>
-                <div className={styles.pillarIconBox}>
-                  <svg
-                    width="26"
-                    height="26"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className={styles.pillarSvg}
-                  >
-                    <path d="M19 21H5a2 2 0 0 1-2-2h18a2 2 0 0 1-2 2z" />
-                    <path d="M18 19c-1-3.2-1-5.5-3-7.5-1.5-1.5-2.5-1.5-3-3.5 0-1 .5-2 1.5-3.5.5-.75.5-1.5 0-2-.5-.5-1.5-.5-2.5.5L8 6.5C6.5 8 5 9 5 12c0 2 1 4 2 7" />
-                    <circle cx="9" cy="9" r="0.8" fill="currentColor" />
-                  </svg>
-                </div>
-                <span className={styles.pillarLabel}>Strategy-led Thinking</span>
-              </div>
-
-              <div className={styles.pillarDivider}></div>
-
-              {/* PILLAR 2: Creative Collaboration */}
-              <div className={styles.pillarItem}>
-                <div className={styles.pillarIconBox}>
-                  <Lightbulb size={26} strokeWidth={1.8} className={styles.pillarSvg} />
-                </div>
-                <span className={styles.pillarLabel}>Creative Collaboration</span>
-              </div>
-
-              <div className={styles.pillarDivider}></div>
-
-              {/* PILLAR 3: Technology with Purpose */}
-              <div className={styles.pillarItem}>
-                <div className={styles.pillarIconBox}>
-                  <Cpu size={26} strokeWidth={1.8} className={styles.pillarSvg} />
-                </div>
-                <span className={styles.pillarLabel}>Technology with Purpose</span>
-              </div>
-
+              {pillars.slice(0, 3).map((pil, idx) => (
+                <React.Fragment key={idx}>
+                  {idx > 0 && <div className={styles.pillarDivider}></div>}
+                  <div className={styles.pillarItem}>
+                    <div className={styles.pillarIconBox}>
+                      {idx === 0 && <Compass size={24} strokeWidth={1.8} className={styles.pillarSvg} />}
+                      {idx === 1 && <Lightbulb size={24} strokeWidth={1.8} className={styles.pillarSvg} />}
+                      {idx === 2 && <Cpu size={24} strokeWidth={1.8} className={styles.pillarSvg} />}
+                    </div>
+                    <span className={styles.pillarLabel}>{pil.title}</span>
+                  </div>
+                </React.Fragment>
+              ))}
             </div>
           </RevealOnScroll>
 

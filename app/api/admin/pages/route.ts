@@ -61,9 +61,13 @@ export async function POST(request: Request) {
       }
     } catch (e) {}
 
-    const { pageKey, data } = body;
+    const { pageKey, sectionKey, data } = body;
 
-    if (pageKey && data) {
+    if (pageKey && sectionKey && data !== undefined) {
+      if (!currentData[pageKey]) currentData[pageKey] = {};
+      currentData[pageKey][sectionKey] = data;
+      await saveLivePagesData(currentData, pageKey, currentData[pageKey]);
+    } else if (pageKey && data) {
       currentData[pageKey] = data;
       await saveLivePagesData(currentData, pageKey, data);
     } else if (body.pages) {

@@ -85,6 +85,36 @@ export default function AdminDashboard() {
     }
   };
 
+  const [savingSection, setSavingSection] = useState<string | null>(null);
+
+  const handleSaveSection = async (sectionKey: string, displayName?: string) => {
+    setSavingSection(sectionKey);
+    try {
+      const res = await fetch('/api/admin/homepage', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          section: sectionKey,
+          data: (content as any)[sectionKey]
+        }),
+      });
+
+      const result = (await res.json()) as { success?: boolean; error?: string };
+      if (result.success) {
+        showToast(`${displayName || sectionKey} published successfully! (Teammate changes preserved)`, 'success');
+        setLastSaved(new Date().toLocaleTimeString());
+      } else {
+        showToast(result.error || `Failed to save ${displayName || sectionKey}.`, 'error');
+      }
+    } catch (err: any) {
+      showToast(err?.message || 'Network error while publishing.', 'error');
+    } finally {
+      setSavingSection(null);
+    }
+  };
+
   const handleReset = () => {
     if (confirm('Are you sure you want to reset all modifications to production defaults?')) {
       setContent(defaultHomepageData);
@@ -623,7 +653,47 @@ export default function AdminDashboard() {
             })}
           </div>
 
-          {/* Tab 1: Hero */}
+          {/* Active Section Action Bar (Per-Section Save for Concurrent Teammates) */}
+          <div style={{ 
+            display: 'flex', 
+            justifyContent: 'space-between', 
+            alignItems: 'center', 
+            background: '#f8fafc', 
+            border: '1px solid #e2e8f0', 
+            borderRadius: '12px', 
+            padding: '12px 18px', 
+            margin: '0 0 24px 0',
+            flexWrap: 'wrap',
+            gap: '12px'
+          }}>
+            <div>
+              <span style={{ fontWeight: 700, fontSize: '0.92rem', color: '#0f172a' }}>
+                Editing: {activeTab.toUpperCase()} SECTION
+              </span>
+              <p style={{ margin: '2px 0 0', fontSize: '0.78rem', color: '#64748b' }}>
+                Coworker Safe Mode: Clicking &quot;Save Only This Section&quot; will never overwrite other teammates&apos; work.
+              </p>
+            </div>
+            <button
+              type="button"
+              className={styles.saasPrimaryBtn}
+              style={{ padding: '8px 18px', fontSize: '0.84rem' }}
+              onClick={() => {
+                const mapKey: Record<string, string> = {
+                  why: 'why_choose',
+                  clients: 'clients_section',
+                  services: 'services_section',
+                  platforms: 'platforms_section'
+                };
+                const finalKey = mapKey[activeTab] || activeTab;
+                handleSaveSection(finalKey, `${activeTab.toUpperCase()} Section`);
+              }}
+              disabled={savingSection !== null}
+            >
+              <Check size={15} />
+              <span>{savingSection ? 'Saving...' : `Save Only This Section`}</span>
+            </button>
+          </div>
           {activeTab === 'hero' && (
             <div className={styles.formGrid}>
               <div className={styles.inputGroup}>

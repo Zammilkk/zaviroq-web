@@ -88,6 +88,36 @@ function PagesContentEditorInner() {
     }
   };
 
+  const [savingSection, setSavingSection] = useState<string | null>(null);
+
+  const handleSaveSection = async (sectionKey: string, sectionDisplayName?: string) => {
+    if (!pagesData || !pagesData[activePage]) return;
+    const sectionData = pagesData[activePage][sectionKey];
+    setSavingSection(sectionKey);
+    try {
+      const res = await fetch('/api/admin/pages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          pageKey: activePage,
+          sectionKey,
+          data: sectionData
+        })
+      });
+      const data: any = await res.json();
+      if (data.success) {
+        setLastSaved(new Date().toLocaleTimeString());
+        showToast(`${sectionDisplayName || sectionKey} saved successfully! (Preserved coworker updates)`, 'success');
+      } else {
+        showToast(data.error || `Failed to save ${sectionDisplayName || sectionKey}.`, 'error');
+      }
+    } catch (err: any) {
+      showToast(err?.message || 'Network error while saving.', 'error');
+    } finally {
+      setSavingSection(null);
+    }
+  };
+
   // Helper updaters
   const updateNested = (section: string, field: string, val: any) => {
     setPagesData((prev: any) => ({
@@ -872,13 +902,23 @@ function PagesContentEditorInner() {
       {activePage === 'about' && pagesData.about && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
           
-          {/* Hero Section */}
+          {/* Section 1: Hero Section */}
           <div className={styles.editorCard}>
             <div className={styles.editorHeader}>
               <div className={styles.editorHeaderLeft}>
                 <h3 className={styles.editorHeaderTitle}>Hero Section (/about)</h3>
-                <p className={styles.editorHeaderDesc}>Main headline, subtitle, founder image, and primary CTAs.</p>
+                <p className={styles.editorHeaderDesc}>Main headline, subtitle, founder/hero image, impact stats, and CTAs.</p>
               </div>
+              <button
+                type="button"
+                className={styles.saasPrimaryBtn}
+                style={{ padding: '8px 16px', fontSize: '0.84rem' }}
+                onClick={() => handleSaveSection('hero', 'About Hero Section')}
+                disabled={savingSection === 'hero'}
+              >
+                <Check size={14} />
+                <span>{savingSection === 'hero' ? 'Saving...' : 'Save Hero Section'}</span>
+              </button>
             </div>
 
             <div className={styles.formGrid}>
@@ -889,6 +929,7 @@ function PagesContentEditorInner() {
                   className={styles.textInput}
                   value={pagesData.about.hero?.badge || ''}
                   onChange={e => updateNested('hero', 'badge', e.target.value)}
+                  placeholder="OUR AGENCY IDENTITY"
                 />
               </div>
 
@@ -915,22 +956,45 @@ function PagesContentEditorInner() {
               </div>
 
               <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
-                <ImageUploadField 
-                  label="Founder / Hero Image (Upload from Device)"
-                  value={pagesData.about.hero?.founderImage || ''}
-                  onChange={url => updateNested('hero', 'founderImage', url)}
-                  placeholder="/assets/images/why-img.avif"
-                  helperText="Upload an image directly from your computer or phone, or enter a custom path."
-                />
-              </div>
-
-              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
                 <label className={styles.inputLabel}>Hero Subtitle</label>
                 <textarea 
                   className={styles.textArea}
                   rows={2}
                   value={pagesData.about.hero?.description || ''}
                   onChange={e => updateNested('hero', 'description', e.target.value)}
+                  placeholder="We design, develop and market digital experiences that help businesses grow..."
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Primary CTA Button Text</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.hero?.ctaPrimaryText || ''}
+                  onChange={e => updateNested('hero', 'ctaPrimaryText', e.target.value)}
+                  placeholder="Work With Us"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Secondary CTA Button Text</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.hero?.ctaSecondaryText || ''}
+                  onChange={e => updateNested('hero', 'ctaSecondaryText', e.target.value)}
+                  placeholder="Explore Services"
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <ImageUploadField 
+                  label="Founder / Hero Right Image (Upload from Device)"
+                  value={pagesData.about.hero?.founderImage || ''}
+                  onChange={url => updateNested('hero', 'founderImage', url)}
+                  placeholder="/assets/images/why-img.avif"
+                  helperText="Upload an image directly from your computer or phone, or paste a custom path."
                 />
               </div>
             </div>
@@ -942,7 +1006,7 @@ function PagesContentEditorInner() {
             <div className={styles.formGrid}>
               {(pagesData.about.stats || []).map((st: any, idx: number) => (
                 <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
-                  <label className={styles.inputLabel}>Stat Metric</label>
+                  <label className={styles.inputLabel}>Stat Metric (e.g. 360+)</label>
                   <input 
                     type="text" 
                     className={styles.textInput}
@@ -950,7 +1014,7 @@ function PagesContentEditorInner() {
                     value={st.value}
                     onChange={e => updateArrayItem('stats', idx, 'value', e.target.value)}
                   />
-                  <label className={styles.inputLabel}>Stat Label</label>
+                  <label className={styles.inputLabel}>Stat Label (e.g. Projects Delivered)</label>
                   <input 
                     type="text" 
                     className={styles.textInput}
@@ -962,16 +1026,37 @@ function PagesContentEditorInner() {
             </div>
           </div>
 
-          {/* Thinking Behind Zaviroq */}
+          {/* Section 2: Thinking Behind Zaviroq */}
           <div className={styles.editorCard}>
             <div className={styles.editorHeader}>
               <div className={styles.editorHeaderLeft}>
                 <h3 className={styles.editorHeaderTitle}>The Thinking Behind Zaviroq</h3>
-                <p className={styles.editorHeaderDesc}>Core architectural philosophy and 3 pillars.</p>
+                <p className={styles.editorHeaderDesc}>Core architectural philosophy, 3D visual artwork, and 3 feature pillars.</p>
               </div>
+              <button
+                type="button"
+                className={styles.saasPrimaryBtn}
+                style={{ padding: '8px 16px', fontSize: '0.84rem' }}
+                onClick={() => handleSaveSection('thinking', 'Thinking Section')}
+                disabled={savingSection === 'thinking'}
+              >
+                <Check size={14} />
+                <span>{savingSection === 'thinking' ? 'Saving...' : 'Save Thinking Section'}</span>
+              </button>
             </div>
 
             <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Badge Tagline</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.thinking?.eyebrow || ''}
+                  onChange={e => updateNested('thinking', 'eyebrow', e.target.value)}
+                  placeholder="THE THINKING BEHIND ZAVIROQ"
+                />
+              </div>
+
               <div className={styles.inputGroup}>
                 <label className={styles.inputLabel}>Section Title</label>
                 <input 
@@ -979,21 +1064,58 @@ function PagesContentEditorInner() {
                   className={styles.textInput}
                   value={pagesData.about.thinking?.title || ''}
                   onChange={e => updateNested('thinking', 'title', e.target.value)}
+                  placeholder="Different Perspectives. One Vision. Building What’s Next."
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Section Description</label>
+                <textarea 
+                  className={styles.textArea}
+                  rows={2}
+                  value={pagesData.about.thinking?.description || ''}
+                  onChange={e => updateNested('thinking', 'description', e.target.value)}
+                  placeholder="Zaviroq brings strategy, creativity and technology together..."
                 />
               </div>
 
               <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Section Subtitle</label>
+                <label className={styles.inputLabel}>CTA Button Text</label>
                 <input 
                   type="text" 
                   className={styles.textInput}
-                  value={pagesData.about.thinking?.subtitle || ''}
-                  onChange={e => updateNested('thinking', 'subtitle', e.target.value)}
+                  value={pagesData.about.thinking?.ctaText || ''}
+                  onChange={e => updateNested('thinking', 'ctaText', e.target.value)}
+                  placeholder="Explore Our Vision"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>CTA Button Link</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.thinking?.ctaLink || ''}
+                  onChange={e => updateNested('thinking', 'ctaLink', e.target.value)}
+                  placeholder="/services"
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <ImageUploadField 
+                  label="Right 3D Visual Artwork (Upload from Device)"
+                  value={pagesData.about.thinking?.visualImage || ''}
+                  onChange={url => updateNested('thinking', 'visualImage', url)}
+                  placeholder="/assets/images/thinking-3d-visual.webp"
+                  helperText="Upload custom 3D visual or artwork for the Thinking section."
                 />
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '20px' }}>
+            <h4 style={{ fontSize: '1rem', fontWeight: 700, margin: '24px 0 14px', color: '#0f172a' }}>
+              3 Strategy Pillars
+            </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {(pagesData.about.thinking?.pillars || []).map((pil: any, idx: number) => (
                 <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '12px', marginBottom: '8px' }}>
@@ -1002,23 +1124,23 @@ function PagesContentEditorInner() {
                       <input 
                         type="text" 
                         className={styles.textInput}
-                        value={pil.title}
+                        value={pil.title || ''}
                         onChange={e => {
                           const list = [...(pagesData.about.thinking.pillars || [])];
-                          list[idx].title = e.target.value;
+                          list[idx] = { ...list[idx], title: e.target.value };
                           updateNested('thinking', 'pillars', list);
                         }}
                       />
                     </div>
                     <div>
-                      <label className={styles.inputLabel}>Pillar Tag</label>
+                      <label className={styles.inputLabel}>Pillar Tag / Number</label>
                       <input 
                         type="text" 
                         className={styles.textInput}
-                        value={pil.tag}
+                        value={pil.tag || ''}
                         onChange={e => {
                           const list = [...(pagesData.about.thinking.pillars || [])];
-                          list[idx].tag = e.target.value;
+                          list[idx] = { ...list[idx], tag: e.target.value };
                           updateNested('thinking', 'pillars', list);
                         }}
                       />
@@ -1029,16 +1151,290 @@ function PagesContentEditorInner() {
                     <textarea 
                       className={styles.textArea}
                       rows={2}
-                      value={pil.desc}
+                      value={pil.desc || ''}
                       onChange={e => {
                         const list = [...(pagesData.about.thinking.pillars || [])];
-                        list[idx].desc = e.target.value;
+                        list[idx] = { ...list[idx], desc: e.target.value };
                         updateNested('thinking', 'pillars', list);
                       }}
                     />
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Section 3: Our Core Values */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>Our Core Values Section</h3>
+                <p className={styles.editorHeaderDesc}>Brand values, handwritten quote, and 4 value pillars.</p>
+              </div>
+              <button
+                type="button"
+                className={styles.saasPrimaryBtn}
+                style={{ padding: '8px 16px', fontSize: '0.84rem' }}
+                onClick={() => handleSaveSection('values', 'Core Values Section')}
+                disabled={savingSection === 'values'}
+              >
+                <Check size={14} />
+                <span>{savingSection === 'values' ? 'Saving...' : 'Save Core Values'}</span>
+              </button>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Badge Tagline</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.values?.eyebrow || ''}
+                  onChange={e => updateNested('values', 'eyebrow', e.target.value)}
+                  placeholder="WHAT DRIVES US"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Section Title</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.values?.title || ''}
+                  onChange={e => updateNested('values', 'title', e.target.value)}
+                  placeholder="Our Core Values"
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Handwritten Accent Quote</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.values?.quote || ''}
+                  onChange={e => updateNested('values', 'quote', e.target.value)}
+                  placeholder='"More Than a Digital Agency. A Growth Partner."'
+                />
+              </div>
+            </div>
+
+            <h4 style={{ fontSize: '1rem', fontWeight: 700, margin: '24px 0 14px', color: '#0f172a' }}>
+              4 Core Value Cards
+            </h4>
+            <div className={styles.formGrid}>
+              {(pagesData.about.values?.items || []).map((val: any, idx: number) => (
+                <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0f172a' }}>Value Card #{idx + 1}</span>
+                    <span style={{ fontSize: '0.75rem', color: '#8b5cf6', fontWeight: 600 }}>{val.num || `0${idx + 1}`}</span>
+                  </div>
+                  <label className={styles.inputLabel}>Value Title</label>
+                  <input 
+                    type="text" 
+                    className={styles.textInput}
+                    style={{ marginBottom: '8px' }}
+                    value={val.title || ''}
+                    onChange={e => {
+                      const list = [...(pagesData.about.values?.items || [])];
+                      list[idx] = { ...list[idx], title: e.target.value };
+                      updateNested('values', 'items', list);
+                    }}
+                    placeholder="e.g. Quality, Innovation"
+                  />
+                  <label className={styles.inputLabel}>Description</label>
+                  <textarea 
+                    className={styles.textArea}
+                    rows={2}
+                    value={val.desc || ''}
+                    onChange={e => {
+                      const list = [...(pagesData.about.values?.items || [])];
+                      list[idx] = { ...list[idx], desc: e.target.value };
+                      updateNested('values', 'items', list);
+                    }}
+                    placeholder="Brief description of this value..."
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section 4: Our Approach / Process */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>Our Approach / Process Section</h3>
+                <p className={styles.editorHeaderDesc}>Process methodology, execution stages, and call to action.</p>
+              </div>
+              <button
+                type="button"
+                className={styles.saasPrimaryBtn}
+                style={{ padding: '8px 16px', fontSize: '0.84rem' }}
+                onClick={() => handleSaveSection('approach', 'Approach / Process')}
+                disabled={savingSection === 'approach'}
+              >
+                <Check size={14} />
+                <span>{savingSection === 'approach' ? 'Saving...' : 'Save Approach Section'}</span>
+              </button>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Badge Tagline</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.approach?.eyebrow || ''}
+                  onChange={e => updateNested('approach', 'eyebrow', e.target.value)}
+                  placeholder="OUR APPROACH"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Title (First Part)</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.approach?.title || ''}
+                  onChange={e => updateNested('approach', 'title', e.target.value)}
+                  placeholder="A Simple Process."
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>Accent Title (Gradient Text)</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.approach?.accentTitle || ''}
+                  onChange={e => updateNested('approach', 'accentTitle', e.target.value)}
+                  placeholder="Powerful Results."
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Description</label>
+                <textarea 
+                  className={styles.textArea}
+                  rows={2}
+                  value={pagesData.about.approach?.description || ''}
+                  onChange={e => updateNested('approach', 'description', e.target.value)}
+                  placeholder="We follow a clear and proven process..."
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>CTA Button Text</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.approach?.ctaText || ''}
+                  onChange={e => updateNested('approach', 'ctaText', e.target.value)}
+                  placeholder="Let's Start Your Project"
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label className={styles.inputLabel}>CTA Button Link</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.approach?.ctaLink || ''}
+                  onChange={e => updateNested('approach', 'ctaLink', e.target.value)}
+                  placeholder="/contact"
+                />
+              </div>
+            </div>
+
+            <h4 style={{ fontSize: '1rem', fontWeight: 700, margin: '24px 0 14px', color: '#0f172a' }}>
+              4 Process Steps
+            </h4>
+            <div className={styles.formGrid}>
+              {(pagesData.about.approach?.steps || []).map((st: any, idx: number) => (
+                <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0f172a' }}>Step #{idx + 1}</span>
+                    <span style={{ fontSize: '0.75rem', color: '#3b82f6', fontWeight: 600 }}>{st.num || `0${idx + 1}`}</span>
+                  </div>
+                  <label className={styles.inputLabel}>Step Name</label>
+                  <input 
+                    type="text" 
+                    className={styles.textInput}
+                    style={{ marginBottom: '8px' }}
+                    value={st.title || ''}
+                    onChange={e => {
+                      const list = [...(pagesData.about.approach?.steps || [])];
+                      list[idx] = { ...list[idx], title: e.target.value };
+                      updateNested('approach', 'steps', list);
+                    }}
+                    placeholder="e.g. Discover, Plan, Execute, Grow"
+                  />
+                  <label className={styles.inputLabel}>Description</label>
+                  <textarea 
+                    className={styles.textArea}
+                    rows={2}
+                    value={st.desc || ''}
+                    onChange={e => {
+                      const list = [...(pagesData.about.approach?.steps || [])];
+                      list[idx] = { ...list[idx], desc: e.target.value };
+                      updateNested('approach', 'steps', list);
+                    }}
+                    placeholder="Brief description of this step..."
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section 5: About SEO Settings */}
+          <div className={styles.editorCard}>
+            <div className={styles.editorHeader}>
+              <div className={styles.editorHeaderLeft}>
+                <h3 className={styles.editorHeaderTitle}>About Page SEO &amp; Meta</h3>
+                <p className={styles.editorHeaderDesc}>Title, description, and social share image for the /about page.</p>
+              </div>
+              <button
+                type="button"
+                className={styles.saasPrimaryBtn}
+                style={{ padding: '8px 16px', fontSize: '0.84rem' }}
+                onClick={() => handleSaveSection('seo', 'About SEO')}
+                disabled={savingSection === 'seo'}
+              >
+                <Check size={14} />
+                <span>{savingSection === 'seo' ? 'Saving...' : 'Save SEO'}</span>
+              </button>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Meta Title</label>
+                <input 
+                  type="text" 
+                  className={styles.textInput}
+                  value={pagesData.about.seo?.title || ''}
+                  onChange={e => updateNested('seo', 'title', e.target.value)}
+                  placeholder="About Zaviroq | Digital Marketing & Web Development Agency"
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.inputLabel}>Meta Description</label>
+                <textarea 
+                  className={styles.textArea}
+                  rows={2}
+                  value={pagesData.about.seo?.description || ''}
+                  onChange={e => updateNested('seo', 'description', e.target.value)}
+                  placeholder="Learn about Zaviroq..."
+                />
+              </div>
+
+              <div className={styles.inputGroup} style={{ gridColumn: '1 / -1' }}>
+                <ImageUploadField 
+                  label="OG / Social Share Image"
+                  value={pagesData.about.seo?.ogImage || ''}
+                  onChange={url => updateNested('seo', 'ogImage', url)}
+                  placeholder="/og-image.png"
+                />
+              </div>
             </div>
           </div>
 
