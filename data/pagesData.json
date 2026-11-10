@@ -3,13 +3,13 @@
     "hero": {
       "badge": "Industries We Serve",
       "title": "Digital Growth Solutions",
+      "heroImage": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/premium_industry_cards_transparent_512-1794306620672.png",
       "accentTitle": "Diverse Industries",
       "description": "Industry-focused digital marketing, web, and technology solutions designed for real business outcomes.",
       "primaryCtaLink": "/contact",
       "primaryCtaText": "Discuss Your Industry Needs",
       "secondaryCtaLink": "/portfolio",
-      "secondaryCtaText": "See Our Work",
-      "heroImage": "/assets/images/industries-hero-visual.png"
+      "secondaryCtaText": "See Our Work"
     },
     "cards": [
       {
@@ -285,133 +285,39 @@
       "title": "Industries",
       "accentTitle": "We Power",
       "description": "From real estate to healthcare, we help businesses across sectors build a stronger digital presence, generate qualified leads, and scale revenue."
-    }
+    },
+    "heroFloatingCards": [
+      {
+        "id": "float-1",
+        "badge": "Corporate",
+        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-7--1794223777075.png"
+      },
+      {
+        "id": "float-2",
+        "badge": "Tourism",
+        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-3--1794223629101.png"
+      },
+      {
+        "id": "float-3",
+        "badge": "Real Estate",
+        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-6--1794223692635.png"
+      },
+      {
+        "id": "float-4",
+        "badge": "Healthcare",
+        "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image-1794223683660.jpg"
+      }
+    ]
   },
   "services": {
     "hero": {
+      "image": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/service-hero-section-1794317161694.png",
       "title": "Master Services Ecosystem",
       "eyebrow": "Enterprise Engineering & Marketing",
       "description": "Engineered for aggressive pipeline growth, sub-second web speed, and search dominance across the GCC and India.",
       "primaryCtaLink": "#services-grid",
-      "primaryCtaText": "Explore Sub-Services",
-      "image": "/assets/images/services-bg.png"
+      "primaryCtaText": "Explore Sub-Services"
     },
-    "sectionHeader": {
-      "badge": "OUR SERVICES",
-      "titlePrefix": "End-to-End",
-      "titleHighlight": "Digital Solutions",
-      "description": "Powerful, creative, and results-driven services to grow your business online."
-    },
-    "servicesList": [
-      {
-        "id": "digital-marketing",
-        "key": "digital-marketing",
-        "categoryKey": "digital-marketing",
-        "title": "Digital Marketing",
-        "desc": "Turn searchers into qualified buyers with ROI-focused funnels.",
-        "href": "/services/digital-marketing",
-        "graphic": "/assets/images/service-performance-graphic.png"
-      },
-      {
-        "id": "seo",
-        "key": "seo",
-        "categoryKey": "digital-marketing",
-        "title": "SEO Services",
-        "desc": "Dominate Google rankings, Local Maps 3-Pack, and organic traffic.",
-        "href": "/services/seo",
-        "graphic": "/assets/images/service-seo-graphic.png"
-      },
-      {
-        "id": "paid-advertising",
-        "key": "paid-advertising",
-        "categoryKey": "digital-marketing",
-        "title": "Google & Paid Ads",
-        "desc": "High-intent PPC, Meta Ads, and YouTube acquisition campaigns.",
-        "href": "/services/paid-advertising",
-        "graphic": "/assets/images/service-performance-graphic.png"
-      },
-      {
-        "id": "social-media-marketing",
-        "key": "social-media-marketing",
-        "categoryKey": "digital-marketing",
-        "title": "Social Media Marketing",
-        "desc": "Engaging content, viral reels, and targeted social growth.",
-        "href": "/services/social-media-marketing",
-        "graphic": "/assets/images/graphic1.png"
-      },
-      {
-        "id": "website-design",
-        "key": "website-design",
-        "categoryKey": "web-development",
-        "title": "Website Design",
-        "desc": "Bespoke UI/UX, conversion landing pages, and corporate redesigns.",
-        "href": "/services/website-design",
-        "graphic": "/assets/images/service-web-dev-graphic.png"
-      },
-      {
-        "id": "website-development",
-        "key": "website-development",
-        "categoryKey": "web-development",
-        "title": "Website Development",
-        "desc": "Next.js, React, and custom fast websites built for scale.",
-        "href": "/services/website-development",
-        "graphic": "/assets/images/service-web-dev-graphic.png"
-      },
-      {
-        "id": "ecommerce-development",
-        "key": "ecommerce-development",
-        "categoryKey": "web-development",
-        "title": "E-commerce Development",
-        "desc": "High-converting Shopify, WooCommerce, and custom stores.",
-        "href": "/services/ecommerce-development",
-        "graphic": "/assets/images/service-ecommerce-graphic.png"
-      },
-      {
-        "id": "branding",
-        "key": "branding",
-        "categoryKey": "creative-media",
-        "title": "Branding & Design",
-        "desc": "Build a memorable visual identity, logos, and corporate profiles.",
-        "href": "/services/branding",
-        "graphic": "/assets/images/service-branding-graphic.png"
-      },
-      {
-        "id": "video-production",
-        "key": "video-production",
-        "categoryKey": "creative-media",
-        "title": "Video Production",
-        "desc": "High-impact promotional videos, social reels, and corporate edits.",
-        "href": "/services/video-production",
-        "graphic": "/assets/images/graphic2.png"
-      },
-      {
-        "id": "email-marketing",
-        "key": "email-marketing",
-        "categoryKey": "digital-marketing",
-        "title": "Email Marketing",
-        "desc": "Automated drip flows, newsletter retention, and B2B cold outreach.",
-        "href": "/services/email-marketing",
-        "graphic": "/assets/images/graphic3.png"
-      },
-      {
-        "id": "ai-automation",
-        "key": "ai-automation",
-        "categoryKey": "business-solutions",
-        "title": "AI Automation",
-        "desc": "Intelligent chatbots, blog automations, and operational workflows.",
-        "href": "/services/ai-automation",
-        "graphic": "/assets/images/service-business-graphic.png"
-      },
-      {
-        "id": "business-software",
-        "key": "business-software",
-        "categoryKey": "business-solutions",
-        "title": "Business Software",
-        "desc": "Custom ERPs, hotel management systems, and executive dashboards.",
-        "href": "/services/business-software",
-        "graphic": "/assets/images/service-business-graphic.png"
-      }
-    ],
     "highlights": [
       {
         "desc": "Semantic HTML, Schema markup, and Core Web Vitals optimization.",
@@ -425,7 +331,123 @@
         "desc": "Bespoke Next.js Server Components with instant load times.",
         "title": "Full-Stack Web Engineering"
       }
-    ]
+    ],
+    "servicesList": [
+      {
+        "id": "digital-marketing",
+        "key": "digital-marketing",
+        "desc": "Turn searchers into qualified buyers with ROI-focused funnels.",
+        "href": "/services/digital-marketing",
+        "title": "Digital Marketing",
+        "graphic": "/assets/images/service-performance-graphic.png",
+        "categoryKey": "digital-marketing"
+      },
+      {
+        "id": "seo",
+        "key": "seo",
+        "desc": "Dominate Google rankings, Local Maps 3-Pack, and organic traffic.",
+        "href": "/services/seo",
+        "title": "SEO Services",
+        "graphic": "/assets/images/service-seo-graphic.png",
+        "categoryKey": "digital-marketing"
+      },
+      {
+        "id": "paid-advertising",
+        "key": "paid-advertising",
+        "desc": "High-intent PPC, Meta Ads, and YouTube acquisition campaigns.",
+        "href": "/services/paid-advertising",
+        "title": "Google & Paid Ads",
+        "graphic": "/assets/images/service-performance-graphic.png",
+        "categoryKey": "digital-marketing"
+      },
+      {
+        "id": "social-media-marketing",
+        "key": "social-media-marketing",
+        "desc": "Engaging content, viral reels, and targeted social growth.",
+        "href": "/services/social-media-marketing",
+        "title": "Social Media Marketing",
+        "graphic": "/assets/images/graphic1.png",
+        "categoryKey": "digital-marketing"
+      },
+      {
+        "id": "website-design",
+        "key": "website-design",
+        "desc": "Bespoke UI/UX, conversion landing pages, and corporate redesigns.",
+        "href": "/services/website-design",
+        "title": "Website Design",
+        "graphic": "/assets/images/service-web-dev-graphic.png",
+        "categoryKey": "web-development"
+      },
+      {
+        "id": "website-development",
+        "key": "website-development",
+        "desc": "Next.js, React, and custom fast websites built for scale.",
+        "href": "/services/website-development",
+        "title": "Website Development",
+        "graphic": "/assets/images/service-web-dev-graphic.png",
+        "categoryKey": "web-development"
+      },
+      {
+        "id": "ecommerce-development",
+        "key": "ecommerce-development",
+        "desc": "High-converting Shopify, WooCommerce, and custom stores.",
+        "href": "/services/ecommerce-development",
+        "title": "E-commerce Development",
+        "graphic": "/assets/images/service-ecommerce-graphic.png",
+        "categoryKey": "web-development"
+      },
+      {
+        "id": "branding",
+        "key": "branding",
+        "desc": "Build a memorable visual identity, logos, and corporate profiles.",
+        "href": "/services/branding",
+        "title": "Branding & Design",
+        "graphic": "/assets/images/service-branding-graphic.png",
+        "categoryKey": "creative-media"
+      },
+      {
+        "id": "video-production",
+        "key": "video-production",
+        "desc": "High-impact promotional videos, social reels, and corporate edits.",
+        "href": "/services/video-production",
+        "title": "Video Production",
+        "graphic": "/assets/images/graphic2.png",
+        "categoryKey": "creative-media"
+      },
+      {
+        "id": "email-marketing",
+        "key": "email-marketing",
+        "desc": "Automated drip flows, newsletter retention, and B2B cold outreach.",
+        "href": "/services/email-marketing",
+        "title": "Email Marketing",
+        "graphic": "/assets/images/graphic3.png",
+        "categoryKey": "digital-marketing"
+      },
+      {
+        "id": "ai-automation",
+        "key": "ai-automation",
+        "desc": "Intelligent chatbots, blog automations, and operational workflows.",
+        "href": "/services/ai-automation",
+        "title": "AI Automation",
+        "graphic": "/assets/images/service-business-graphic.png",
+        "categoryKey": "business-solutions"
+      },
+      {
+        "id": "business-software",
+        "key": "business-software",
+        "desc": "Custom ERPs, hotel management systems, and executive dashboards.",
+        "href": "/services/business-software",
+        "title": "Business Software",
+        "graphic": "/assets/images/service-business-graphic.png",
+        "categoryKey": "business-solutions"
+      }
+    ],
+    "sectionHeader": {
+      "badge": "OUR SERVICES",
+      "titlePrefix": "End-to-End",
+      "titleHighlight": "Digital Solutions",
+      "description": "Powerful, creative, and results-driven services to grow your business online."
+    }
   },
   "content_marketing": {
     "hero": {
@@ -566,7 +588,7 @@
     "cta": {
       "badge": "Let's Build Something Great",
       "title": "Ready to Start Your",
-      "chartImg": "/assets/portfolio-exact/cta-chart-hd.png",
+      "chartImg": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/premium_glass_growth_chart_transparent_512-1794290572093.png",
       "subtitle": "Let's turn your ideas into digital success. Get in touch and let's create something amazing together.",
       "accentTitle": "Next Project?",
       "btnPrimaryText": "Get a Free Consultation",
@@ -713,15 +735,13 @@
   },
   "about": {
     "hero": {
-      "badge": "OUR AGENCY IDENTITY",
+      "badge": "Our Agency Identity",
       "title": "People. Strategy.",
       "accentTitle": "Real Growth.",
       "description": "We design, develop and market digital experiences that help businesses grow — in the UAE, Saudi Arabia and India.",
-      "founderImage": "/assets/images/why-img.avif",
+      "founderImage": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/untitled-design-7-2--1794297190558.png",
       "ctaPrimaryText": "Work With Us",
-      "ctaPrimaryLink": "/contact",
-      "ctaSecondaryText": "Explore Services",
-      "ctaSecondaryLink": "/services"
+      "ctaSecondaryText": "Explore Services"
     },
     "stats": [
       {
@@ -741,92 +761,50 @@
         "value": "100%"
       }
     ],
-    "thinking": {
-      "eyebrow": "THE THINKING BEHIND ZAVIROQ",
-      "title": "Different Perspectives. One Vision. Building What’s Next.",
-      "description": "Zaviroq brings strategy, creativity and technology together to help ambitious brands build a stronger digital presence and achieve meaningful growth.",
-      "ctaText": "Explore Our Vision",
-      "ctaLink": "/services",
-      "visualImage": "/assets/images/thinking-3d-visual.webp",
-      "pillars": [
-        {
-          "title": "Strategy-led Thinking",
-          "tag": "01",
-          "desc": "Every project begins with deep market research and commercial alignment."
-        },
-        {
-          "title": "Creative Collaboration",
-          "tag": "02",
-          "desc": "Close partnership between designers, developers, and your internal team."
-        },
-        {
-          "title": "Technology & Innovation",
-          "tag": "03",
-          "desc": "Sub-second speed architectures and automated performance funnels."
-        }
-      ]
-    },
     "values": {
-      "eyebrow": "WHAT DRIVES US",
-      "title": "Our Core Values",
-      "quote": "More Than a Digital Agency. A Growth Partner.",
+      "badge": "Execution Standards",
       "items": [
         {
-          "num": "01",
-          "title": "Quality",
-          "desc": "We deliver excellence in everything we do."
+          "desc": "Clients retain 100% intellectual property, repository access, and database credentials.",
+          "title": "Total Code Ownership"
         },
         {
-          "num": "02",
-          "title": "Transparency",
-          "desc": "Clear communication, always."
+          "desc": "Every application is custom-coded in clean TypeScript with zero bloated drag-and-drop themes.",
+          "title": "Zero Template Shortcuts"
         },
         {
-          "num": "03",
-          "title": "Innovation",
-          "desc": "We embrace new ideas and technology."
+          "desc": "Real-time telemetry, transparent sprint reviews, and verified business revenue attribution.",
+          "title": "Radical Transparency"
         },
         {
-          "num": "04",
-          "title": "Client Success",
-          "desc": "Your growth is our success."
+          "desc": "We optimize every deployment for 100/100 Google Core Web Vitals performance.",
+          "title": "Sub-Second Speeds"
         }
-      ]
+      ],
+      "title": "Uncompromising Principles"
     },
-    "approach": {
-      "eyebrow": "OUR APPROACH",
-      "title": "A Simple Process.",
-      "accentTitle": "Powerful Results.",
-      "description": "We follow a clear and proven process to ensure every project delivers real value.",
-      "ctaText": "Let's Start Your Project",
-      "ctaLink": "/contact",
-      "steps": [
+    "thinking": {
+      "badge": "Our Core Philosophy",
+      "title": "The Thinking Behind Zaviroq",
+      "pillars": [
         {
-          "num": "01",
-          "title": "Discover",
-          "desc": "Understand your goals and challenges."
+          "tag": "Infrastructure",
+          "desc": "Decoupled, zero-latency Next.js frameworks that outpace competitors in speed, security, and scalability.",
+          "title": "Architectural Engineering"
         },
         {
-          "num": "02",
-          "title": "Plan",
-          "desc": "Create a tailored strategy."
+          "tag": "Search Science",
+          "desc": "Deep semantic mapping that reverses Google algorithmic updates to capture the top commercial queries.",
+          "title": "Algorithmic Dominance"
         },
         {
-          "num": "03",
-          "title": "Execute",
-          "desc": "Bring ideas to life with precision."
-        },
-        {
-          "num": "04",
-          "title": "Grow",
-          "desc": "Measure, optimize and scale."
+          "tag": "Spatial Aesthetics",
+          "desc": "Bespoke UI/UX design systems crafted to maximize conversion rates and brand valuation in luxury markets.",
+          "title": "Obsessive Conversion Design"
         }
-      ]
-    },
-    "seo": {
-      "title": "About Zaviroq | Digital Marketing & Web Development Agency",
-      "description": "Learn about Zaviroq, our mission, and our team of digital marketing, SEO, and web development specialists scaling brands across Mangalore, India, the UAE, and Saudi Arabia.",
-      "ogImage": "/og-image.png"
+      ],
+      "subtitle": "We blend high-throughput computer engineering with aggressive search intent mapping and spatial aesthetics.",
+      "visualImage": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/untitled-design-9-1--1794299839678.png"
     }
   },
   "contact": {

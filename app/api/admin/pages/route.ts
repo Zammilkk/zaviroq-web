@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { getServiceSupabase } from '@/lib/supabaseServer';
 import { getPagesData, saveLivePagesData } from '@/lib/pagesData';
+import { defaultServicesList, defaultServicesSectionHeader } from '@/lib/servicesListingDefaults';
 
 const dbPath = path.join(process.cwd(), 'data', 'pagesData.json');
 
@@ -22,11 +23,41 @@ export async function GET() {
           .maybeSingle();
 
         if (!error && data && data.data && Object.keys(data.data).length > 0) {
-          localData = { ...localData, ...data.data };
+          const cloudData = data.data;
+          const merged: any = { ...localData };
+          for (const pageKey of Object.keys(cloudData)) {
+            if (
+              typeof cloudData[pageKey] === 'object' && 
+              cloudData[pageKey] !== null && 
+              typeof merged[pageKey] === 'object' && 
+              merged[pageKey] !== null
+            ) {
+              merged[pageKey] = {
+                ...merged[pageKey],
+                ...cloudData[pageKey],
+                hero: {
+                  ...merged[pageKey]?.hero,
+                  ...cloudData[pageKey]?.hero
+                }
+              };
+            } else {
+              merged[pageKey] = cloudData[pageKey];
+            }
+          }
+          localData = merged;
         }
       }
     } catch (e) {
       // Graceful fallback to local file
+    }
+
+    // Ensure services page defaults are always present
+    if (!localData.services) localData.services = {};
+    if (!localData.services.servicesList || localData.services.servicesList.length === 0) {
+      localData.services.servicesList = defaultServicesList;
+    }
+    if (!localData.services.sectionHeader) {
+      localData.services.sectionHeader = defaultServicesSectionHeader;
     }
 
     return NextResponse.json({

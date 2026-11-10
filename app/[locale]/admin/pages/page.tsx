@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import styles from '../page.module.css';
 import ImageUploadField from '../components/ImageUploadField';
+import { defaultServicesList, defaultServicesSectionHeader } from '@/lib/servicesListingDefaults';
 import { 
   Send, RotateCcw, CheckCircle2, AlertCircle, 
   Sparkles, Layers, HelpCircle, Star, Trash2, Plus, 
@@ -46,7 +47,15 @@ function PagesContentEditorInner() {
       .then(res => res.json())
       .then((res: any) => {
         if (res.success && res.data) {
-          setPagesData(res.data);
+          const raw = res.data;
+          if (!raw.services) raw.services = {};
+          if (!raw.services.servicesList || raw.services.servicesList.length === 0) {
+            raw.services.servicesList = defaultServicesList;
+          }
+          if (!raw.services.sectionHeader) {
+            raw.services.sectionHeader = defaultServicesSectionHeader;
+          }
+          setPagesData(raw);
         }
       })
       .catch(err => {
@@ -238,7 +247,10 @@ function PagesContentEditorInner() {
 
   const addServicesCard = () => {
     setPagesData((prev: any) => {
-      const list = [...(prev.services?.servicesList || [])];
+      const baseList = (prev.services?.servicesList && prev.services.servicesList.length > 0)
+        ? prev.services.servicesList
+        : defaultServicesList;
+      const list = [...baseList];
       const newIdx = list.length + 1;
       const newCard = {
         id: `service-${Date.now()}`,
@@ -262,7 +274,10 @@ function PagesContentEditorInner() {
   const removeServicesCard = (cardIdx: number) => {
     if (!confirm('Are you sure you want to remove this service card?')) return;
     setPagesData((prev: any) => {
-      const list = [...(prev.services?.servicesList || [])];
+      const baseList = (prev.services?.servicesList && prev.services.servicesList.length > 0)
+        ? prev.services.servicesList
+        : defaultServicesList;
+      const list = [...baseList];
       list.splice(cardIdx, 1);
       return {
         ...prev,
@@ -276,7 +291,10 @@ function PagesContentEditorInner() {
 
   const updateServicesCard = (index: number, field: string, val: any) => {
     setPagesData((prev: any) => {
-      const list = [...(prev.services?.servicesList || [])];
+      const baseList = (prev.services?.servicesList && prev.services.servicesList.length > 0)
+        ? prev.services.servicesList
+        : defaultServicesList;
+      const list = [...baseList];
       list[index] = { ...list[index], [field]: val };
       return {
         ...prev,
@@ -2531,7 +2549,7 @@ function PagesContentEditorInner() {
             <div className={styles.editorHeader} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div className={styles.editorHeaderLeft}>
                 <h3 className={styles.editorHeaderTitle}>
-                  3. Services Listing Cards &amp; Artwork Images ({pagesData.services.servicesList?.length || 0})
+                  3. Services Listing Cards &amp; Artwork Images ({((pagesData.services.servicesList && pagesData.services.servicesList.length > 0) ? pagesData.services.servicesList : defaultServicesList).length})
                 </h3>
                 <p className={styles.editorHeaderDesc}>
                   Update card titles, categories, descriptions, URLs, and upload custom 3D artwork/illustrations for each card on the listing page.
@@ -2561,7 +2579,10 @@ function PagesContentEditorInner() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-              {(pagesData.services.servicesList || []).map((card: any, idx: number) => (
+              {((pagesData.services.servicesList && pagesData.services.servicesList.length > 0)
+                ? pagesData.services.servicesList
+                : defaultServicesList
+              ).map((card: any, idx: number) => (
                 <div 
                   key={card.id || idx} 
                   style={{ 

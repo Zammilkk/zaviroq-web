@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { getServiceSupabase } from './supabaseServer';
+import { defaultServicesList, defaultServicesSectionHeader } from './servicesListingDefaults';
 
 const dataFilePath = path.join(process.cwd(), 'data', 'pagesData.json');
 
@@ -58,10 +59,26 @@ export async function getLivePageData<T = Record<string, any>>(pageKey: string, 
         .maybeSingle();
 
       if (!bundleErr && bundleData && bundleData.data) {
-        cachedPagesData = {
-          ...getPagesData(),
-          ...bundleData.data
-        };
+        const local = getPagesData();
+        const cloudBundle = bundleData.data;
+        const merged: any = { ...local, ...cloudBundle };
+
+        if (cloudBundle.services) {
+          merged.services = {
+            ...(local.services || {}),
+            ...cloudBundle.services,
+            hero: {
+              ...(local.services?.hero || {}),
+              ...(cloudBundle.services?.hero || {})
+            },
+            servicesList: (cloudBundle.services.servicesList && cloudBundle.services.servicesList.length > 0)
+              ? cloudBundle.services.servicesList
+              : (local.services?.servicesList || defaultServicesList),
+            sectionHeader: cloudBundle.services.sectionHeader || local.services?.sectionHeader || defaultServicesSectionHeader
+          };
+        }
+
+        cachedPagesData = merged;
         if (cachedPagesData && cachedPagesData[pageKey]) {
           return cachedPagesData[pageKey] as T;
         }
