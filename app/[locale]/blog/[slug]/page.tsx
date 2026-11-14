@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './page.module.css';
@@ -42,18 +43,7 @@ export default async function BlogPostPage({ params }: Props) {
   const post = getBlogPostBySlug(slug);
 
   if (!post) {
-    return (
-      <div className={styles.container}>
-        <div className={styles.notFound}>
-          <h1>Intelligence Report Not Found</h1>
-          <p>The requested strategic report could not be found or has been archived.</p>
-          <Link href="/blog" className={styles.backLink}>
-            <ArrowLeft size={16} />
-            <span>Return to Journal</span>
-          </Link>
-        </div>
-      </div>
-    );
+    notFound();
   }
 
   // Schema.org BlogPosting

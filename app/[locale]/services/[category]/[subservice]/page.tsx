@@ -54,8 +54,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const parent = liveCatalog.find((c) => c.slug === category) || servicesMasterData.find((c) => c.slug === category);
   if (!parent) return { title: 'Service | Zaviroq' };
 
-  const sub = parent.subservices?.find((s) => s.slug === subservice) || parent.subservices?.[0];
-  if (!sub) return { title: 'Service | Zaviroq' };
+  const sub = parent.subservices?.find((s) => s.slug === subservice);
+  if (!sub) return { title: 'Service Not Found | Zaviroq' };
 
   const canonicalUrl = `https://www.zaviroq.com/services/${parent.slug}/${sub.slug}`;
 
