@@ -15,6 +15,7 @@ import Hero3DWrapper from '../components/Hero3DWrapper';
 import ApproachSection from '../components/ApproachSection';
 import ServicesSection from '../components/ServicesSection';
 import WhyChooseSection from '../components/WhyChooseSection';
+import LazyServiceVisualsRow from '../components/LazyServiceVisualsRow';
 import { getHomepageContent } from '@/lib/getHomepageContent';
 import { defaultHomepageData } from '@/lib/homepageDefaults';
 
@@ -25,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const content = await getHomepageContent();
   const seo = content.seo || defaultHomepageData.seo;
   const title = seo.title || 'Digital Marketing Agency in Mangalore | Zaviroq';
-  const description = seo.description || 'Zaviroq helps businesses grow with SEO, Google Ads, social media marketing, and web development in Mangalore, India, the UAE, and Saudi Arabia.';
+  const description = seo.description || 'Zaviroq is an ROI-driven digital marketing agency in Mangalore delivering custom website development, performance marketing, and organic search acceleration.';
   const ogImage = seo.ogImage || '/og-image.png';
 
   return {
@@ -33,14 +34,8 @@ export async function generateMetadata(): Promise<Metadata> {
       absolute: title,
     },
     description,
-    keywords: seo.keywords,
     alternates: {
       canonical: seo.canonicalUrl || 'https://www.zaviroq.com/',
-      languages: {
-        'en-IN': 'https://www.zaviroq.com/',
-        'ar': 'https://www.zaviroq.com/ar',
-        'x-default': 'https://www.zaviroq.com/',
-      },
     },
     openGraph: {
       title: seo.ogTitle || title,
@@ -149,6 +144,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* 🏠 NEW INTERACTIVE HERO SECTION */}
       <InteractiveHero content={homepageData.hero} />
+
+      {/* 🎨 ANIMATED SERVICE VISUALS ROW (Lazy-loaded below the fold) */}
+      <RevealOnScroll>
+        <LazyServiceVisualsRow />
+      </RevealOnScroll>
 
       {/* 🚀 CLIENTS: 3D CAROUSEL */}
       <ClientCarousel content={homepageData.clients_section} />
