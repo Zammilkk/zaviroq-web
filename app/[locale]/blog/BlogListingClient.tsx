@@ -103,24 +103,24 @@ export default function BlogListingClient({ posts, featuredPost }: BlogListingCl
       {/* 🌟 HERO SECTION */}
       <section className={styles.heroSection}>
         <div className={styles.heroContent}>
-          <motion.div 
+          <motion.h1
             className={styles.eyebrowBadge}
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
             <Sparkles size={14} className={styles.eyebrowIcon} />
-            <span>ZAVIROQ INSIGHTS</span>
-          </motion.div>
+            <span>Digital Marketing &amp; SEO Blog</span>
+          </motion.h1>
 
-          <motion.h1 
+          <motion.div
             className={styles.heroTitle}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             Ideas, Strategies & <span className={styles.gradientText}>Growth</span> for Modern Businesses
-          </motion.h1>
+          </motion.div>
 
           <motion.p 
             className={styles.heroSubtitle}

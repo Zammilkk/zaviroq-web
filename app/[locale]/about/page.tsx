@@ -73,9 +73,12 @@ export default async function AboutPage({params}: {params: Promise<{locale: stri
               <span className={styles.breadcrumbCurrent}>About Us</span>
             </nav>
 
-            <h1 className={styles.heroTitle}>
-              {hero.title || 'People. Strategy.'} <span className={styles.heroGradient}>{hero.accentTitle || 'Real Growth.'}</span>
+            <h1 className={styles.heroEyebrow}>
+              <span className={styles.eyebrowLine}></span> About Zaviroq, a Digital Marketing Agency in Mangalore
             </h1>
+            <div className={styles.heroTitle}>
+              {hero.title || 'People. Strategy.'} <span className={styles.heroGradient}>{hero.accentTitle || 'Real Growth.'}</span>
+            </div>
             <p className={styles.heroSubtitle}>
               {hero.description || 'We design, develop and market digital experiences that help businesses grow — in the UAE, Saudi Arabia and India.'}
             </p>

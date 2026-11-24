@@ -1,0 +1,29 @@
+# Zaviroq
+
+> Digital marketing and web development agency based in Mangaluru (Mangalore),
+> Karnataka, India. Serves businesses in India, the UAE and Saudi Arabia.
+
+## Services
+- SEO: local SEO and Google Maps, technical SEO, on-page SEO, e-commerce SEO, SEO audits, link building
+  https://www.zaviroq.com/services/seo
+- Paid advertising: Google Ads, Meta (Facebook and Instagram) Ads, YouTube Ads
+  https://www.zaviroq.com/services/paid-advertising
+- Website design and development: custom websites, WordPress, React, Next.js, web applications, maintenance
+  https://www.zaviroq.com/services/website-development
+- E-commerce development: Shopify, WooCommerce, custom headless stores
+  https://www.zaviroq.com/services/ecommerce-development
+- Social media marketing, branding and logo design, video production, email marketing
+  https://www.zaviroq.com/services
+- AI automation and custom business software, including hotel ERP systems
+  https://www.zaviroq.com/services/ai-automation
+
+## Contact
+- Address: Jannath Complex, Naringana, Konaje Proper, Mangaluru, Karnataka 574199, India
+- Phone / WhatsApp: +91 74838 30582
+- Email: info@zaviroq.com
+- Contact page: https://www.zaviroq.com/contact
+
+## More
+- Portfolio: https://www.zaviroq.com/portfolio
+- Industries served: https://www.zaviroq.com/industries
+- Blog: https://www.zaviroq.com/blog

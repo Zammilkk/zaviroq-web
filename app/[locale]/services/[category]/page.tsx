@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { servicesMasterData, ParentCategoryItem } from '@/data/servicesMasterData';
 import { getLiveServicesCatalogAsync, getLiveServicesCatalog } from '@/lib/servicesCatalog';
 import { categoryEnhancedData } from '@/data/categoryEnhancedData';
+import { keywordHeading, fallbackServiceTitle } from '@/lib/seoHeading';
 import { routing } from '@/i18n/routing';
 import { 
   CategoryPillarsTabs, 
@@ -249,18 +250,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const canonicalUrl = `https://www.zaviroq.com/services/${categoryData.slug}`;
+  // Never ship a page without a title/description, even if the CMS entry is missing them
+  const metaTitle = categoryData.metaTitle || fallbackServiceTitle(categoryData.shortTitle || categoryData.title);
+  const metaDesc = categoryData.metaDesc || categoryData.heroSub;
 
   return {
     title: {
-      absolute: categoryData.metaTitle,
+      absolute: metaTitle,
     },
-    description: categoryData.metaDesc,
+    description: metaDesc,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: categoryData.metaTitle,
-      description: categoryData.metaDesc,
+      title: metaTitle,
+      description: metaDesc,
       url: canonicalUrl,
       siteName: 'Zaviroq',
       locale: 'en_IN',
@@ -276,8 +280,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: categoryData.metaTitle,
-      description: categoryData.metaDesc,
+      title: metaTitle,
+      description: metaDesc,
       images: ['https://www.zaviroq.com/assets/images/service-performance-graphic.png'],
     },
     robots: {
@@ -449,18 +453,19 @@ export default async function CategoryPage({ params }: Props) {
               <span>{(data as any).agencyPill || getCategoryAgencyPill(data.slug)}</span>
             </p>
 
-            <p className={styles.eyebrowPill}>
+            {/* Keyword H1, derived from the page's meta title */}
+            <h1 className={styles.eyebrowPill}>
               <Crosshair size={14} />
-              <span>{data.eyebrow}</span>
-            </p>
+              <span>{keywordHeading(data.metaTitle, data.shortTitle || data.title)}</span>
+            </h1>
           </div>
 
           {/* 2-Column Hero Grid: Left Content + Right 3D Funnel Artwork */}
           <div className={styles.heroGridTwoCol}>
             <div className={styles.heroContentLeft}>
-              <h1 className={styles.heroTitleTwoCol}>
+              <div className={styles.heroTitleTwoCol}>
                 {(data as any).headline ? (data as any).headline : getCategoryHeadline(data.slug, data.tagline)}
-              </h1>
+              </div>
 
               <p className={styles.heroSubTwoCol}>
                 {data.heroSub}

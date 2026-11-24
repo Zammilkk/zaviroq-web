@@ -8,6 +8,12 @@ interface Props {
   params: Promise<{ locale: string; slug: string }>;
 }
 
+// Keep titles inside Google's ~60-char display limit: add the brand only when it fits
+function blogTitle(postTitle: string): string {
+  const withBrand = `${postTitle} | Zaviroq`;
+  return withBrand.length <= 60 ? withBrand : postTitle;
+}
+
 export function generateStaticParams() {
   const params: { locale: string; slug: string }[] = [];
   for (const locale of routing.locales) {
@@ -24,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!post) {
     return {
-      title: 'Article Not Found | Zaviroq Insights',
+      title: 'Article Not Found | Zaviroq',
     };
   }
 
@@ -33,13 +39,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `https://www.zaviroq.com${post.image}`;
 
   return {
-    title: `${post.title} | Zaviroq Insights`,
+    title: `${blogTitle(post.title)}`,
     description: post.excerpt,
     alternates: {
       canonical: `https://www.zaviroq.com/blog/${post.slug}`,
     },
     openGraph: {
-      title: `${post.title} | Zaviroq Insights`,
+      title: `${blogTitle(post.title)}`,
       description: post.excerpt,
       url: `https://www.zaviroq.com/blog/${post.slug}`,
       siteName: 'Zaviroq',
@@ -56,7 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${post.title} | Zaviroq Insights`,
+      title: `${blogTitle(post.title)}`,
       description: post.excerpt,
       images: [imageUrl],
       creator: '@zaviroq',

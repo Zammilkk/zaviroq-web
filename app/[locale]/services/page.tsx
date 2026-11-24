@@ -101,11 +101,11 @@ export default async function ServicesPage({
         <div className={styles.heroContainer}>
           <div className={styles.heroLeft}>
             <RevealOnScroll align="flex-start">
-              <div className={styles.heroEyebrow}>
-                <span className={styles.eyebrowLine}></span> {hero.eyebrow || 'OUR SERVICES'}
-              </div>
-              
-              <h1 className={styles.heroTitle}>
+              <h1 className={styles.heroEyebrow}>
+                <span className={styles.eyebrowLine}></span> Digital Marketing &amp; Web Development Services in Mangalore
+              </h1>
+
+              <div className={styles.heroTitle}>
                 {hero.title ? (
                   hero.title
                 ) : (
@@ -114,7 +114,7 @@ export default async function ServicesPage({
                     That Drive <span className={styles.heroHighlight}>Real Growth.</span>
                   </>
                 )}
-              </h1>
+              </div>
               
               <p className={styles.heroSub}>
                 {hero.description || 'From websites to marketing, we deliver end-to-end digital solutions to help businesses build a stronger online presence, attract the right audience, and achieve measurable growth.'}

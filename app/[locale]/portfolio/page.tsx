@@ -74,13 +74,13 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
               </nav>
               
               {/* Badge: Our Portfolio */}
-              <div className={styles.portfolioBadge}>
+              <h1 className={styles.portfolioBadge}>
                 <Layers size={14} className={styles.badgeIcon} />
-                <span>{hero.badge || 'Our Portfolio'}</span>
-              </div>
+                <span>Our Work: Website, Branding &amp; Marketing Projects</span>
+              </h1>
 
               {/* Main Headline */}
-              <h1 className={styles.heroTitle}>
+              <div className={styles.heroTitle}>
                 {hero.title ? (
                   <>
                     {hero.title}<br />
@@ -93,7 +93,7 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
                     <span className={styles.highlightText}>Drive Real Results</span>
                   </>
                 )}
-              </h1>
+              </div>
 
               {/* Subtitle */}
               <p className={styles.heroSubtitle}>

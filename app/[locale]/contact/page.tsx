@@ -82,14 +82,14 @@ export default function ContactPage() {
             </nav>
 
             <RevealOnScroll>
-              <div className={styles.heroEyebrow}>
-                <span className={styles.eyebrowLine}></span> {contactData.hero?.badge || "STRATEGIC PARTNERSHIP"}
-              </div>
-              
-              <h1 className={styles.heroTopTitle}>
+              <h1 className={styles.heroEyebrow}>
+                <span className={styles.eyebrowLine}></span> Contact Zaviroq: Digital Marketing Agency in Mangalore
+              </h1>
+
+              <div className={styles.heroTopTitle}>
                 {contactData.hero?.title || "Initialize Your"}<br />
                 <span className={styles.heroHighlight}>{contactData.hero?.accentTitle || "Project."}</span>
-              </h1>
+              </div>
               
               <p className={styles.heroTopSub}>
                 {contactData.hero?.subtitle || "Submit your parameters below. Our engineering and marketing directors will map out an aggressive scaling pipeline within 24 hours."}

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { servicesMasterData, SubServiceItem, ParentCategoryItem } from '@/data/servicesMasterData';
 import { getLiveServicesCatalogAsync, getLiveServicesCatalog } from '@/lib/servicesCatalog';
 import { getLivePageData } from '@/lib/pagesData';
+import { keywordHeading, fallbackServiceTitle } from '@/lib/seoHeading';
 import { routing } from '@/i18n/routing';
 import RevealOnScroll from '../../../RevealOnScroll';
 import { CategoryFaqAccordion, CategoryDiagnosticMatrix } from '../CategoryInteractiveWidgets';
@@ -58,18 +59,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!sub) return { title: 'Service Not Found | Zaviroq' };
 
   const canonicalUrl = `https://www.zaviroq.com/services/${parent.slug}/${sub.slug}`;
+  // Never ship a page without a title/description, even if the CMS entry is missing them
+  const metaTitle = sub.metaTitle || fallbackServiceTitle(sub.title);
+  const metaDesc = sub.metaDesc || sub.shortDesc || sub.heroDesc;
 
   return {
     title: {
-      absolute: sub.metaTitle,
+      absolute: metaTitle,
     },
-    description: sub.metaDesc,
+    description: metaDesc,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: sub.metaTitle,
-      description: sub.metaDesc,
+      title: metaTitle,
+      description: metaDesc,
       url: canonicalUrl,
       siteName: 'Zaviroq',
       locale: 'en_IN',
@@ -85,8 +89,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: sub.metaTitle,
-      description: sub.metaDesc,
+      title: metaTitle,
+      description: metaDesc,
       images: ['https://www.zaviroq.com/assets/images/service-performance-graphic.png'],
     },
     robots: {
@@ -726,18 +730,19 @@ export default async function SubServicePage({ params }: Props) {
               <span>{(sub as any).eyebrow || liveSubPage?.hero?.badge || getSubserviceEyebrow(sub.slug, sub.shortDesc)}</span>
             </p>
 
-            <p className={styles.eyebrowPill}>
+            {/* Keyword H1, derived from the page's meta title */}
+            <h1 className={styles.eyebrowPill}>
               <Crosshair size={14} />
-              <span>{(sub as any).eyebrowBadge || `PROFESSIONAL ${sub.title.toUpperCase()}`}</span>
-            </p>
+              <span>{keywordHeading(sub.metaTitle, `${sub.title} Services`)}</span>
+            </h1>
           </div>
 
           {/* 2-Column Hero Grid: Left Content + Right 3D Visual */}
           <div className={styles.heroGridTwoCol}>
             <div className={styles.heroContentLeft}>
-              <h1 className={styles.heroTitleTwoCol}>
+              <div className={styles.heroTitleTwoCol}>
                 {(sub as any).headline ? (sub as any).headline : (liveSubPage?.hero?.title ? `${liveSubPage.hero.title} ${liveSubPage.hero.accentTitle || ''}` : getSubserviceHeadline(sub.slug, sub.title))}
-              </h1>
+              </div>
 
               <p className={styles.heroSubTwoCol}>
                 {liveSubPage?.hero?.description || sub.heroDesc}

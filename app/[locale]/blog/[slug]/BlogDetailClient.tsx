@@ -10,6 +10,7 @@ import {
   Quote, ArrowLeft, Bookmark, List
 } from 'lucide-react';
 import type { BlogPost } from '@/lib/blogData';
+import { getServiceLinksForPost } from '@/lib/blogServiceLinks';
 import styles from './BlogDetail.module.css';
 
 interface BlogDetailClientProps {
@@ -331,6 +332,21 @@ export default function BlogDetailClient({ post, relatedPosts, latestPosts }: Bl
                 </div>
               </div>
             </div>
+
+            {/* RELATED SERVICES: internal links from the article to service pages */}
+            <nav className={styles.relatedServices} aria-label="Related services">
+              <h2 className={styles.relatedServicesTitle}>Related Services</h2>
+              <ul className={styles.relatedServicesList}>
+                {getServiceLinksForPost(post).map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={styles.relatedServicesLink}>
+                      <span>{link.label}</span>
+                      <ArrowUpRight size={15} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
             {/* ABOUT THE AUTHOR BOX */}
             <div className={styles.authorBioCard}>

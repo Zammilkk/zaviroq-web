@@ -1109,3 +1109,67 @@
     justify-content: flex-end;
   }
 }
+
+/* Related services: internal links from articles to service pages */
+.relatedServices {
+  margin-top: 44px;
+  padding: 26px 30px;
+  border-radius: 24px;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .relatedServices {
+  background: rgba(24, 24, 37, 0.6);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.relatedServicesTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.relatedServicesList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.relatedServicesLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  background: rgba(124, 58, 237, 0.06);
+  color: #7c3aed;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.relatedServicesLink:hover {
+  background: rgba(124, 58, 237, 0.12);
+  transform: translateY(-1px);
+}
+
+.relatedServicesLink:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .relatedServicesLink {
+  color: #a78bfa;
+  border-color: rgba(167, 139, 250, 0.35);
+  background: rgba(167, 139, 250, 0.1);
+}
+
+@media (max-width: 600px) {
+  .relatedServices { padding: 20px; }
+}
