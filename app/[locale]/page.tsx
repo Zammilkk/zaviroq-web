@@ -19,8 +19,7 @@ import { getHomepageContent } from '@/lib/getHomepageContent';
 import { defaultHomepageData } from '@/lib/homepageDefaults';
 import { BUSINESS } from '@/lib/businessInfo';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 300; // cached; refreshed every 5 min and on admin save
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getHomepageContent();

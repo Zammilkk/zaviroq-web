@@ -1,3 +1,4 @@
+import { withSiteRevalidation } from '@/lib/revalidateSite';
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import fs from 'fs';
@@ -72,7 +73,7 @@ export async function GET() {
   }
 }
 
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
   try {
     const body: any = await request.json();
     let currentData: any = getPagesData();
@@ -144,3 +145,5 @@ export async function POST(request: Request) {
     }, { status: 500 });
   }
 }
+
+export const POST = withSiteRevalidation(handlePOST);

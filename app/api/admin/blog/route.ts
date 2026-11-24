@@ -1,3 +1,4 @@
+import { withSiteRevalidation } from '@/lib/revalidateSite';
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { 
@@ -37,7 +38,7 @@ export async function GET() {
 }
 
 // POST create new blog post or bulk save
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   try {
     const body = (await req.json()) as any;
 
@@ -85,7 +86,7 @@ export async function POST(req: Request) {
 }
 
 // PUT update existing blog post
-export async function PUT(req: Request) {
+async function handlePUT(req: Request) {
   try {
     const body = (await req.json()) as any;
     if (!body.id && !body.slug) {
@@ -128,7 +129,7 @@ export async function PUT(req: Request) {
 }
 
 // DELETE a blog post
-export async function DELETE(req: Request) {
+async function handleDELETE(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const idOrSlug = searchParams.get('id') || searchParams.get('slug');
@@ -145,3 +146,9 @@ export async function DELETE(req: Request) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
   }
 }
+
+export const POST = withSiteRevalidation(handlePOST);
+
+export const PUT = withSiteRevalidation(handlePUT);
+
+export const DELETE = withSiteRevalidation(handleDELETE);

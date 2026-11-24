@@ -40,8 +40,7 @@ import {
   Megaphone
 } from 'lucide-react';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 300; // cached; refreshed every 5 min and on admin save
 export const dynamicParams = true;
 
 type Props = {

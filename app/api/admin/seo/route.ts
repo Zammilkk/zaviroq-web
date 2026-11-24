@@ -1,3 +1,4 @@
+import { withSiteRevalidation } from '@/lib/revalidateSite';
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
@@ -35,7 +36,7 @@ export async function GET() {
   }
 }
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   try {
     const body: any = await req.json();
     let currentData: any = {};
@@ -106,3 +107,5 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: false, status: 'error', message: error?.message || 'Failed to update SEO data' }, { status: 500 });
   }
 }
+
+export const POST = withSiteRevalidation(handlePOST);

@@ -8,8 +8,7 @@ import {
 } from 'lucide-react';
 import { getLivePageData } from '@/lib/pagesData';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 300; // cached; refreshed every 5 min and on admin save
 
 export const metadata: Metadata = {
   title: 'Privacy & Data Governance Policy | Zaviroq',

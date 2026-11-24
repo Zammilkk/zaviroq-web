@@ -7,8 +7,7 @@ import PremiumAbout from '../../components/PremiumAbout';
 import { getLivePageData } from '@/lib/pagesData';
 import type { Metadata } from 'next';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 300; // cached; refreshed every 5 min and on admin save
 
 export async function generateMetadata(): Promise<Metadata> {
   const aboutData = await getLivePageData<any>('about', {});

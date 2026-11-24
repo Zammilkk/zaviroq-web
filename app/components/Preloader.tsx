@@ -8,20 +8,11 @@ export default function Preloader() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Determine when the page is fully loaded
-    const handleLoad = () => {
-      // Small timeout to ensure the animation is visible briefly even on fast loads
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 1200); 
-    };
-
-    if (document.readyState === 'complete') {
-      handleLoad();
-    } else {
-      window.addEventListener('load', handleLoad);
-      return () => window.removeEventListener('load', handleLoad);
-    }
+    // Hide shortly after the page becomes interactive. Waiting for the window
+    // `load` event (every image and video) kept the page covered for seconds,
+    // which hurt real-user speed metrics (LCP) and bounce rate.
+    const timer = setTimeout(() => setIsLoading(false), 300);
+    return () => clearTimeout(timer);
   }, []);
 
   return (

@@ -1,9 +1,19 @@
-import { createClient } from '@/utils/supabase/server';
+import { createClient } from '@supabase/supabase-js';
 import { defaultHomepageData, HomepageFullData } from './homepageDefaults';
+
+// Public, read-only content: use a cookie-less anon client so the homepage
+// can be statically cached (reading cookies would force a render per request).
+function getPublicSupabase() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return null;
+  return createClient(url, key, { auth: { persistSession: false } });
+}
 
 export async function getHomepageContent(): Promise<HomepageFullData> {
   try {
-    const supabase = await createClient();
+    const supabase = getPublicSupabase();
+    if (!supabase) return defaultHomepageData;
     const { data, error } = await supabase
       .from('homepage_content')
       .select('key, data');

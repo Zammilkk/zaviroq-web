@@ -1,3 +1,4 @@
+import { withSiteRevalidation } from '@/lib/revalidateSite';
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { 
@@ -92,7 +93,7 @@ export async function GET() {
 }
 
 // POST create or update a master category or subservice
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
   try {
     const body: any = await request.json();
     const { type, categoryKey, service } = body;
@@ -195,7 +196,7 @@ export async function POST(request: Request) {
 }
 
 // DELETE a subservice or category
-export async function DELETE(request: Request) {
+async function handleDELETE(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const type = searchParams.get('type');
@@ -231,3 +232,7 @@ export async function DELETE(request: Request) {
     }, { status: 500 });
   }
 }
+
+export const POST = withSiteRevalidation(handlePOST);
+
+export const DELETE = withSiteRevalidation(handleDELETE);
