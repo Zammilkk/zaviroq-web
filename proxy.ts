@@ -2,10 +2,24 @@ import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 import { NextRequest, NextResponse } from 'next/server';
 import { OLD_TO_NEW } from './data/redirects';
+import { ADMIN_COOKIE, isPublicAdminApi, verifySessionToken } from './lib/adminAuth';
 
 const intlMiddleware = createMiddleware(routing);
 
-export default function proxy(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
+  // 0. Admin API gate: every /api/admin call needs a valid signed session cookie,
+  //    except login/logout/session and the two calls the public contact page makes.
+  if (request.nextUrl.pathname.startsWith('/api/admin')) {
+    if (isPublicAdminApi(request.method, request.nextUrl.pathname)) {
+      return NextResponse.next();
+    }
+    const ok = await verifySessionToken(request.cookies.get(ADMIN_COOKIE)?.value);
+    if (!ok) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
+    return NextResponse.next();
+  }
+
   const host = request.headers.get('host') || '';
   const proto = request.headers.get('x-forwarded-proto');
   const pathname = request.nextUrl.pathname;
@@ -45,5 +59,5 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)']
+  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)', '/api/admin/:path*']
 };

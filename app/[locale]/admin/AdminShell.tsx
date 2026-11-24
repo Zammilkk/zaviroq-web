@@ -36,15 +36,23 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     }
   }, [pathname]);
 
+  // Ask the server whether the HttpOnly session cookie is valid. The browser
+  // cannot read or forge that cookie; every admin API checks it too.
+  const [checkingSession, setCheckingSession] = useState(true);
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const isAuth = sessionStorage.getItem('zaviroq_admin') === 'true';
-      const storedUser = sessionStorage.getItem('zaviroq_admin_user');
-      if (isAuth) {
-        setIsAuthenticated(true);
-        if (storedUser) setAdminUser(storedUser);
-      }
-    }
+    let cancelled = false;
+    fetch('/api/admin/session', { cache: 'no-store' })
+      .then((r) => r.json() as Promise<{ authenticated?: boolean; configured?: boolean }>)
+      .then((s) => {
+        if (cancelled) return;
+        setIsAuthenticated(!!s.authenticated);
+        if (s.configured === false) {
+          setErrorMsg('Admin login is not configured on the server yet. Add ADMIN_USERNAME, ADMIN_PASSWORD and ADMIN_SESSION_SECRET in Vercel.');
+        }
+      })
+      .catch(() => {})
+      .finally(() => !cancelled && setCheckingSession(false));
+    return () => { cancelled = true; };
   }, []);
 
   // Close profile dropdown on outside click
@@ -58,34 +66,48 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleLogin = (e: React.FormEvent) => {
+  // Credentials are checked on the server against environment variables;
+  // nothing secret is stored in this file or in the browser.
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    setTimeout(() => {
-      const cleanUser = username.trim().toLowerCase();
-      // Required credentials: username "zaviroq", password "Zaviroq@2026</>"
-      if (cleanUser === 'zaviroq' && password === 'Zaviroq@2026</>') {
-        sessionStorage.setItem('zaviroq_admin', 'true');
-        sessionStorage.setItem('zaviroq_admin_user', 'Admin');
+    setErrorMsg('');
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean; error?: string };
+      if (res.ok && data.success) {
         setAdminUser('Admin');
         setIsAuthenticated(true);
-        setErrorMsg('');
+        setPassword('');
       } else {
-        setErrorMsg('Authentication failed: Invalid administrator credentials.');
+        setErrorMsg(data.error || 'Invalid username or password.');
       }
+    } catch {
+      setErrorMsg('Could not reach the server. Check your connection and try again.');
+    } finally {
       setIsSubmitting(false);
-    }, 300);
+    }
   };
 
-  const handleLogout = () => {
-    sessionStorage.removeItem('zaviroq_admin');
-    sessionStorage.removeItem('zaviroq_admin_user');
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/admin/logout', { method: 'POST' });
+    } catch {
+      // Even if the request fails, the cookie expires on its own after 12 hours
+    }
     setIsAuthenticated(false);
     setUsername('');
     setPassword('');
     setProfileDropdownOpen(false);
   };
+
+  if (checkingSession) {
+    return <div className={styles.authScreen} aria-busy="true" />;
+  }
 
   if (!isAuthenticated) {
     return (
