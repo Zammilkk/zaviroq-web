@@ -15,7 +15,6 @@ import Hero3DWrapper from '../components/Hero3DWrapper';
 import ApproachSection from '../components/ApproachSection';
 import ServicesSection from '../components/ServicesSection';
 import WhyChooseSection from '../components/WhyChooseSection';
-import LazyServiceVisualsRow from '../components/LazyServiceVisualsRow';
 import { getHomepageContent } from '@/lib/getHomepageContent';
 import { defaultHomepageData } from '@/lib/homepageDefaults';
 
@@ -144,11 +143,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* 🏠 NEW INTERACTIVE HERO SECTION */}
       <InteractiveHero content={homepageData.hero} />
-
-      {/* 🎨 ANIMATED SERVICE VISUALS ROW (Lazy-loaded below the fold) */}
-      <RevealOnScroll>
-        <LazyServiceVisualsRow />
-      </RevealOnScroll>
 
       {/* 🚀 CLIENTS: 3D CAROUSEL */}
       <ClientCarousel content={homepageData.clients_section} />

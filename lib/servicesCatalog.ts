@@ -23,9 +23,9 @@ function enrichCatalogWithDefaults(catalog: ParentCategoryItem[]): ParentCategor
             name: p.name || defaultPillar.name || `Pillar ${pIdx + 1}`,
             summary: p.summary || p.desc || defaultPillar.summary || '',
             specs: (p.specs && p.specs.length > 0) ? p.specs : (defaultPillar.specs || []),
-            metric: p.metric || defaultPillar.metric || '4.2x',
-            metricLabel: p.metricLabel || defaultPillar.metricLabel || 'Average Client ROAS',
-            gainBadge: p.gainBadge || defaultPillar.gainBadge || (pIdx === 0 ? '↑ +320% Conversion Gain' : pIdx === 1 ? '↑ +280% Authority Score' : pIdx === 2 ? '↑ +195% Pipeline Velocity' : '100% Attribution Accuracy'),
+            metric: p.metric || defaultPillar.metric || 'ROI+',
+            metricLabel: p.metricLabel || defaultPillar.metricLabel || 'Performance ROAS',
+            gainBadge: p.gainBadge || defaultPillar.gainBadge || (pIdx === 0 ? 'Conversion Growth' : pIdx === 1 ? 'Authority Optimization' : pIdx === 2 ? 'Pipeline Velocity' : 'Attribution Accuracy'),
             image: p.image || defaultPillar.image || '/assets/images/digital-marketing-pillar-3d.png'
           };
         })
@@ -33,9 +33,9 @@ function enrichCatalogWithDefaults(catalog: ParentCategoryItem[]): ParentCategor
           ...p,
           summary: p.summary || '',
           specs: p.specs || [],
-          metric: p.metric || '4.2x',
-          metricLabel: p.metricLabel || 'Average Client ROAS',
-          gainBadge: pIdx === 0 ? '↑ +320% Conversion Gain' : pIdx === 1 ? '↑ +280% Authority Score' : pIdx === 2 ? '↑ +195% Pipeline Velocity' : '100% Attribution Accuracy',
+          metric: p.metric || 'ROI+',
+          metricLabel: p.metricLabel || 'Performance ROAS',
+          gainBadge: pIdx === 0 ? 'Conversion Growth' : pIdx === 1 ? 'Authority Optimization' : pIdx === 2 ? 'Pipeline Velocity' : 'Attribution Accuracy',
           image: p.image || '/assets/images/digital-marketing-pillar-3d.png'
         }));
 

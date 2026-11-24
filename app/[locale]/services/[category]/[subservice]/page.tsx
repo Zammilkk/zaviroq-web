@@ -64,7 +64,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       absolute: sub.metaTitle,
     },
     description: sub.metaDesc,
-    keywords: sub.keywords,
     alternates: {
       canonical: canonicalUrl,
     },
@@ -91,7 +90,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: ['https://www.zaviroq.com/assets/images/service-performance-graphic.png'],
     },
     robots: {
-      index: true,
+      index: !sub.noIndex,
       follow: true,
       'max-snippet': -1,
       'max-image-preview': 'large',
@@ -169,9 +168,9 @@ function getSubserviceHeadline(slug: string, title: string) {
     case 'local-seo':
       return (
         <>
-          Dominate Local Search &amp; Capture High-Intent Buyers with{' '}
+          Local SEO Services &amp; Google Maps Ranking in Mangalore{' '}
           <span className={styles.heroHighlightGradient}>
-            Google Maps 3-Pack Rankings.
+            That Drive Inbound Calls.
           </span>
         </>
       );
@@ -364,9 +363,9 @@ function getSubserviceHeroGraphic(parentSlug: string) {
 function getSubserviceFloatingMetric(parentSlug: string) {
   switch (parentSlug) {
     case 'digital-marketing': return { val: '+280%', label: 'Topical Authority Lift' };
-    case 'seo': return { val: '#1', label: 'Google Maps 3-Pack' };
-    case 'paid-advertising': return { val: '4.8x', label: 'Average Client ROAS' };
-    case 'social-media-marketing': return { val: '+320%', label: 'Inbound Inquiry Lift' };
+    case 'seo': return { val: 'Top 3', label: 'Google Maps 3-Pack' };
+    case 'paid-advertising': return { val: 'ROI+', label: 'Performance ROAS' };
+    case 'social-media-marketing': return { val: 'Growth', label: 'Inbound Inquiry Lift' };
     case 'website-design': return { val: '+38%', label: 'Conversion Rate Lift' };
     case 'website-development': return { val: '< 0.8s', label: 'Mobile Page Speed' };
     case 'ecommerce-development': return { val: '+240%', label: 'Checkout Velocity' };
@@ -387,24 +386,24 @@ function getSubserviceStats(parentSlug: string) {
     case 'social-media-marketing':
     case 'email-marketing':
       return [
-        { number: '4.6x', label: 'Average ROAS', desc: 'Achieved across high-intent search and conversion campaigns.' },
+        { number: 'High-ROI', label: 'Targeted ROAS', desc: 'Achieved across high-intent search and conversion campaigns.' },
         { number: '+280%', label: 'Qualified Pipeline', desc: 'Inbound buyer inquiry growth achieved within 60 days.' },
         { number: '-38%', label: 'CPA Reduction', desc: 'Cost-per-acquisition decrease through negative keyword sculpting.' },
         { number: '99.4%', label: 'Attribution Accuracy', desc: 'Server-side conversion API tracking for transparent ROI.' }
       ];
     case 'seo':
       return [
-        { number: '#1', label: 'Google Maps 3-Pack', desc: 'Top-tier local 3-pack visibility for commercial buyer searches in Mangalore.' },
-        { number: '+340%', label: 'Organic Search Lift', desc: 'Average organic impression and click growth within 90 days.' },
-        { number: '98/100', label: 'Core Web Vitals', desc: 'Sub-second mobile loading speeds engineered for Google indexing.' },
-        { number: '92%', label: 'Page 1 Retention', desc: 'Topical cluster ranking retention across Google core algorithm updates.' }
+        { number: 'Top 3', label: 'Google Maps 3-Pack', desc: 'Top-tier local 3-pack visibility for commercial buyer searches in Mangalore.' },
+        { number: 'Significant', label: 'Organic Search Lift', desc: 'Average organic impression and click growth within 90 days.' },
+        { number: '< 1.2s', label: 'LCP Page Speed', desc: 'Sub-second mobile loading speeds engineered for Google indexing.' },
+        { number: 'High', label: 'Rankings Stability', desc: 'Topical cluster ranking retention across Google core algorithm updates.' }
       ];
     case 'website-design':
     case 'website-development':
     case 'ecommerce-development':
       return [
         { number: '< 0.8s', label: 'Average Page Load', desc: 'Sub-second mobile LCP speed engineered with Next.js & React.' },
-        { number: '+320%', label: 'Conversion Velocity', desc: 'Lift in checkout and enquiry completions from responsive UI/UX.' },
+        { number: 'Elevated', label: 'Conversion Velocity', desc: 'Lift in checkout and enquiry completions from responsive UI/UX.' },
         { number: '100%', label: 'Clean Architecture', desc: 'Zero template bloat, accessible semantic HTML, and enterprise code.' },
         { number: '99.9%', label: 'Uptime SLA', desc: 'High-availability cloud infrastructure with automated monitoring.' }
       ];
@@ -474,10 +473,10 @@ function getDetailedDeliverableSpecs(deliverableTitle: string, index: number): s
   }
   
   return [
-    `Enterprise specification and scoping aligned to ${deliverableTitle}.`,
-    'Rigorous multi-device quality control and compliance verification.',
-    'Transparent milestone reviews with direct access to senior practitioners.',
-    'Continuous post-deployment optimization to ensure sustained performance.'
+    `Detailed technical implementation and delivery for ${deliverableTitle}.`,
+    'Multi-device responsive testing and cross-browser quality assurance.',
+    'Transparent milestone updates with direct access to senior practitioners.',
+    'Systematic post-launch monitoring to maintain stable business performance.'
   ];
 }
 
@@ -494,7 +493,7 @@ function getDiagnosticComparisonRows(parentSlug: string) {
         {
           area: 'Technical Architecture & Speed',
           typical: 'Slow WordPress themes overloaded with 30+ plugins causing 4+ second load times and Core Web Vitals failures.',
-          zaviroq: 'Modern, sub-second Next.js architecture with 95+ PageSpeed scores, zero layout shift, and clean code.'
+          zaviroq: 'Modern, sub-second Next.js architecture with optimized PageSpeed, zero layout shift, and clean code.'
         },
         {
           area: 'Link Building & Authority',
@@ -653,7 +652,7 @@ export default async function SubServicePage({ params }: Props) {
     : sub.deliverables.map((item, idx) => ({
         title: item,
         phase: `Phase ${String(idx + 1).padStart(2, '0')} • Production`,
-        desc: `Engineered according to rigorous industry benchmarks, conversion funnels, and enterprise quality assurance standards.`,
+        desc: `Specialized production delivery for ${item}, executed with strict quality benchmarks and commercial conversion alignment.`,
         specs: (sub as any).specs && (sub as any).specs.length > 0 ? (sub as any).specs : getDetailedDeliverableSpecs(item, idx),
       }));
 
@@ -722,15 +721,15 @@ export default async function SubServicePage({ params }: Props) {
 
           {/* Top Eyebrow Pills Row - Left-Aligned & Single-Row Scroll on Mobile */}
           <div className={styles.heroEyebrowRow}>
-            <div className={styles.eyebrowPill}>
+            <p className={styles.eyebrowPill}>
               <Sparkles size={14} />
               <span>{(sub as any).eyebrow || liveSubPage?.hero?.badge || getSubserviceEyebrow(sub.slug, sub.shortDesc)}</span>
-            </div>
+            </p>
 
-            <div className={styles.eyebrowPill}>
+            <p className={styles.eyebrowPill}>
               <Crosshair size={14} />
-              <span>{(sub as any).eyebrowBadge || `#1 RATED ${sub.title.toUpperCase()} IN MANGALORE & KARNATAKA`}</span>
-            </div>
+              <span>{(sub as any).eyebrowBadge || `PROFESSIONAL ${sub.title.toUpperCase()}`}</span>
+            </p>
           </div>
 
           {/* 2-Column Hero Grid: Left Content + Right 3D Visual */}
@@ -854,27 +853,29 @@ export default async function SubServicePage({ params }: Props) {
       </RevealOnScroll>
 
       {/* ── MARKET COMPARISON MATRIX ── */}
-      <RevealOnScroll delay={80} yOffset={30}>
-        <section className={styles.sectionHeader}>
-          <div className={styles.productionEyebrowPill}>
-            <Scale size={14} />
-            <span>MARKET COMPARISON</span>
-          </div>
-          <h2 className={styles.sectionTitle}>
-            Why Generic Agencies &amp; Freelancers{' '}
-            <span className={styles.heroHighlightGradient}>
-              Fail vs. Zaviroq
-            </span>
-          </h2>
-          <p className={styles.sectionSubtitle}>
-            A clear comparison between low-cost shortcuts and our commercial, performance-driven engineering model.
-          </p>
-        </section>
+      {!(parent.slug === 'seo' && sub.slug === 'local-seo') && (
+        <RevealOnScroll delay={80} yOffset={30}>
+          <section className={styles.sectionHeader}>
+            <div className={styles.productionEyebrowPill}>
+              <Scale size={14} />
+              <span>MARKET COMPARISON</span>
+            </div>
+            <h2 className={styles.sectionTitle}>
+              Why Generic Agencies &amp; Freelancers{' '}
+              <span className={styles.heroHighlightGradient}>
+                Fail vs. Zaviroq
+              </span>
+            </h2>
+            <p className={styles.sectionSubtitle}>
+              A clear comparison between low-cost shortcuts and our commercial, performance-driven engineering model.
+            </p>
+          </section>
 
-        <div className={styles.matrixWrapper}>
-          <CategoryDiagnosticMatrix rows={finalComparisonRows} />
-        </div>
-      </RevealOnScroll>
+          <div className={styles.matrixWrapper}>
+            <CategoryDiagnosticMatrix rows={finalComparisonRows} />
+          </div>
+        </RevealOnScroll>
+      )}
 
       {/* ── FREQUENTLY ASKED QUESTIONS (2-Column with 3D Speech Bubble) ── */}
       <RevealOnScroll delay={80} yOffset={30}>

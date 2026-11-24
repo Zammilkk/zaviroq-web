@@ -247,7 +247,7 @@ export default function AdminDashboard() {
           </div>
           <h4 className={styles.saasStatLabel}>Master Services</h4>
           <div className={styles.saasStatValueRow}>
-            <span className={styles.saasStatValue}>7</span>
+            <span className={styles.saasStatValue}>12</span>
           </div>
           <svg className={styles.saasStatWaveSvg} viewBox="0 0 120 60" fill="none">
             <path d="M0 40 C35 25, 65 50, 95 35 C108 28, 115 38, 120 32 L120 60 L0 60 Z" fill="rgba(2, 132, 199, 0.08)" />

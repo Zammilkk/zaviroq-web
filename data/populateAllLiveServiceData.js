@@ -105,9 +105,9 @@ function getSubserviceEyebrow(slug, shortDesc) {
 function getSubserviceFloatingMetric(parentSlug) {
   switch (parentSlug) {
     case 'digital-marketing': return { val: '+280%', label: 'Topical Authority Lift' };
-    case 'seo': return { val: '#1', label: 'Google Maps 3-Pack' };
-    case 'paid-advertising': return { val: '4.8x', label: 'Average Client ROAS' };
-    case 'social-media-marketing': return { val: '+320%', label: 'Inbound Inquiry Lift' };
+    case 'seo': return { val: 'Top 3', label: 'Google Maps 3-Pack' };
+    case 'paid-advertising': return { val: 'ROI+', label: 'Performance ROAS' };
+    case 'social-media-marketing': return { val: 'Growth', label: 'Inbound Inquiry Lift' };
     case 'website-design': return { val: '+38%', label: 'Conversion Rate Lift' };
     case 'website-development': return { val: '< 0.8s', label: 'Mobile Page Speed' };
     case 'ecommerce-development': return { val: '+240%', label: 'Checkout Velocity' };
@@ -127,24 +127,24 @@ function getSubserviceStats(parentSlug) {
     case 'social-media-marketing':
     case 'email-marketing':
       return [
-        { number: '4.6x', label: 'Average ROAS', desc: 'Achieved across high-intent search and conversion campaigns.' },
+        { number: 'High-ROI', label: 'Targeted ROAS', desc: 'Achieved across high-intent search and conversion campaigns.' },
         { number: '+280%', label: 'Qualified Pipeline', desc: 'Inbound buyer inquiry growth achieved within 60 days.' },
         { number: '-38%', label: 'CPA Reduction', desc: 'Cost-per-acquisition decrease through negative keyword sculpting.' },
         { number: '99.4%', label: 'Attribution Accuracy', desc: 'Server-side conversion API tracking for transparent ROI.' }
       ];
     case 'seo':
       return [
-        { number: '#1', label: 'Google Maps 3-Pack', desc: 'Top-tier local 3-pack visibility for commercial buyer searches in Mangalore.' },
-        { number: '+340%', label: 'Organic Search Lift', desc: 'Average organic impression and click growth within 90 days.' },
-        { number: '98/100', label: 'Core Web Vitals', desc: 'Sub-second mobile loading speeds engineered for Google indexing.' },
-        { number: '92%', label: 'Page 1 Retention', desc: 'Topical cluster ranking retention across Google core algorithm updates.' }
+        { number: 'Top 3', label: 'Google Maps 3-Pack', desc: 'Top-tier local 3-pack visibility for commercial buyer searches in Mangalore.' },
+        { number: 'Significant', label: 'Organic Search Lift', desc: 'Average organic impression and click growth within 90 days.' },
+        { number: '< 1.2s', label: 'LCP Page Speed', desc: 'Sub-second mobile loading speeds engineered for Google indexing.' },
+        { number: 'High', label: 'Rankings Stability', desc: 'Topical cluster ranking retention across Google core algorithm updates.' }
       ];
     case 'website-design':
     case 'website-development':
     case 'ecommerce-development':
       return [
         { number: '< 0.8s', label: 'Average Page Load', desc: 'Sub-second mobile LCP speed engineered with Next.js & React.' },
-        { number: '+320%', label: 'Conversion Velocity', desc: 'Lift in checkout and enquiry completions from responsive UI/UX.' },
+        { number: 'Elevated', label: 'Conversion Velocity', desc: 'Lift in checkout and enquiry completions from responsive UI/UX.' },
         { number: '100%', label: 'Clean Architecture', desc: 'Zero template bloat, accessible semantic HTML, and enterprise code.' },
         { number: '99.9%', label: 'Uptime SLA', desc: 'High-availability cloud infrastructure with automated monitoring.' }
       ];
@@ -211,10 +211,10 @@ function getDetailedDeliverableSpecs(deliverableTitle) {
     ];
   }
   return [
-    `Enterprise specification and scoping aligned to ${deliverableTitle}.`,
-    'Rigorous multi-device quality control and compliance verification.',
-    'Transparent milestone reviews with direct access to senior practitioners.',
-    'Continuous post-deployment optimization to ensure sustained performance.'
+    `Detailed technical implementation and delivery for ${deliverableTitle}.`,
+    'Multi-device responsive testing and cross-browser quality assurance.',
+    'Transparent milestone updates with direct access to senior practitioners.',
+    'Systematic post-launch monitoring to maintain stable business performance.'
   ];
 }
 
@@ -260,7 +260,7 @@ catalog.forEach(cat => {
       ],
       metric: '100%',
       metricLabel: 'Custom Research-Backed',
-      gainBadge: '↑ +320% Conversion Gain',
+      gainBadge: 'Conversion Growth',
       image: '/assets/images/digital-marketing-pillar-3d.png'
     },
     {
@@ -274,8 +274,8 @@ catalog.forEach(cat => {
         'Zero layout shift and accessible touch target compliance.',
         'Real-time lead alerts routing hot inquiries directly to WhatsApp and CRM.'
       ],
-      metric: '4.8x',
-      metricLabel: 'Average Client ROAS',
+      metric: 'High-ROI',
+      metricLabel: 'Performance ROAS',
       gainBadge: '↑ +280% Authority Score',
       image: '/assets/images/digital-marketing-pillar-3d.png'
     },
@@ -324,7 +324,7 @@ catalog.forEach(cat => {
     sub.iconImage = sub.iconImage || `/assets/images/module-icon-${(subIdx % 5) + 1}.png`;
     sub.image = sub.image || getSubserviceHeroGraphic(cat.slug);
     sub.eyebrow = sub.eyebrow || getSubserviceEyebrow(sub.slug, sub.shortDesc);
-    sub.eyebrowBadge = sub.eyebrowBadge || `#1 RATED ${sub.title.toUpperCase()} IN MANGALORE & KARNATAKA`;
+    sub.eyebrowBadge = sub.eyebrowBadge || `PROFESSIONAL ${sub.title.toUpperCase()} IN MANGALORE & KARNATAKA`;
     sub.headline = sub.headline || sub.title;
     sub.floatingMetric = sub.floatingMetric || getSubserviceFloatingMetric(cat.slug);
     sub.stats = (sub.stats && sub.stats.length > 0) ? sub.stats : getSubserviceStats(cat.slug);
@@ -333,7 +333,7 @@ catalog.forEach(cat => {
     sub.deliverableCards = (sub.deliverableCards && sub.deliverableCards.length > 0) ? sub.deliverableCards : (sub.deliverables || []).map((item, idx) => ({
       title: item,
       phase: `Phase ${String(idx + 1).padStart(2, '0')} • Production`,
-      desc: `Engineered according to rigorous industry benchmarks, conversion funnels, and enterprise quality assurance standards.`,
+      desc: `Specialized production delivery for ${item}, executed with strict quality benchmarks and commercial conversion alignment.`,
       specs: getDetailedDeliverableSpecs(item)
     }));
 

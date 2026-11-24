@@ -214,9 +214,9 @@
             "label": "CPA Per Application"
           },
           {
-            "val": "92%",
+            "val": "High",
             "icon": "Target",
-            "label": "Enrollment Conversion"
+            "label": "Enrollment Rate"
           }
         ],
         "spotlightTitle": "Education & Academic",
@@ -601,36 +601,15 @@
       "accentTitle": "Drive Real Results",
       "heroDevicesImg": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/6b9202d2-0f45-44c6-8908-60a7e2ebdc28-1--1794208674081.png"
     },
-    "stats": [
-      {
-        "sub": "From startups to established brands, we've done it all.",
-        "label": "Successful Projects",
-        "value": "50+"
-      },
-      {
-        "sub": "Diverse industries. One digital partner.",
-        "label": "Industries Served",
-        "value": "12+"
-      },
-      {
-        "sub": "Turning clicks into customers.",
-        "label": "Avg. Client ROAS",
-        "value": "4.8x"
-      },
-      {
-        "sub": "Long-term partnerships that matter.",
-        "label": "Client Satisfaction",
-        "value": "98%"
-      }
-    ],
+    "stats": [],
     "projects": [
       {
         "id": "project-01",
         "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_1-1794208831096.png",
         "num": "Project 01",
         "desc": "A modern real estate website with smooth UI/UX and engaging visuals.",
-        "title": "Modern Living Redefined",
-        "metric": "+320% Leads",
+        "title": "Real Estate Website",
+        "metric": "Commercial Property Inquiries",
         "category": "web"
       },
       {
@@ -638,8 +617,8 @@
         "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_2-1794208841673.png",
         "num": "Project 02",
         "desc": "A travel platform designed for seamless booking and better user experience.",
-        "title": "Explore the World Travel Platform",
-        "metric": "0.36s LCP",
+        "title": "Travel & Booking Platform",
+        "metric": "Direct Booking Workflow",
         "category": "web"
       },
       {
@@ -647,8 +626,8 @@
         "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_3-1794208848546.png",
         "num": "Project 03",
         "desc": "A technology company website with modern design and clear messaging.",
-        "title": "Smarter Solutions for a Better Tomorrow",
-        "metric": "+180% Dwell Time",
+        "title": "Enterprise Technology & Cloud Website",
+        "metric": "Enterprise Solutions Showcase",
         "category": "web"
       },
       {
@@ -656,8 +635,8 @@
         "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image4-1794208854973.png",
         "num": "Project 04",
         "desc": "A hotel booking website with elegant design and easy reservations.",
-        "title": "Luxury Stays Unforgettable",
-        "metric": "+42% Direct Bookings",
+        "title": "Hospitality & Resort Booking Website",
+        "metric": "Direct Room Reservation",
         "category": "uiux"
       },
       {
@@ -665,8 +644,8 @@
         "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_5-1794208861398.png",
         "num": "Project 05",
         "desc": "An e-commerce store with smooth shopping experience and modern layout.",
-        "title": "Your Style Our Passion",
-        "metric": "4.8x ROAS",
+        "title": "Cosmetics & Skincare E-Commerce Store",
+        "metric": "Catalog & Mobile Checkout",
         "category": "web"
       },
       {
@@ -674,8 +653,8 @@
         "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_6-1794208866871.png",
         "num": "Project 06",
         "desc": "A corporate website with professional design and strong brand identity.",
-        "title": "Innovation Builds Tomorrow",
-        "metric": "Brand Identity",
+        "title": "Corporate Architecture & Investment Website",
+        "metric": "Corporate Brand Positioning",
         "category": "branding"
       },
       {
@@ -683,8 +662,8 @@
         "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image7-1794208872737.png",
         "num": "Project 07",
         "desc": "A healthcare website with trust-focused design and easy access to services.",
-        "title": "Better Care Healthier Tomorrow",
-        "metric": "#1 Google Rank",
+        "title": "Healthcare & Hospital Website",
+        "metric": "Patient Appointment Booking",
         "category": "web"
       },
       {
@@ -692,8 +671,8 @@
         "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_8-1794208877993.png",
         "num": "Project 08",
         "desc": "An education platform with clean design and simple navigation.",
-        "title": "Learn Today Lead Tomorrow",
-        "metric": "10,000+ Enrollees",
+        "title": "Education & Career Academy Platform",
+        "metric": "Student Enrollment Workflow",
         "category": "marketing"
       },
       {
@@ -701,8 +680,8 @@
         "img": "https://xsoycjalskziznvzpddh.supabase.co/storage/v1/object/public/site-assets/uploads/image_9-1794208883446.png",
         "num": "Project 09",
         "desc": "An industrial website with strong visuals and clear service information.",
-        "title": "Powering Industrial Growth",
-        "metric": "+ Supply RFQs",
+        "title": "Industrial Manufacturing & Supply Website",
+        "metric": "B2B Equipment Specification",
         "category": "video"
       }
     ]
@@ -743,24 +722,7 @@
       "ctaPrimaryText": "Work With Us",
       "ctaSecondaryText": "Explore Services"
     },
-    "stats": [
-      {
-        "label": "Projects Delivered",
-        "value": "360+"
-      },
-      {
-        "label": "Happy Clients",
-        "value": "50+"
-      },
-      {
-        "label": "Average Growth",
-        "value": "3x"
-      },
-      {
-        "label": "Results Focused",
-        "value": "100%"
-      }
-    ],
+    "stats": [],
     "values": {
       "badge": "Execution Standards",
       "items": [
@@ -777,7 +739,7 @@
           "title": "Radical Transparency"
         },
         {
-          "desc": "We optimize every deployment for 100/100 Google Core Web Vitals performance.",
+          "desc": "We optimize every deployment for passing Google Core Web Vitals with sub-second performance.",
           "title": "Sub-Second Speeds"
         }
       ],

@@ -1,92 +1,51 @@
 import type { MetadataRoute } from 'next';
 import { servicesMasterData } from '@/data/servicesMasterData';
+import locationsConfigs from '@/data/locationsConfigs.json';
+import { allBlogPosts } from '@/lib/blogData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.zaviroq.com';
-  const lastModified = new Date('2026-11-06T00:00:00.000Z');
 
   // Core Pages
-  const coreRoutes: Array<{ path: string; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; priority: number }> = [
-    { path: '', changeFrequency: 'daily', priority: 1.0 },
-    { path: '/services', changeFrequency: 'weekly', priority: 0.9 },
-    { path: '/about', changeFrequency: 'monthly', priority: 0.8 },
-    { path: '/contact', changeFrequency: 'monthly', priority: 0.9 },
-    { path: '/portfolio', changeFrequency: 'weekly', priority: 0.8 },
-    { path: '/blog', changeFrequency: 'weekly', priority: 0.7 },
-    { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },
-    { path: '/terms', changeFrequency: 'yearly', priority: 0.3 },
+  const coreRoutes = [
+    '',
+    '/services',
+    '/about',
+    '/contact',
+    '/portfolio',
+    '/industries',
+    '/privacy',
+    '/terms',
+    '/blog',
   ];
 
-  // All 12 Parent Service Categories
-  const parentServiceRoutes = servicesMasterData.map((c) => ({
-    path: `/services/${c.slug}`,
-    changeFrequency: 'weekly' as const,
-    priority: 0.9,
-  }));
+  // Blog Posts
+  const blogRoutes = allBlogPosts.map((post) => `/blog/${post.slug}`);
 
-  // All 64 Sub-services across all categories
+  // 12 Parent Service Categories
+  const parentServiceRoutes = servicesMasterData.map((c) => `/services/${c.slug}`);
+
+  // Sub-services across all categories (excluding noindexed templates)
   const subServiceRoutes = servicesMasterData.flatMap((c) =>
-    c.subservices.map((s) => `/services/${c.slug}/${s.slug}`)
+    c.subservices
+      .filter((s) => !s.noIndex)
+      .map((s) => `/services/${c.slug}/${s.slug}`)
   );
 
-  // Industry Vertical Overview Page
-  const industryRoutes = [
-    '/industries',
+  // Programmatic Location Pages
+  const locationRoutes = (locationsConfigs as Array<{ slug: string }>).map(
+    (loc) => `/location/${loc.slug}`
+  );
+
+  const allRoutes = [
+    ...coreRoutes,
+    ...blogRoutes,
+    ...parentServiceRoutes,
+    ...subServiceRoutes,
+    ...locationRoutes,
   ];
 
-  const sitemapEntries: MetadataRoute.Sitemap = [];
-
-  // Add Core Pages
-  coreRoutes.forEach((route) => {
-    sitemapEntries.push({
-      url: `${baseUrl}${route.path || '/'}`,
-      lastModified,
-      changeFrequency: route.changeFrequency,
-      priority: route.priority,
-      alternates: {
-        languages: {
-          'en-IN': `${baseUrl}${route.path || '/'}`,
-          'x-default': `${baseUrl}${route.path || '/'}`,
-        },
-      },
-    });
-  });
-
-  // Add 12 Parent Service Pages
-  parentServiceRoutes.forEach((route) => {
-    sitemapEntries.push({
-      url: `${baseUrl}${route.path}`,
-      lastModified,
-      changeFrequency: route.changeFrequency,
-      priority: route.priority,
-      alternates: {
-        languages: {
-          'en-IN': `${baseUrl}${route.path}`,
-          'x-default': `${baseUrl}${route.path}`,
-        },
-      },
-    });
-  });
-
-  // Add All Sub-Service Routes
-  subServiceRoutes.forEach((path) => {
-    sitemapEntries.push({
-      url: `${baseUrl}${path}`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    });
-  });
-
-  // Add Industry Verticals
-  industryRoutes.forEach((path) => {
-    sitemapEntries.push({
-      url: `${baseUrl}${path}`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    });
-  });
-
-  return sitemapEntries;
+  return allRoutes.map((path) => ({
+    url: `${baseUrl}${path.startsWith('/') ? path : `/${path}`}`,
+  }));
 }

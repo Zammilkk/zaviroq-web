@@ -79,8 +79,8 @@ export const categoryEnhancedData: Record<string, EnhancedCategoryData> = {
           'High-DR regional editorial PR mentions and business citations.',
           'Continuous Google Search Console crawl analysis and indexing audits.'
         ],
-        metric: '92%',
-        metricLabel: 'Page 1 Keyword Penetration'
+        metric: 'Top Tier',
+        metricLabel: 'Search Visibility'
       },
       {
         id: 'multi-stage-retargeting',
@@ -167,7 +167,7 @@ export const categoryEnhancedData: Record<string, EnhancedCategoryData> = {
       },
       {
         title: 'Long-Term Growth',
-        desc: 'Penalty-proof white-hat SEO that compounds over time.',
+        desc: 'Sustainable white-hat SEO adhering to search quality guidelines.',
         icon: 'ShieldCheck'
       }
     ],
@@ -238,7 +238,7 @@ export const categoryEnhancedData: Record<string, EnhancedCategoryData> = {
       {
         area: 'Technical Speed & Architecture',
         typical: 'Slow, template-based WordPress themes with 30+ bloated plugins causing 4+ second load times.',
-        zaviroq: 'Modern, sub-second Next.js architecture with 95+ Core Web Vitals scores and instantaneous mobile speeds.'
+        zaviroq: 'Modern, sub-second Next.js architecture passing Google Core Web Vitals thresholds and instantaneous mobile speeds.'
       },
       {
         area: 'Google Maps Optimization',
@@ -307,8 +307,8 @@ export const categoryEnhancedData: Record<string, EnhancedCategoryData> = {
           'Local store visit and Google Maps direction request tracking for retail clients',
           'Automated value-based smart bidding targeting maximum return on ad spend (ROAS)'
         ],
-        metric: '4.8x',
-        metricLabel: 'Top Tier Campaign ROAS'
+        metric: 'High-ROI',
+        metricLabel: 'Optimized Campaign ROAS'
       },
       {
         id: 'server-side-tracking',
@@ -537,7 +537,7 @@ export const categoryEnhancedData: Record<string, EnhancedCategoryData> = {
     calculatorType: 'web',
     keyTakeaways: [
       'Sub-second page loading speeds (&lt; 0.8s) powered by Next.js and edge caching.',
-      '95+ Google PageSpeed Core Web Vitals scores guaranteed on production launch.',
+      'Passing Google Core Web Vitals with sub-second performance on production launch.',
       '100% clean code ownership with zero proprietary hosting traps or vendor lock-in.'
     ],
     pillars: [
@@ -557,7 +557,7 @@ export const categoryEnhancedData: Record<string, EnhancedCategoryData> = {
       },
       {
         id: 'core-web-vitals',
-        name: '95+ Google Core Web Vitals Guaranteed',
+        name: 'Passing Google Core Web Vitals Performance',
         badge: 'Pillar 02 • Performance',
         summary: 'Systematically optimizing every asset and script so your site passes Google Core Web Vitals with flying colors.',
         specs: [

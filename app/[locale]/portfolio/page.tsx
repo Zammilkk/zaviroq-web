@@ -15,18 +15,32 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: 'Our Portfolio | Crafting Digital Experiences That Drive Real Results | Zaviroq',
-  description: 'Explore our portfolio of modern websites, creative designs, and digital solutions built to help businesses grow, engage, and stand out across India and the GCC.',
+  title: 'Digital Portfolio & Client Case Studies | Zaviroq',
+  description: 'Explore our portfolio of modern websites, UI/UX designs, and digital solutions built to help businesses grow and stand out across India and the GCC.',
   alternates: {
     canonical: 'https://www.zaviroq.com/portfolio',
   },
   openGraph: {
-    title: 'Our Portfolio | Zaviroq Deployments',
-    description: 'Explore our portfolio of modern websites, creative designs, and digital solutions built to help businesses grow, engage, and stand out.',
+    title: 'Digital Portfolio & Client Case Studies | Zaviroq',
+    description: 'Explore our portfolio of modern websites, UI/UX designs, and digital solutions built to help businesses grow and stand out across India and the GCC.',
     url: 'https://www.zaviroq.com/portfolio',
     siteName: 'Zaviroq',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: 'https://www.zaviroq.com/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Zaviroq Portfolio & Case Studies',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Digital Portfolio & Client Case Studies | Zaviroq',
+    description: 'Explore our portfolio of modern websites, creative designs, and digital solutions built to help businesses grow, engage, and stand out.',
+    images: ['https://www.zaviroq.com/og-image.png'],
   },
   robots: {
     index: true,
@@ -149,63 +163,65 @@ export default async function PortfolioPage({params}: {params: Promise<{locale: 
       </section>
 
       {/* 📊 EXACT 4-COLUMN STATS / IMPACT BAR */}
-      <section className={styles.statsSection}>
-        <div className={styles.statsContainer}>
-          <RevealOnScroll align="stretch">
-            <div className={styles.statsCardGrid}>
-              
-              {/* Stat 1 */}
-              <div className={styles.statColumn}>
-                <div className={styles.statIconBox}>
-                  <Layers size={22} />
+      {stats && stats.length > 0 && (
+        <section className={styles.statsSection}>
+          <div className={styles.statsContainer}>
+            <RevealOnScroll align="stretch">
+              <div className={styles.statsCardGrid}>
+                
+                {/* Stat 1 */}
+                <div className={styles.statColumn}>
+                  <div className={styles.statIconBox}>
+                    <Layers size={22} />
+                  </div>
+                  <div className={styles.statValue}>{stats[0]?.value}</div>
+                  <div className={styles.statTitle}>{stats[0]?.label}</div>
+                  <div className={styles.statSub}>
+                    {stats[0]?.sub}
+                  </div>
                 </div>
-                <div className={styles.statValue}>{stats[0]?.value || '50+'}</div>
-                <div className={styles.statTitle}>{stats[0]?.label || 'Successful Projects'}</div>
-                <div className={styles.statSub}>
-                  {stats[0]?.sub || "From startups to established brands, we've done it all."}
-                </div>
-              </div>
 
-              {/* Stat 2 */}
-              <div className={styles.statColumn}>
-                <div className={styles.statIconBox}>
-                  <Users size={22} />
+                {/* Stat 2 */}
+                <div className={styles.statColumn}>
+                  <div className={styles.statIconBox}>
+                    <Users size={22} />
+                  </div>
+                  <div className={styles.statValue}>{stats[1]?.value}</div>
+                  <div className={styles.statTitle}>{stats[1]?.label}</div>
+                  <div className={styles.statSub}>
+                    {stats[1]?.sub}
+                  </div>
                 </div>
-                <div className={styles.statValue}>{stats[1]?.value || '12+'}</div>
-                <div className={styles.statTitle}>{stats[1]?.label || 'Industries Served'}</div>
-                <div className={styles.statSub}>
-                  {stats[1]?.sub || 'Diverse industries. One digital partner.'}
-                </div>
-              </div>
 
-              {/* Stat 3 */}
-              <div className={styles.statColumn}>
-                <div className={styles.statIconBox}>
-                  <BarChart3 size={22} />
+                {/* Stat 3 */}
+                <div className={styles.statColumn}>
+                  <div className={styles.statIconBox}>
+                    <BarChart3 size={22} />
+                  </div>
+                  <div className={styles.statValue}>{stats[2]?.value}</div>
+                  <div className={styles.statTitle}>{stats[2]?.label}</div>
+                  <div className={styles.statSub}>
+                    {stats[2]?.sub}
+                  </div>
                 </div>
-                <div className={styles.statValue}>{stats[2]?.value || '4.8x'}</div>
-                <div className={styles.statTitle}>{stats[2]?.label || 'Avg. Client ROAS'}</div>
-                <div className={styles.statSub}>
-                  {stats[2]?.sub || 'Turning clicks into customers.'}
-                </div>
-              </div>
 
-              {/* Stat 4 */}
-              <div className={styles.statColumn}>
-                <div className={styles.statIconBox}>
-                  <Trophy size={22} />
+                {/* Stat 4 */}
+                <div className={styles.statColumn}>
+                  <div className={styles.statIconBox}>
+                    <Trophy size={22} />
+                  </div>
+                  <div className={styles.statValue}>{stats[3]?.value}</div>
+                  <div className={styles.statTitle}>{stats[3]?.label}</div>
+                  <div className={styles.statSub}>
+                    {stats[3]?.sub}
+                  </div>
                 </div>
-                <div className={styles.statValue}>{stats[3]?.value || '98%'}</div>
-                <div className={styles.statTitle}>{stats[3]?.label || 'Client Satisfaction'}</div>
-                <div className={styles.statSub}>
-                  {stats[3]?.sub || 'Long-term partnerships that matter.'}
-                </div>
-              </div>
 
-            </div>
-          </RevealOnScroll>
-        </div>
-      </section>
+              </div>
+            </RevealOnScroll>
+          </div>
+        </section>
+      )}
 
       {/* 📞 EXACT BOTTOM CTA BANNER ("Ready to Start Your Next Project?") */}
       <section className={styles.ctaBannerSection}>

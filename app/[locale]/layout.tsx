@@ -38,13 +38,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = 'Digital Marketing Agency in Mangalore | Zaviroq';
-  const description = 'Zaviroq helps businesses grow with SEO, Google Ads, social media marketing, and web development in Mangalore, India, the UAE, and Saudi Arabia.';
+  const description = 'Zaviroq is an ROI-driven digital marketing agency in Mangalore delivering custom website development, performance marketing, and organic search acceleration.';
   
   return {
     metadataBase: new URL('https://www.zaviroq.com'),
     title: {
       default: title,
-      template: '%s | Zaviroq',
+      template: '%s',
     },
     description,
     authors: [{ name: 'Zaviroq', url: 'https://www.zaviroq.com' }],
@@ -58,7 +58,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: {
         default: title,
-        template: '%s | Zaviroq',
+        template: '%s',
       },
       description,
       url: 'https://www.zaviroq.com',
@@ -78,7 +78,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title: {
         default: title,
-        template: '%s | Zaviroq',
+        template: '%s',
       },
       description,
       images: ['https://www.zaviroq.com/og-image.png'],
@@ -151,23 +151,16 @@ export default async function LocaleLayout({
       <body className={`${sora.variable} ${poppins.variable} ${sora.className}`}>
         <Preloader />
         <ParallaxBackground />
-        {/* Google Tag Manager (GTM-K8MK56JG) */}
-        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-K8MK56JG" strategy="afterInteractive" />
-        <Script id="google-tag-manager" strategy="afterInteractive">
+        {/* Google Analytics (G-ZY54FDJZWS) */}
+        <Script src="https://www.googletagmanager.com/gtm.js?id=G-ZY54FDJZWS" strategy="afterInteractive" />
+        <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
+            gtag('config', 'G-ZY54FDJZWS');
           `}
         </Script>
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-K8MK56JG"
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
 
         <Script
           id="structured-data"
@@ -202,7 +195,7 @@ export default async function LocaleLayout({
                   },
                   "priceRange": "$$",
                   "sameAs": [
-                    "https://www.linkedin.com/company/zaviroq",
+                    "https://www.linkedin.com/company/zaviroq-digital/",
                     "https://www.instagram.com/zaviroq.digital/",
                     "https://www.facebook.com/profile.php?id=61594569230671",
                     "https://x.com/Zaviroq",

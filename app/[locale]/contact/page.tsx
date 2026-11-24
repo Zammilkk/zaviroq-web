@@ -116,10 +116,10 @@ export default function ContactPage() {
                 <span className={styles.eyebrowLine}></span> LET'S CONNECT
               </div>
               
-              <h1 className={styles.heroTitle}>
+              <h2 className={styles.heroTitle}>
                 Turn Your Ideas<br />
                 Into <span className={styles.heroHighlight}>Real Growth.</span>
-              </h1>
+              </h2>
               
               <p className={styles.heroSub}>
                 Have a project in mind or need expert guidance? We're here to help you build, grow and scale your brand with the right digital solutions.

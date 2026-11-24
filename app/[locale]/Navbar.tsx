@@ -166,7 +166,7 @@ export default function Navbar() {
             </div>
             <div className={styles.topbarDivider}></div>
             <div className={styles.socialIcons}>
-              <a href="https://www.linkedin.com/company/zaviroq" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/company/zaviroq-digital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <Linkedin size={13} />
               </a>
               <a href="https://www.instagram.com/zaviroq.digital/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
@@ -768,7 +768,7 @@ export default function Navbar() {
                 </div>
 
                 <div className={styles.mobileSocials}>
-                  <a href="https://www.linkedin.com/company/zaviroq" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <a href="https://www.linkedin.com/company/zaviroq-digital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                     <Linkedin size={16} />
                   </a>
                   <a href="https://www.instagram.com/zaviroq.digital/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">

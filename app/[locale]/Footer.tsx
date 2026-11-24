@@ -133,7 +133,7 @@ export default function Footer({ locale = 'en', theme = 'lite' }: { locale?: str
             <a href="https://x.com/Zaviroq" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
               <XTwitter size={14} />
             </a>
-            <a href="https://www.linkedin.com/company/zaviroq" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/company/zaviroq-digital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <Linkedin size={15} />
             </a>
             <a href="https://www.instagram.com/zaviroq.digital/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">

@@ -343,9 +343,9 @@ function ServicesAdminContent() {
         keywords: '',
         image: '/assets/images/service-performance-graphic.png',
         eyebrow: 'High-Impact Performance Service',
-        eyebrowBadge: '#1 RATED SERVICE IN MANGALORE & KARNATAKA',
+        eyebrowBadge: 'PROFESSIONAL SERVICE IN MANGALORE & KARNATAKA',
         headline: 'Engineered for Real Commercial Growth',
-        floatingMetric: { val: '4.8x', label: 'Average Client ROAS' },
+        floatingMetric: { val: 'ROI+', label: 'Performance ROAS' },
         stats: [
           { number: '99.4%', label: 'Delivery Precision', desc: 'Enterprise milestone execution.' },
           { number: '3.8x', label: 'Pipeline Growth', desc: 'Average increase in inbound inquiries.' },
@@ -361,7 +361,7 @@ function ServicesAdminContent() {
           {
             title: 'Comprehensive Discovery & Architecture',
             phase: 'Phase 01 • Production',
-            desc: 'Engineered according to rigorous industry benchmarks, conversion funnels, and enterprise quality assurance standards.',
+            desc: 'Commercial delivery aligned to verified search intent, conversion architecture, and rigorous quality standards.',
             specs: [
               'Granular commercial intent scoping for target region and buyers.',
               'Detailed technical specification architecture and deliverables map.',
@@ -473,7 +473,7 @@ function ServicesAdminContent() {
     const newCard: DeliverableCard = {
       title: 'New High-Impact Deliverable',
       phase: `Phase ${String(newIdx).padStart(2, '0')} • Production`,
-      desc: 'Engineered according to rigorous industry benchmarks and quality assurance standards.',
+      desc: 'Specialized deliverable execution aligned with verified commercial targets and strict quality standards.',
       specs: [
         'Detailed specification aligned with business targets.',
         'Rigorous quality control and multi-device compliance.',
@@ -1267,7 +1267,7 @@ function ServicesAdminContent() {
                                 ...editingItem,
                                 data: { ...editingItem.data, eyebrowBadge: e.target.value }
                               })}
-                              placeholder="e.g. #1 RATED CONTENT IN MANGALORE & KARNATAKA"
+                              placeholder="e.g. PROFESSIONAL SERVICE IN MANGALORE & KARNATAKA"
                               className={styles.textInput}
                             />
                           </div>
@@ -1328,7 +1328,7 @@ function ServicesAdminContent() {
                                   floatingMetric: { ...(editingItem.data.floatingMetric || {}), val: e.target.value }
                                 }
                               })}
-                              placeholder="e.g. +280% or 4.8x"
+                              placeholder="e.g. +280% or ROI+"
                               className={styles.textInput}
                               style={{ fontWeight: 700 }}
                             />
@@ -1385,7 +1385,7 @@ function ServicesAdminContent() {
                           
                           <input 
                             type="text" 
-                            placeholder="Number e.g. 4.8x" 
+                            placeholder="Number e.g. < 0.8s" 
                             value={st.number || ''}
                             onChange={(e) => {
                               const stats = [...(editingItem.data.stats || [])];
@@ -1761,7 +1761,7 @@ function ServicesAdminContent() {
                                   <label className={styles.inputLabel}>Gain Badge</label>
                                   <input 
                                     type="text" 
-                                    placeholder="e.g. ↑ +320% Conversion Gain" 
+                                    placeholder="e.g. Conversion Optimization" 
                                     value={pillar.gainBadge || ''}
                                     onChange={(e) => {
                                       const pillars = [...(editingItem.data.pillars || [])];

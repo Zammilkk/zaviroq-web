@@ -96,11 +96,11 @@ export function CategoryPillarsTabs({
 
   const getGainPill = (index: number) => {
     switch (index) {
-      case 0: return '↑ +320% Conversion Gain';
-      case 1: return '↑ +280% Authority Score';
-      case 2: return '↑ +195% Pipeline Velocity';
-      case 3: return '100% Attribution Accuracy';
-      default: return '↑ Verified Impact';
+      case 0: return 'Conversion Optimization';
+      case 1: return 'Authority & Relevance';
+      case 2: return 'Pipeline Velocity';
+      case 3: return 'Attribution & Tracking';
+      default: return 'Verified Impact';
     }
   };
 

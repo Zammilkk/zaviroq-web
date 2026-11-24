@@ -13,8 +13,8 @@ export const revalidate = 0;
 export async function generateMetadata(): Promise<Metadata> {
   const aboutData = await getLivePageData<any>('about', {});
   const seo = aboutData?.seo || {};
-  const title = seo.title || 'About Zaviroq | Digital Marketing & Web Development Agency';
-  const description = seo.description || 'Learn about Zaviroq, our mission, and our team of digital marketing, SEO, and web development specialists scaling brands across Mangalore, India, the UAE, and Saudi Arabia.';
+  const title = seo.title || 'About Zaviroq | Digital Marketing & Web Agency';
+  const description = seo.description || 'Learn about Zaviroq, our mission, and our team of digital marketing, SEO, and web development specialists scaling brands across Mangalore, India, and the GCC.';
   const ogImage = seo.ogImage || '/og-image.png';
 
   return {
@@ -56,12 +56,7 @@ export default async function AboutPage({params}: {params: Promise<{locale: stri
   const {locale} = await params;
   const aboutData = await getLivePageData<any>('about', {});
   const hero = aboutData?.hero || {};
-  const stats = aboutData?.stats || [
-    { value: '360+', label: 'Projects Delivered' },
-    { value: '50+', label: 'Happy Clients' },
-    { value: '3x', label: 'Average Growth' },
-    { value: '100%', label: 'Results Focused' }
-  ];
+  const stats = (aboutData?.stats && Array.isArray(aboutData.stats) && aboutData.stats.length > 0) ? aboutData.stats : [];
 
   return (
     <div className={styles.container}>
@@ -97,14 +92,16 @@ export default async function AboutPage({params}: {params: Promise<{locale: stri
               </Link>
             </div>
 
-            <div className={styles.heroStats}>
-              {stats.map((st: any, idx: number) => (
-                <div key={idx} className={styles.statBox}>
-                  <div className={styles.statNum}>{st.value}</div>
-                  <div className={styles.statLabel}>{st.label}</div>
-                </div>
-              ))}
-            </div>
+            {stats.length > 0 && (
+              <div className={styles.heroStats}>
+                {stats.map((st: any, idx: number) => (
+                  <div key={idx} className={styles.statBox}>
+                    <div className={styles.statNum}>{st.value}</div>
+                    <div className={styles.statLabel}>{st.label}</div>
+                  </div>
+                ))}
+              </div>
+            )}
           </RevealOnScroll>
         </div>
         

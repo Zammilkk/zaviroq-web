@@ -1,50 +1,97 @@
 import { notFound } from 'next/navigation';
-import Image from 'next/image';
-import Link from 'next/link';
-import styles from './page.module.css';
 import type { Metadata } from 'next';
-import { getBlogPostBySlug, allBlogPosts } from '@/lib/blogData';
-import { ArrowLeft, Calendar, Clock, Sparkles } from 'lucide-react';
+import { getBlogPostBySlug, getLiveBlogPostBySlugAsync, getLiveBlogPostsAsync, allBlogPosts } from '@/lib/blogData';
+import { routing } from '@/i18n/routing';
+import BlogDetailClient from './BlogDetailClient';
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
 }
 
+export function generateStaticParams() {
+  const params: { locale: string; slug: string }[] = [];
+  for (const locale of routing.locales) {
+    for (const post of allBlogPosts) {
+      params.push({ locale, slug: post.slug });
+    }
+  }
+  return params;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = await getLiveBlogPostBySlugAsync(slug) || getBlogPostBySlug(slug);
 
   if (!post) {
     return {
-      title: 'Post Not Found | Zaviroq Journal',
+      title: 'Article Not Found | Zaviroq Insights',
     };
   }
 
+  const imageUrl = post.image?.startsWith('http') 
+    ? post.image 
+    : `https://www.zaviroq.com${post.image}`;
+
   return {
-    title: `${post.title} | Zaviroq Journal`,
+    title: `${post.title} | Zaviroq Insights`,
     description: post.excerpt,
     alternates: {
       canonical: `https://www.zaviroq.com/blog/${post.slug}`,
     },
     openGraph: {
-      title: `${post.title} | Zaviroq Journal`,
+      title: `${post.title} | Zaviroq Insights`,
       description: post.excerpt,
       url: `https://www.zaviroq.com/blog/${post.slug}`,
       siteName: 'Zaviroq',
       locale: 'en_IN',
       type: 'article',
-      images: [{ url: post.image?.startsWith('http') ? post.image : `https://www.zaviroq.com${post.image}` }],
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${post.title} | Zaviroq Insights`,
+      description: post.excerpt,
+      images: [imageUrl],
+      creator: '@zaviroq',
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const { locale, slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const { slug } = await params;
+  const post = await getLiveBlogPostBySlugAsync(slug) || getBlogPostBySlug(slug);
 
   if (!post) {
     notFound();
   }
+
+  const allPosts = await getLiveBlogPostsAsync();
+
+  // Related posts from same category or general fallback
+  const relatedPosts = allPosts
+    .filter((p) => p.id !== post.id)
+    .sort((a, b) => (a.category === post.category ? -1 : 1))
+    .slice(0, 3);
+
+  // Latest 3 posts for sticky sidebar
+  const latestPosts = allPosts
+    .filter((p) => p.id !== post.id)
+    .slice(0, 3);
+
+  const imageUrl = post.image?.startsWith('http') 
+    ? post.image 
+    : `https://www.zaviroq.com${post.image}`;
 
   // Schema.org BlogPosting
   const jsonLdArticle = {
@@ -52,11 +99,12 @@ export default async function BlogPostPage({ params }: Props) {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
-    image: post.image?.startsWith('http') ? post.image : `https://www.zaviroq.com${post.image}`,
+    image: imageUrl,
     datePublished: post.date,
     author: {
-      '@type': 'Organization',
-      name: post.author || 'Zaviroq',
+      '@type': 'Person',
+      name: post.author || 'Muzammil Zammil',
+      jobTitle: post.authorRole || 'Founder & Digital Strategist at Zaviroq',
     },
     publisher: {
       '@type': 'Organization',
@@ -98,7 +146,7 @@ export default async function BlogPostPage({ params }: Props) {
   };
 
   return (
-    <div className={styles.container}>
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArticle) }}
@@ -107,83 +155,11 @@ export default async function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
       />
-
-      <div className={styles.articleWrapper}>
-        {/* 🧭 BREADCRUMB NAVIGATION */}
-        <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
-          <Link href="/">Home</Link>
-          <span className={styles.breadcrumbSep}>›</span>
-          <Link href="/blog">Blog</Link>
-          <span className={styles.breadcrumbSep}>›</span>
-          <span className={styles.breadcrumbCurrent}>{post.title}</span>
-        </nav>
-
-        <Link href="/blog" className={styles.backLink}>
-          <ArrowLeft size={16} />
-          <span>Back to All Reports</span>
-        </Link>
-        
-        <header className={styles.articleHeader}>
-          <div className={styles.meta}>
-            <span className={styles.category}>{post.category}</span>
-            <span className={styles.dot}>•</span>
-            <span className={styles.metaItem}>
-              <Calendar size={14} />
-              {post.date}
-            </span>
-            <span className={styles.dot}>•</span>
-            <span className={styles.metaItem}>
-              <Clock size={14} />
-              {post.readTime}
-            </span>
-          </div>
-          
-          <h1 className={styles.title}>{post.title}</h1>
-
-          <div className={styles.authorRow}>
-            <div className={styles.authorAvatar}>
-              {post.authorAvatar || 'Z'}
-            </div>
-            <div className={styles.authorInfo}>
-              <strong>{post.author}</strong>
-              <span>{post.authorRole || 'Zaviroq Research & Growth Specialist'}</span>
-            </div>
-          </div>
-        </header>
-
-        <div className={styles.heroImage}>
-          <Image 
-            src={post.image} 
-            alt={post.title}
-            fill
-            priority
-            sizes="(max-width: 900px) 100vw, 900px"
-            style={{ objectFit: 'cover' }}
-            unoptimized={Boolean(post.image?.startsWith('http') || post.image?.startsWith('data:'))}
-          />
-        </div>
-
-        <div className={styles.content}>
-          <div className={styles.bodyContent}>
-            {post.content.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-
-        <div className={styles.articleFooterCta}>
-          <div className={styles.ctaCard}>
-            <Sparkles size={24} className={styles.ctaIcon} />
-            <div className={styles.ctaText}>
-              <h3>Ready to scale your digital presence?</h3>
-              <p>Schedule a strategic consultation with our growth architects to engineer your custom scaling roadmap.</p>
-            </div>
-            <Link href="/contact" className={styles.ctaBtn}>
-              <span>Schedule Consultation</span>
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
+      <BlogDetailClient 
+        post={post}
+        relatedPosts={relatedPosts}
+        latestPosts={latestPosts}
+      />
+    </>
   );
 }

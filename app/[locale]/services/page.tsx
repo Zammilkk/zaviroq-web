@@ -12,18 +12,24 @@ export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'Digital Marketing & Web Development Services | Zaviroq',
-  description: 'Comprehensive digital agency services: SEO, web development, Google Ads, performance marketing, and branding in Mangalore, India, the UAE, and Saudi Arabia.',
+  description: 'Comprehensive digital agency services: SEO, web development, Google Ads, performance marketing, and branding in Mangalore, India, and the GCC.',
   alternates: {
     canonical: 'https://www.zaviroq.com/services',
   },
   openGraph: {
     title: 'Digital Marketing & Web Development Services | Zaviroq',
-    description: 'Comprehensive digital agency services: SEO, web development, Google Ads, performance marketing, and branding in Mangalore, India, the UAE, and Saudi Arabia.',
+    description: 'Comprehensive digital agency services: SEO, web development, Google Ads, performance marketing, and branding in Mangalore, India, and the GCC.',
     url: 'https://www.zaviroq.com/services',
     siteName: 'Zaviroq',
     locale: 'en_IN',
     type: 'website',
     images: [{ url: 'https://www.zaviroq.com/og-image.png' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Digital Marketing & Web Development Services | Zaviroq',
+    description: 'Comprehensive digital agency services: SEO, web development, Google Ads, performance marketing, and branding.',
+    images: ['https://www.zaviroq.com/og-image.png'],
   },
   robots: {
     index: true,
@@ -117,25 +123,6 @@ export default async function ServicesPage({
               <Link href={hero.primaryCtaLink || '/services#all'} className={styles.btnExplore}>
                 {hero.primaryCtaText || 'Explore Our Services →'}
               </Link>
-              
-              <div className={styles.heroStatsRow}>
-                <div className={styles.statItem}>
-                  <div className={styles.statNum}>360+</div>
-                  <div className={styles.statLabel}>Projects Delivered</div>
-                </div>
-                <div className={styles.statItem}>
-                  <div className={styles.statNum}>50+</div>
-                  <div className={styles.statLabel}>Happy Clients</div>
-                </div>
-                <div className={styles.statItem}>
-                  <div className={styles.statNum}>3x</div>
-                  <div className={styles.statLabel}>Average Growth</div>
-                </div>
-                <div className={styles.statItem}>
-                  <div className={styles.statNum}>100%</div>
-                  <div className={styles.statLabel}>Results Focused</div>
-                </div>
-              </div>
             </RevealOnScroll>
           </div>
           <div className={styles.heroRight}>

@@ -106,7 +106,7 @@ export interface FaqContent {
 export interface SeoContent {
   title: string;
   description: string;
-  keywords: string;
+  keywords?: string;
   canonicalUrl: string;
   ogTitle: string;
   ogDescription: string;
@@ -143,10 +143,10 @@ export interface HomepageFullData {
 
 export const defaultHomepageData: HomepageFullData = {
   hero: {
-    eyebrow: "DIGITAL MARKETING AGENCY IN MANGALORE",
-    title: "Modern Marketing",
-    accentTitle: "Real Results.",
-    description: "As a premier digital marketing agency in Mangalore, we design custom websites, optimize organic Google rankings, and run high-ROI ad campaigns that scale local businesses across Karnataka and the GCC.",
+    eyebrow: "PERFORMANCE-DRIVEN STRATEGY & GROWTH",
+    title: "Digital Marketing Agency",
+    accentTitle: "in Mangalore.",
+    description: "Zaviroq is an ROI-driven digital marketing agency in Mangalore delivering custom website development, performance marketing, and organic search acceleration across Karnataka, India, and the GCC.",
     primaryCtaText: "Start Your Project",
     primaryCtaLink: "/contact",
     secondaryCtaText: "Our Services",
@@ -219,7 +219,7 @@ export const defaultHomepageData: HomepageFullData = {
       { 
         id: 2, 
         title: "SEO Optimization", 
-        desc: "Local search dominance, technical SEO audits, and high-authority backlinks to rank #1 on Google.",
+        desc: "Local search dominance, technical SEO audits, and high-authority backlinks to improve Google search visibility.",
         link: "/services/seo"
       },
       { 
@@ -356,11 +356,10 @@ export const defaultHomepageData: HomepageFullData = {
   },
   seo: {
     title: "Digital Marketing Agency in Mangalore | Zaviroq",
-    description: "Zaviroq helps businesses grow with SEO, Google Ads, social media marketing, and web development in Mangalore, India, the UAE, and Saudi Arabia.",
-    keywords: "digital marketing agency mangalore, seo company mangalore, web design mangalore, google ads mangalore",
+    description: "Zaviroq is an ROI-driven digital marketing agency in Mangalore delivering custom website development, performance marketing, and organic search acceleration.",
     canonicalUrl: "https://www.zaviroq.com/",
-    ogTitle: "Zaviroq - Digital Marketing Agency in Mangalore",
-    ogDescription: "High-performing digital marketing, website development, SEO, and paid media engineered for GCC and Indian brands.",
+    ogTitle: "Digital Marketing Agency in Mangalore | Zaviroq",
+    ogDescription: "Zaviroq is an ROI-driven digital marketing agency in Mangalore delivering custom website development, performance marketing, and organic search acceleration.",
     ogImage: "/og-image.png",
     businessName: "Zaviroq - Digital Marketing Agency in Mangalore",
     phone: "+917483830582",

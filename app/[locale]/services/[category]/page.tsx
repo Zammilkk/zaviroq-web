@@ -51,18 +51,18 @@ function getCategoryHeadline(slug: string, tagline: string) {
     case 'digital-marketing':
       return (
         <>
-          Maximize Return on Ad Spend with Precision{' '}
+          Digital Marketing Services{' '}
           <span className={styles.heroHighlightGradient}>
-            PPC &amp; Conversion Funnels.
+            Engineered for Measurable ROI.
           </span>
         </>
       );
     case 'seo':
       return (
         <>
-          Dominate Google Search and Get More{' '}
+          SEO Services in Mangalore{' '}
           <span className={styles.heroHighlightGradient}>
-            Calls, Walk-Ins &amp; Real Revenue.
+            That Drive Real Business Growth.
           </span>
         </>
       );
@@ -255,7 +255,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       absolute: categoryData.metaTitle,
     },
     description: categoryData.metaDesc,
-    keywords: categoryData.keywords,
     alternates: {
       canonical: canonicalUrl,
     },
@@ -445,15 +444,15 @@ export default async function CategoryPage({ params }: Props) {
 
           {/* Top Eyebrow Pills Row */}
           <div className={styles.heroEyebrowRow}>
-            <div className={styles.eyebrowPill}>
+            <p className={styles.eyebrowPill}>
               <Sparkles size={14} />
               <span>{(data as any).agencyPill || getCategoryAgencyPill(data.slug)}</span>
-            </div>
+            </p>
 
-            <div className={styles.eyebrowPill}>
+            <p className={styles.eyebrowPill}>
               <Crosshair size={14} />
               <span>{data.eyebrow}</span>
-            </div>
+            </p>
           </div>
 
           {/* 2-Column Hero Grid: Left Content + Right 3D Funnel Artwork */}
@@ -491,34 +490,36 @@ export default async function CategoryPage({ params }: Props) {
           </div>
 
           {/* 4 Impact Statistics Floating Bar */}
-          <div className={styles.statsFloatingBar}>
-            {data.stats.map((stat, i) => {
-              const getStatIcon = (index: number) => {
-                switch (index) {
-                  case 0: return <BarChart3 size={22} />;
-                  case 1: return <Layers size={22} />;
-                  case 2: return <Zap size={22} />;
-                  case 3: return <Target size={22} />;
-                  default: return <Sparkles size={22} />;
-                }
-              };
+          {data.stats && data.stats.length > 0 && (
+            <div className={styles.statsFloatingBar}>
+              {data.stats.map((stat, i) => {
+                const getStatIcon = (index: number) => {
+                  switch (index) {
+                    case 0: return <BarChart3 size={22} />;
+                    case 1: return <Layers size={22} />;
+                    case 2: return <Zap size={22} />;
+                    case 3: return <Target size={22} />;
+                    default: return <Sparkles size={22} />;
+                  }
+                };
 
-              return (
-                <div key={i} className={styles.statColItem}>
-                  <div className={styles.statHeaderRow}>
-                    <div className={styles.statIconBadge}>
-                      {getStatIcon(i)}
+                return (
+                  <div key={i} className={styles.statColItem}>
+                    <div className={styles.statHeaderRow}>
+                      <div className={styles.statIconBadge}>
+                        {getStatIcon(i)}
+                      </div>
+                      <div className={styles.statHeadingGroup}>
+                        <div className={styles.statColNumber}>{stat.number}</div>
+                        <div className={styles.statColLabel}>{stat.label}</div>
+                      </div>
                     </div>
-                    <div className={styles.statHeadingGroup}>
-                      <div className={styles.statColNumber}>{stat.number}</div>
-                      <div className={styles.statColLabel}>{stat.label}</div>
-                    </div>
+                    <div className={styles.statColDesc}>{stat.desc}</div>
                   </div>
-                  <div className={styles.statColDesc}>{stat.desc}</div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          )}
         </section>
       </RevealOnScroll>
 

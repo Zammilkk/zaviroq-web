@@ -1076,7 +1076,7 @@ function PagesContentEditorInner() {
             <div className={styles.formGrid}>
               {(pagesData.about.stats || []).map((st: any, idx: number) => (
                 <div key={idx} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc' }}>
-                  <label className={styles.inputLabel}>Stat Metric (e.g. 360+)</label>
+                  <label className={styles.inputLabel}>Stat Metric</label>
                   <input 
                     type="text" 
                     className={styles.textInput}
@@ -1815,7 +1815,7 @@ function PagesContentEditorInner() {
                         className={styles.textInput}
                         value={p.metric || ''}
                         onChange={e => updateArrayItem('projects', idx, 'metric', e.target.value)}
-                        placeholder="+320% Leads"
+                        placeholder="Lead Generation"
                       />
                     </div>
                   </div>

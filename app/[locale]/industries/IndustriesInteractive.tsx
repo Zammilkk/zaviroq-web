@@ -159,7 +159,7 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     spotlightStats: [
       { val: '+165%', label: 'Application Volume', icon: 'BarChart3' },
       { val: '-38%', label: 'CPA Per Application', icon: 'Percent' },
-      { val: '92%', label: 'Enrollment Conversion', icon: 'Target' }
+      { val: 'High', label: 'Enrollment Rate', icon: 'Target' }
     ],
     ctaText: 'Explore Education Solutions'
   },

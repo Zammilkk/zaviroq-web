@@ -1,5 +1,6 @@
 import createNextIntlPlugin from 'next-intl/plugin';
 import type { NextConfig } from "next";
+import { OLD_TO_NEW } from './data/redirects';
 
 const withNextIntl = createNextIntlPlugin();
 
@@ -46,12 +47,12 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    return [
+    const existingRedirects = [
       {
         source: '/:path*',
         has: [
           {
-            type: 'host',
+            type: 'host' as const,
             value: 'zaviroq.com',
           },
         ],
@@ -59,6 +60,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ];
+
+    const mappedRedirects = Object.entries(OLD_TO_NEW).flatMap(([from, to]) =>
+      ['', '/en', '/ar'].map((prefix) => ({
+        source: prefix + from,
+        destination: to,
+        permanent: true,
+      }))
+    );
+
+    return [...existingRedirects, ...mappedRedirects];
   },
 };
 

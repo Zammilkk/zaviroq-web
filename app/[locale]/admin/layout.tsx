@@ -31,6 +31,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (pathname.includes('/admin/blog')) {
+      setBlogSubmenuOpen(true);
+    }
+  }, [pathname]);
+
+  useEffect(() => {
     if (typeof window !== 'undefined') {
       const isAuth = sessionStorage.getItem('zaviroq_admin') === 'true';
       const storedUser = sessionStorage.getItem('zaviroq_admin_user');
@@ -265,12 +271,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           {/* 3. Blog */}
           <div>
             <div 
-              className={styles.saasNavItem}
+              className={`${styles.saasNavItem} ${pathname.includes('/admin/blog') ? styles.saasNavItemActive : ''}`}
               onClick={() => setBlogSubmenuOpen(!blogSubmenuOpen)}
             >
               <div className={styles.saasNavLeft}>
                 <span className={styles.saasNavIcon}><FileEdit size={18} /></span>
-                <span>Blog</span>
+                <span>Blog Posts</span>
               </div>
               <ChevronDown 
                 size={16} 
@@ -284,18 +290,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             {blogSubmenuOpen && (
               <div className={styles.saasSubNav}>
                 <Link 
-                  href={`${localePrefix}/admin/pages?tab=blog`}
-                  className={styles.saasSubNavItem}
+                  href={`${localePrefix}/admin/blog`}
+                  className={`${styles.saasSubNavItem} ${pathname.includes('/admin/blog') && !pathname.includes('action=new') ? styles.saasSubNavItemActive : ''}`}
                   onClick={() => setSidebarOpen(false)}
                 >
                   <span>• All Posts</span>
                 </Link>
                 <Link 
-                  href={`${localePrefix}/admin/pages?tab=blog&action=new`}
+                  href={`${localePrefix}/admin/blog?action=new`}
                   className={styles.saasSubNavItem}
                   onClick={() => setSidebarOpen(false)}
                 >
-                  <span>• Write Post</span>
+                  <span>• Write New Post</span>
                 </Link>
               </div>
             )}
