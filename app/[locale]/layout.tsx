@@ -142,7 +142,7 @@ export default async function LocaleLayout({
           }}
         />
         <CanonicalTag />
-        <meta name="google-site-verification" content="KKmhBEL6-TNQ1PaY46UKfkJAtglBKrl_bYsAvo0s9kA" />
+        <meta name="google-site-verification" content="ohatbi3YT5W9pRVst1qhGn0jkJYHeLHIh0dwYq_ncxM" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/favicon.ico" />
