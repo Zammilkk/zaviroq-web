@@ -13,6 +13,7 @@ import BackToTop from '../components/BackToTop';
 import '../globals.css';
 
 import seoData from '@/data/seo.json';
+import { BUSINESS } from '@/lib/businessInfo';
 import type { SeoData } from '@/types/seo';
 
 import type { Metadata } from 'next';
@@ -188,7 +189,8 @@ export default async function LocaleLayout({
                     "postalCode": "574199",
                     "addressCountry": "IN"
                   },
-                  "priceRange": "$$",
+                  "priceRange": BUSINESS.priceRange,
+                  "openingHoursSpecification": BUSINESS.openingHoursSpecification,
                   "sameAs": [
                     "https://www.linkedin.com/company/zaviroq-digital/",
                     "https://www.instagram.com/zaviroq.digital/",

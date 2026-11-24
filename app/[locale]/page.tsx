@@ -17,6 +17,7 @@ import ServicesSection from '../components/ServicesSection';
 import WhyChooseSection from '../components/WhyChooseSection';
 import { getHomepageContent } from '@/lib/getHomepageContent';
 import { defaultHomepageData } from '@/lib/homepageDefaults';
+import { BUSINESS } from '@/lib/businessInfo';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -109,20 +110,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     "description": homepageData.seo?.description || "Zaviroq helps businesses grow with SEO, Google Ads, social media marketing, and web development in Mangalore, India, the UAE, and Saudi Arabia.",
     "telephone": homepageData.seo?.phone || "+917483830582",
     "email": homepageData.seo?.email || "info@zaviroq.com",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Jannath Complex, Naringana, Konaje Proper",
-      "addressLocality": "Mangaluru",
-      "addressRegion": "Karnataka",
-      "postalCode": "574199",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 12.9141,
-      "longitude": 74.8560
-    },
+    "priceRange": BUSINESS.priceRange,
+    "openingHoursSpecification": BUSINESS.openingHoursSpecification,
+    "address": BUSINESS.address,
     "areaServed": [
       { "@type": "AdministrativeArea", "name": "Mangalore" },
       { "@type": "AdministrativeArea", "name": "Karnataka" },

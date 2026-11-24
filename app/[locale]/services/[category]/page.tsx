@@ -7,6 +7,7 @@ import { servicesMasterData, ParentCategoryItem } from '@/data/servicesMasterDat
 import { getLiveServicesCatalogAsync, getLiveServicesCatalog } from '@/lib/servicesCatalog';
 import { categoryEnhancedData } from '@/data/categoryEnhancedData';
 import { keywordHeading, fallbackServiceTitle } from '@/lib/seoHeading';
+import { BUSINESS } from '@/lib/businessInfo';
 import { routing } from '@/i18n/routing';
 import { 
   CategoryPillarsTabs, 
@@ -311,28 +312,16 @@ export default async function CategoryPage({ params }: Props) {
     '@type': ['ProfessionalService', 'LocalBusiness'],
     '@id': `https://www.zaviroq.com/services/${data.slug}/#organization`,
     name: `Zaviroq - ${data.shortTitle} Agency in Mangalore`,
-    legalName: 'Zaviroq Digital Solutions',
+    parentOrganization: { '@id': BUSINESS.orgId },
     url: `https://www.zaviroq.com/services/${data.slug}`,
-    logo: 'https://www.zaviroq.com/assets/images/logo.png',
+    logo: BUSINESS.logo,
     image: 'https://www.zaviroq.com/assets/images/service-performance-graphic.png',
     description: data.metaDesc,
-    telephone: '+91 74 8383 0582',
-    email: 'info@zaviroq.com',
-    priceRange: '₹₹',
-    openingHours: 'Mo,Tu,We,Th,Fr,Sa 09:00-19:00',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Light House Hill Road, Hampankatta',
-      addressLocality: 'Mangalore',
-      addressRegion: 'Karnataka',
-      postalCode: '575001',
-      addressCountry: 'IN',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 12.8703,
-      longitude: 74.8436,
-    },
+    telephone: BUSINESS.telephone,
+    email: BUSINESS.email,
+    priceRange: BUSINESS.priceRange,
+    openingHoursSpecification: BUSINESS.openingHoursSpecification,
+    address: BUSINESS.address,
     areaServed: [
       { '@type': 'City', name: 'Mangalore' },
       { '@type': 'City', name: 'Udupi' },

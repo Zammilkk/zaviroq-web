@@ -7,6 +7,7 @@ import { servicesMasterData, SubServiceItem, ParentCategoryItem } from '@/data/s
 import { getLiveServicesCatalogAsync, getLiveServicesCatalog } from '@/lib/servicesCatalog';
 import { getLivePageData } from '@/lib/pagesData';
 import { keywordHeading, fallbackServiceTitle } from '@/lib/seoHeading';
+import { BUSINESS } from '@/lib/businessInfo';
 import { routing } from '@/i18n/routing';
 import RevealOnScroll from '../../../RevealOnScroll';
 import { CategoryFaqAccordion, CategoryDiagnosticMatrix } from '../CategoryInteractiveWidgets';
@@ -581,19 +582,12 @@ export default async function SubServicePage({ params }: Props) {
     url: `https://www.zaviroq.com/services/${parent.slug}/${sub.slug}`,
     provider: {
       '@type': 'Organization',
-      '@id': 'https://www.zaviroq.com/#organization',
-      name: 'Zaviroq Digital Solutions',
-      url: 'https://www.zaviroq.com',
-      logo: 'https://www.zaviroq.com/assets/images/logo.png',
-      telephone: '+91 74 8383 0582',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Light House Hill Road, Hampankatta',
-        addressLocality: 'Mangalore',
-        addressRegion: 'Karnataka',
-        postalCode: '575001',
-        addressCountry: 'IN',
-      },
+      '@id': BUSINESS.orgId,
+      name: BUSINESS.name,
+      url: BUSINESS.url,
+      logo: BUSINESS.logo,
+      telephone: BUSINESS.telephone,
+      address: BUSINESS.address,
     },
     areaServed: [
       { '@type': 'City', name: 'Mangalore' },

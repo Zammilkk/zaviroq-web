@@ -4,6 +4,7 @@ import RevealOnScroll from '../../RevealOnScroll';
 import { Metadata } from 'next';
 import locationsConfigs from '@/data/locationsConfigs.json';
 import { routing } from '@/i18n/routing';
+import { BUSINESS } from '@/lib/businessInfo';
 
 interface LocationConfig {
   slug: string;
@@ -80,28 +81,24 @@ export default async function LocationDetailedPage({ params }: Props) {
 
   if (!loc) notFound();
 
-  // LocalBusiness GeoSchema explicitly mapping location metrics
+  // Zaviroq has one office (Mangaluru). These pages describe a service offered
+  // to a region, provided by that office, never a local branch in the region.
   const localSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `https://www.zaviroq.com/location/${slug}#localbusiness`,
-    "name": `Zaviroq ${loc.cityName}`,
+    "@type": "Service",
+    "@id": `https://www.zaviroq.com/location/${slug}#service`,
+    "name": loc.heroTitle,
+    "serviceType": loc.heroTitle,
     "url": `https://www.zaviroq.com/location/${slug}`,
-    "logo": "https://www.zaviroq.com/logo.png",
-    "image": "https://www.zaviroq.com/og-image.png",
     "description": loc.metaDesc,
-    "telephone": "+917483830582",
-    "email": "info@zaviroq.com",
-    "priceRange": "$$",
-    "parentOrganization": {
-      "@id": "https://www.zaviroq.com/#organization"
+    "provider": {
+      "@type": "Organization",
+      "@id": BUSINESS.orgId,
+      "name": BUSINESS.name,
+      "url": BUSINESS.url,
+      "telephone": BUSINESS.telephone,
+      "address": BUSINESS.address,
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": loc.coordinates.lat,
-      "longitude": loc.coordinates.lon
-    },
-    // We target broader area served to scoop Map intents
     "areaServed": {
       "@type": "AdministrativeArea",
       "name": loc.cityName
@@ -119,6 +116,11 @@ export default async function LocationDetailedPage({ params }: Props) {
           <div className={styles.badge} style={{ borderColor: loc.color, color: loc.color }}>Targeted Zone: {loc.cityName}</div>
           <h1 className={styles.title}>{loc.heroTitle}</h1>
           <p className={styles.subtitle}>{loc.heroDesc}</p>
+          <p className={styles.subtitle}>
+            {loc.cityName === 'India'
+              ? 'Zaviroq is based in Mangaluru and works with clients across India.'
+              : `Zaviroq is based in Mangaluru, India, and works with clients in ${loc.cityName} remotely.`}
+          </p>
         </RevealOnScroll>
       </div>
 
