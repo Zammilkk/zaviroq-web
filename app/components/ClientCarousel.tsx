@@ -104,7 +104,7 @@ export default function ClientCarousel({ content }: { content?: ClientsContent }
                     <img src={client.logo} alt={client.name ? `${client.name} collaborating with Zaviroq` : `Partner brand ${client.id || index + 1} collaborating with Zaviroq`} />
                   </div>
                   {/* Reflection effect */}
-                  <div className={styles.reflection}>
+                  <div className={styles.reflection} aria-hidden="true">
                     <img src={client.logo} alt="" />
                   </div>
                 </div>

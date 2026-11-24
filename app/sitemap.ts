@@ -45,7 +45,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...locationRoutes,
   ];
 
-  return allRoutes.map((path) => ({
-    url: `${baseUrl}${path.startsWith('/') ? path : `/${path}`}`,
-  }));
+  // Real last-modified dates for blog posts (from their publish date);
+  // the blog index and homepage change whenever a new post goes live.
+  const postDates = new Map<string, Date>();
+  for (const post of allBlogPosts) {
+    const parsed = new Date(post.date);
+    if (Number.isNaN(parsed.getTime())) continue;
+    // Pin to the calendar day in UTC so server timezone doesn't shift it
+    const d = new Date(Date.UTC(parsed.getFullYear(), parsed.getMonth(), parsed.getDate()));
+    postDates.set(`/blog/${post.slug}`, d);
+  }
+  const latestPost = [...postDates.values()].sort((a, b) => b.getTime() - a.getTime())[0];
+  if (latestPost) {
+    postDates.set('', latestPost);
+    postDates.set('/blog', latestPost);
+  }
+
+  return allRoutes.map((path) => {
+    const lastModified = postDates.get(path);
+    return {
+      url: path === '' ? `${baseUrl}/` : `${baseUrl}${path.startsWith('/') ? path : `/${path}`}`,
+      ...(lastModified ? { lastModified } : {}),
+    };
+  });
 }

@@ -1,4 +1,15 @@
+import type { Metadata } from 'next';
 import { createClient } from '@/utils/supabase/server';
+
+// Internal test page — keep it out of search results
+export const metadata: Metadata = {
+  title: 'Notes | Zaviroq',
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
+  },
+};
 
 export default async function Notes() {
   const supabase = await createClient();

@@ -34,7 +34,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description,
     alternates: {
-      canonical: seo.canonicalUrl || 'https://www.zaviroq.com/',
+      // Always the trailing-slash root, regardless of what the CMS stores
+      canonical: 'https://www.zaviroq.com/',
     },
     openGraph: {
       title: seo.ogTitle || title,

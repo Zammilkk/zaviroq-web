@@ -1,1 +1,1 @@
-export { default } from '../[locale]/notes/page';
+export { default, metadata } from '../[locale]/notes/page';

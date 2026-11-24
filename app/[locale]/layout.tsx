@@ -8,7 +8,6 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import ParallaxBackground from '../components/ParallaxBackground';
 import Preloader from '../components/Preloader';
-import CanonicalTag from '../components/CanonicalTag';
 import WhatsAppWidget from '../components/WhatsAppWidget';
 import BackToTop from '../components/BackToTop';
 import '../globals.css';
@@ -101,9 +100,10 @@ export async function generateMetadata(): Promise<Metadata> {
       ],
       shortcut: '/favicon.ico',
       apple: [
-        { url: '/favicon.ico' },
+        { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
       ],
     },
+    manifest: '/site.webmanifest',
   };
 }
 
@@ -141,18 +141,13 @@ export default async function LocaleLayout({
             `
           }}
         />
-        <CanonicalTag />
         <meta name="google-site-verification" content="ohatbi3YT5W9pRVst1qhGn0jkJYHeLHIh0dwYq_ncxM" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="shortcut icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/favicon.ico" />
-        <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body className={`${sora.variable} ${poppins.variable} ${sora.className}`}>
         <Preloader />
         <ParallaxBackground />
         {/* Google Analytics (G-ZY54FDJZWS) */}
-        <Script src="https://www.googletagmanager.com/gtm.js?id=G-ZY54FDJZWS" strategy="afterInteractive" />
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-ZY54FDJZWS" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
