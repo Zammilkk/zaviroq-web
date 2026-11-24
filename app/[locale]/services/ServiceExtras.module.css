@@ -1,0 +1,254 @@
+/* Optional service-page blocks: pricing, results, industries, areas.
+   Uses the site's global tokens (--text-main, --text-muted, --primary-purple, --glass-*) so it
+   follows the light/dark theme toggle like the rest of the page. */
+
+.block {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Pricing ── */
+.planGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  min-width: 0;
+}
+
+.planHighlight {
+  border: 2px solid var(--primary-purple);
+  box-shadow: var(--neon-glow);
+}
+
+.planBadge {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--primary-purple);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.planName {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.planPrice {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.planPeriod {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.planFeatures {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  flex: 1;
+}
+
+.planFeatures li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.check {
+  flex: none;
+  margin-top: 3px;
+  color: var(--primary-purple);
+}
+
+.planCta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  color: var(--primary-purple);
+  border: 1px solid var(--primary-purple);
+  transition: background 0.2s ease;
+}
+
+.planCta:hover {
+  background: rgba(107, 70, 193, 0.08);
+}
+
+.planHighlight .planCta {
+  background: var(--primary-purple);
+  color: #fff;
+}
+
+.planCta:focus-visible,
+.caseLink:focus-visible {
+  outline: 2px solid var(--primary-purple);
+  outline-offset: 2px;
+}
+
+.note {
+  margin: 18px auto 0;
+  max-width: 760px;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ── Case studies ── */
+.caseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.case {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  min-width: 0;
+}
+
+.caseIndustry {
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--primary-purple);
+  background: rgba(107, 70, 193, 0.1);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.caseResult {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+.caseTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.caseDesc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.caseLink {
+  margin-top: auto;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-purple);
+  text-decoration: none;
+}
+
+/* ── Industries ── */
+.industryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.industry {
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  min-width: 0;
+}
+
+.industry h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.industry p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ── Areas served ── */
+.areaList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.areaList li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.pin {
+  color: var(--primary-purple);
+}
+
+@media (max-width: 600px) {
+  .block { padding: 0 16px 16px; }
+  .plan, .case { padding: 22px 18px; }
+  .planPrice { font-size: 1.6rem; }
+}

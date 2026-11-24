@@ -25,6 +25,7 @@ import {
   Megaphone
 } from 'lucide-react';
 import styles from './page.module.css';
+import { serviceNames } from '@/lib/serviceExtras';
 
 // ==========================================
 // 1. Dynamic Regional Location Typewriter
@@ -428,14 +429,14 @@ export function CategoryAiOverviewBox({
           <div className={styles.overviewContentLeft}>
             <div className={styles.overviewEyebrowPill}>
               <Sparkles size={14} />
-              <span>ENTERPRISE-GRADE {serviceTitle.toUpperCase()} IN MANGALORE</span>
+              <span>{serviceNames(serviceTitle).name.toUpperCase()} IN MANGALORE</span>
             </div>
 
             <h2 className={styles.overviewHeading}>
-              What defines an enterprise-grade{' '}
               <span className={styles.heroHighlightGradient}>
-                {serviceTitle} in Mangalore?
-              </span>
+                {serviceNames(serviceTitle).name} in Mangalore:
+              </span>{' '}
+              What&apos;s Included
             </h2>
 
             <p className={styles.overviewParagraph}>
@@ -446,7 +447,7 @@ export function CategoryAiOverviewBox({
           <div className={styles.overviewGraphicRight}>
             <img 
               src={graphicUrl || '/assets/images/digital-marketing-laptop-3d.png'} 
-              alt={`Enterprise-Grade ${serviceTitle} in Mangalore - Zaviroq`} 
+              alt={`${serviceNames(serviceTitle).name} in Mangalore - Zaviroq`}
               className={styles.overviewLaptopImg} 
             />
           </div>
@@ -480,7 +481,7 @@ export function CategoryAiOverviewBox({
       </div>
 
       <h3 className={styles.aiOverviewTitle}>
-        What defines an enterprise-grade {serviceTitle} in Mangalore?
+        {serviceNames(serviceTitle).name} in Mangalore: What&apos;s Included
       </h3>
 
       <p className={styles.aiOverviewText}>{definition}</p>

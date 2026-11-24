@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import styles from '../page.module.css';
 import ImageUploadField from '../components/ImageUploadField';
+import ServiceExtrasEditor from './ServiceExtrasEditor';
 import { categoryEnhancedData } from '@/data/categoryEnhancedData';
 import { 
   Send, Plus, Trash2, Edit3, Search, X, 
@@ -556,6 +557,7 @@ function ServicesAdminContent() {
         { id: 'process', label: '🏛️ 4 Pillars & 3D Visual' },
         { id: 'modules', label: '🧩 Modules Carousel & 3D Icons' },
         { id: 'comparison', label: '⚖️ Comparison' },
+        { id: 'extras', label: '💰 Pricing, Results & Areas' },
         { id: 'faqs', label: '💬 FAQs & Visual' },
         { id: 'cta', label: '📣 CTA Banner' },
         { id: 'seo', label: '🔍 SEO & Meta' }
@@ -568,6 +570,7 @@ function ServicesAdminContent() {
         { id: 'deliverables', label: '📦 Deliverables & Specs' },
         { id: 'process', label: '⚡ 4-Stage Process' },
         { id: 'comparison', label: '⚖️ Comparison' },
+        { id: 'extras', label: '💰 Pricing, Results & Areas' },
         { id: 'faqs', label: '💬 FAQs & Visual' },
         { id: 'cta', label: '📣 CTA Banner' },
         { id: 'seo', label: '🔍 SEO & Meta' }
@@ -2083,6 +2086,13 @@ function ServicesAdminContent() {
                 {/* ══════════════════════════════════════════════════════════════════
                     TAB: FAQS & 3D SPEECH BUBBLE
                 ══════════════════════════════════════════════════════════════════ */}
+                {modalTab === 'extras' && (
+                  <ServiceExtrasEditor
+                    data={editingItem.data}
+                    onChange={(next) => setEditingItem({ ...editingItem, data: next })}
+                  />
+                )}
+
                 {modalTab === 'faqs' && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>

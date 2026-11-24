@@ -8,6 +8,8 @@ import { getLiveServicesCatalogAsync, getLiveServicesCatalog } from '@/lib/servi
 import { getLivePageData } from '@/lib/pagesData';
 import { keywordHeading, fallbackServiceTitle } from '@/lib/seoHeading';
 import { BUSINESS } from '@/lib/businessInfo';
+import { serviceNames, ServiceExtras as ServiceExtrasData } from '@/lib/serviceExtras';
+import ServiceExtras, { SectionHeaderClasses } from '../../ServiceExtras';
 import { routing } from '@/i18n/routing';
 import RevealOnScroll from '../../../RevealOnScroll';
 import { CategoryFaqAccordion, CategoryDiagnosticMatrix } from '../CategoryInteractiveWidgets';
@@ -570,6 +572,16 @@ export default async function SubServicePage({ params }: Props) {
   const sub = parent.subservices.find((s) => s.slug === subservice);
   if (!sub) notFound();
 
+  // "Local SEO" → name "Local SEO Services", topic "Local SEO" (plain, keyword-led headings)
+  const subNames = serviceNames(sub.title);
+  const extrasHeader: SectionHeaderClasses = {
+    sectionHeader: styles.sectionHeader,
+    eyebrow: styles.productionEyebrowPill,
+    sectionTitle: styles.sectionTitle,
+    sectionSubtitle: styles.sectionSubtitle,
+    gradient: styles.heroHighlightGradient,
+  };
+
   // Schema.org Structured Data
   const jsonLdService = {
     '@context': 'https://schema.org',
@@ -808,13 +820,13 @@ export default async function SubServicePage({ params }: Props) {
             <span>PRODUCTION FRAMEWORK</span>
           </div>
           <h2 className={styles.sectionTitle}>
-            Enterprise {sub.title}{' '}
+            What&apos;s Included in Our{' '}
             <span className={styles.heroHighlightGradient}>
-              Deliverables
+              {subNames.name}
             </span>
           </h2>
           <p className={styles.sectionSubtitle}>
-            Every module is engineered by senior subject-matter practitioners to eliminate customer bottlenecks, elevate brand authority, and accelerate sales velocity.
+            The work we deliver as part of {subNames.topic}, so you know exactly what you&apos;re paying for.
           </p>
         </section>
 
@@ -829,13 +841,13 @@ export default async function SubServicePage({ params }: Props) {
             <span>DELIVERY ENGINE</span>
           </div>
           <h2 className={styles.sectionTitle}>
-            Our 4-Stage {sub.title}{' '}
+            How Our {subNames.topic}{' '}
             <span className={styles.heroHighlightGradient}>
-              Execution Process
+              Process Works
             </span>
           </h2>
           <p className={styles.sectionSubtitle}>
-            A disciplined, revenue-focused engineering lifecycle from initial commercial intent discovery to continuous performance attribution.
+            The four steps we follow, from understanding your business to reporting on results.
           </p>
         </section>
 
@@ -850,6 +862,9 @@ export default async function SubServicePage({ params }: Props) {
         </div>
       </RevealOnScroll>
 
+      {/* ── OPTIONAL: PRICING + CLIENT RESULTS (shown only when filled in the admin panel) ── */}
+      <ServiceExtras extras={sub as unknown as ServiceExtrasData} names={subNames} header={extrasHeader} slot="top" />
+
       {/* ── MARKET COMPARISON MATRIX ── */}
       {!(parent.slug === 'seo' && sub.slug === 'local-seo') && (
         <RevealOnScroll delay={80} yOffset={30}>
@@ -859,13 +874,13 @@ export default async function SubServicePage({ params }: Props) {
               <span>MARKET COMPARISON</span>
             </div>
             <h2 className={styles.sectionTitle}>
-              Why Generic Agencies &amp; Freelancers{' '}
+              Why Choose Zaviroq for{' '}
               <span className={styles.heroHighlightGradient}>
-                Fail vs. Zaviroq
+                {subNames.name}
               </span>
             </h2>
             <p className={styles.sectionSubtitle}>
-              A clear comparison between low-cost shortcuts and our commercial, performance-driven engineering model.
+              How our approach compares with low-cost shortcuts and typical agencies.
             </p>
           </section>
 
@@ -875,6 +890,9 @@ export default async function SubServicePage({ params }: Props) {
         </RevealOnScroll>
       )}
 
+      {/* ── OPTIONAL: INDUSTRIES + AREAS SERVED (shown only when filled in the admin panel) ── */}
+      <ServiceExtras extras={sub as unknown as ServiceExtrasData} names={subNames} header={extrasHeader} slot="bottom" />
+
       {/* ── FREQUENTLY ASKED QUESTIONS (2-Column with 3D Speech Bubble) ── */}
       <RevealOnScroll delay={80} yOffset={30}>
         <section className={styles.sectionHeader}>
@@ -883,9 +901,9 @@ export default async function SubServicePage({ params }: Props) {
             <span>CLEAR ANSWERS</span>
           </div>
           <h2 className={styles.sectionTitle}>
-            Frequently Asked{' '}
+            {subNames.topic}{' '}
             <span className={styles.heroHighlightGradient}>
-              Questions
+              FAQs
             </span>
           </h2>
           <p className={styles.sectionSubtitle}>

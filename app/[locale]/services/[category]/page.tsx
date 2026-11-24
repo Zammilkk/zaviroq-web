@@ -8,6 +8,8 @@ import { getLiveServicesCatalogAsync, getLiveServicesCatalog } from '@/lib/servi
 import { categoryEnhancedData } from '@/data/categoryEnhancedData';
 import { keywordHeading, fallbackServiceTitle } from '@/lib/seoHeading';
 import { BUSINESS } from '@/lib/businessInfo';
+import { serviceNames, ServiceExtras as ServiceExtrasData } from '@/lib/serviceExtras';
+import ServiceExtras, { SectionHeaderClasses } from '../ServiceExtras';
 import { routing } from '@/i18n/routing';
 import { 
   CategoryPillarsTabs, 
@@ -304,6 +306,16 @@ export default async function CategoryPage({ params }: Props) {
   }
 
   const enhanced = categoryEnhancedData[data.slug] || categoryEnhancedData['digital-marketing'];
+  // "SEO Services" → name "SEO Services", topic "SEO" (used in plain, keyword-led headings)
+  const names = serviceNames(data.shortTitle || data.title);
+  const extras = data as unknown as ServiceExtrasData;
+  const extrasHeader: SectionHeaderClasses = {
+    sectionHeader: styles.sectionHeader,
+    eyebrow: styles.productionEyebrowPill,
+    sectionTitle: styles.sectionTitle,
+    sectionSubtitle: styles.sectionSubtitle,
+    gradient: styles.heroHighlightGradient,
+  };
 
   // Schema.org Structured Data
   const jsonLdProfessionalService = {
@@ -535,14 +547,13 @@ export default async function CategoryPage({ params }: Props) {
             <span>PRODUCTION FRAMEWORK</span>
           </div>
           <h2 className={styles.sectionTitle}>
-            The 4 Pillars of{' '}
+            How We Deliver{' '}
             <span className={styles.heroHighlightGradient}>
-              {data.shortTitle}
-            </span>{' '}
-            Mastery
+              {names.name}
+            </span>
           </h2>
           <p className={styles.sectionSubtitle}>
-            A structured, performance-driven framework that combines strategy, data, and creative execution to deliver a measurable business advantage.
+            The four parts of our {names.topic} work, from strategy and setup to reporting on results.
           </p>
         </section>
 
@@ -557,32 +568,25 @@ export default async function CategoryPage({ params }: Props) {
             <span>SPECIALIZED CAPABILITIES</span>
           </div>
           <h2 className={styles.sectionTitle}>
-            {data.slug === 'digital-marketing' ? (
-              <>
-                High-Impact Digital{' '}
-                <span className={styles.heroHighlightGradient}>
-                  Marketing Modules
-                </span>
-              </>
-            ) : (
-              <>
-                High-Impact{' '}
-                <span className={styles.heroHighlightGradient}>
-                  {data.shortTitle} Modules
-                </span>
-              </>
-            )}
+            Our{' '}
+            <span className={styles.heroHighlightGradient}>
+              {names.name}
+            </span>{' '}
+            in Mangalore
           </h2>
           <p className={styles.sectionSubtitle}>
-            Each module is engineered to address specific commercial bottlenecks and accelerate a qualified pipeline.
+            Choose a single service or combine them. Each one has its own page with what&apos;s included and how it works.
           </p>
         </section>
 
-        <CategoryModulesCarousel 
+        <CategoryModulesCarousel
           subservices={data.subservices}
           parentSlug={data.slug}
         />
       </RevealOnScroll>
+
+      {/* ── OPTIONAL: PRICING + CLIENT RESULTS (shown only when filled in the admin panel) ── */}
+      <ServiceExtras extras={extras} names={names} header={extrasHeader} slot="top" />
 
       {/* ── DIAGNOSTIC MATRIX: TRADITIONAL AGENCIES VS ZAVIROQ (Matches Image 1) ── */}
       <RevealOnScroll delay={80} yOffset={30}>
@@ -592,13 +596,13 @@ export default async function CategoryPage({ params }: Props) {
             <span>MARKET COMPARISON</span>
           </div>
           <h2 className={styles.sectionTitle}>
-            Why Traditional Mangalore Agencies{' '}
+            Why Choose Zaviroq for{' '}
             <span className={styles.heroHighlightGradient}>
-              Fail vs. Zaviroq
+              {names.name}
             </span>
           </h2>
           <p className={styles.sectionSubtitle}>
-            A clear comparison between legacy marketing agencies in Coastal Karnataka and our performance-engineering model.
+            How our approach compares with what many businesses in Mangalore get from a typical agency.
           </p>
         </section>
 
@@ -613,15 +617,13 @@ export default async function CategoryPage({ params }: Props) {
             <span>WHY REGIONAL LEADERS CHOOSE ZAVIROQ</span>
           </div>
           <h2 className={styles.sectionTitle}>
-            Engineered for{' '}
+            Common {names.topic}{' '}
             <span className={styles.heroHighlightGradient}>
-              Revenue,
+              Problems We Solve
             </span>
-            <br />
-            Not Vanity Numbers
           </h2>
           <p className={styles.sectionSubtitle}>
-            How we solve the most common frustrations experienced with generic digital marketing agencies.
+            The issues businesses most often bring to us, and how we fix each one.
           </p>
         </section>
 
@@ -693,6 +695,9 @@ export default async function CategoryPage({ params }: Props) {
         </div>
       </RevealOnScroll>
 
+      {/* ── OPTIONAL: INDUSTRIES + AREAS SERVED (shown only when filled in the admin panel) ── */}
+      <ServiceExtras extras={extras} names={names} header={extrasHeader} slot="bottom" />
+
       {/* ── FREQUENTLY ASKED QUESTIONS (Matches Image 3) ── */}
       <RevealOnScroll delay={80} yOffset={30}>
         <section className={styles.sectionHeader}>
@@ -701,9 +706,9 @@ export default async function CategoryPage({ params }: Props) {
             <span>CLEAR ANSWERS</span>
           </div>
           <h2 className={styles.sectionTitle}>
-            Frequently Asked{' '}
+            {names.topic}{' '}
             <span className={styles.heroHighlightGradient}>
-              Questions
+              FAQs
             </span>
           </h2>
           <p className={styles.sectionSubtitle}>
