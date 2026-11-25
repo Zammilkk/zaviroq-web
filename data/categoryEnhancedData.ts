@@ -993,7 +993,7 @@ export const categoryEnhancedData: Record<string, EnhancedCategoryData> = {
     keyTakeaways: [
       '24/7 intelligent WhatsApp and web chatbot responding to customer inquiries in seconds.',
       'Automated lead qualification and instant appointment booking without human intervention.',
-      'Saves 80+ hours of manual repetitive staff labor per month, cutting overhead costs.'
+      'Cuts hours of manual, repetitive staff work every week, so your team can focus on customers.'
     ],
     pillars: [
       {
@@ -1072,7 +1072,7 @@ export const categoryEnhancedData: Record<string, EnhancedCategoryData> = {
       {
         area: 'Commercial ROI',
         typical: 'Leaves businesses with high monthly software bills for complex tools that staff don\'t know how to use.',
-        zaviroq: 'Delivers turnkey, intuitive workflows that save 80+ hours of staff labor each month and achieve ROI in under 45 days.'
+        zaviroq: 'Delivers simple, reliable workflows that take repetitive tasks off your team, measured against the time they save.'
       }
     ]
   },
