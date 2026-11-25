@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next';
 import { servicesMasterData } from '@/data/servicesMasterData';
-import locationsConfigs from '@/data/locationsConfigs.json';
 import { allBlogPosts } from '@/lib/blogData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -32,17 +31,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .map((s) => `/services/${c.slug}/${s.slug}`)
   );
 
-  // Programmatic Location Pages
-  const locationRoutes = (locationsConfigs as Array<{ slug: string }>).map(
-    (loc) => `/location/${loc.slug}`
-  );
+  // Location pages (/location/...) are noindex for now, so they're left out of the sitemap.
 
   const allRoutes = [
     ...coreRoutes,
     ...blogRoutes,
     ...parentServiceRoutes,
     ...subServiceRoutes,
-    ...locationRoutes,
   ];
 
   // Real last-modified dates for blog posts (from their publish date);

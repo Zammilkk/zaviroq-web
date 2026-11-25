@@ -67,8 +67,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: loc.metaDesc,
       images: ['https://www.zaviroq.com/og-image.png'],
     },
+    // Hidden from search: Zaviroq has one office (Mangaluru) and these pages are too thin to rank.
+    // Links are still followed. Set index back to true (and re-add to the sitemap) if they're expanded.
     robots: {
-      index: true,
+      index: false,
       follow: true,
     },
   };
