@@ -1,4 +1,5 @@
 import { getServiceSupabase } from './supabaseServer';
+import newBlogPosts from "@/data/blogPosts.json";
 
 export interface BlogBullet {
   title: string;
@@ -33,7 +34,7 @@ export interface BlogPost {
   content: string[];
 }
 
-export const allBlogPosts: BlogPost[] = [
+const basePosts: BlogPost[] = [
   {
     id: 'post-1',
     slug: 'how-seo-can-grow-your-business-in-2026',
@@ -396,6 +397,9 @@ export const allBlogPosts: BlogPost[] = [
     ]
   }
 ];
+
+// Newer posts (added with scripts/add-blog-posts.mjs) come first.
+export const allBlogPosts: BlogPost[] = [...(newBlogPosts as BlogPost[]), ...basePosts];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return allBlogPosts.find((p) => p.slug === slug || p.id === slug);
