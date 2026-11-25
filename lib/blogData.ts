@@ -38,7 +38,7 @@ export const allBlogPosts: BlogPost[] = [
     id: 'post-1',
     slug: 'how-seo-can-grow-your-business-in-2026',
     title: 'How SEO Can Grow Your Business in 2026',
-    excerpt: 'SEO continues to be one of the most powerful and cost-effective ways to get more visibility, traffic, and customers online. Here’s how you can leverage it in 2026 for real business growth.',
+    excerpt: 'SEO is one of the most cost-effective ways to get found by customers online. Here is how to use it in 2026 for real business growth.',
     category: 'Digital Marketing',
     date: 'Nov 20, 2026',
     readTime: '6 min read',
@@ -322,7 +322,7 @@ export const allBlogPosts: BlogPost[] = [
   {
     id: 'post-7',
     slug: 'digital-marketing-for-hotels-direct-bookings',
-    title: 'Digital Marketing for Hotels: Attract More Guests & Direct Bookings',
+    title: 'Digital Marketing for Hotels: Get More Direct Bookings',
     excerpt: 'Proven digital strategies to increase hotel visibility, get more direct bookings, and build a stronger brand online.',
     category: 'Industry Insights',
     date: 'Nov 08, 2026',

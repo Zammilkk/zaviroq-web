@@ -12,7 +12,7 @@ export const revalidate = 300; // cached; refreshed every 5 min and on admin sav
 
 export const metadata: Metadata = {
   title: 'Privacy & Data Governance Policy | Zaviroq',
-  description: 'Read the comprehensive data privacy and compliance framework for Zaviroq. Transparent data processing aligned with India DPDP, UAE Decree-Law No. 45, and Saudi PDPL.',
+  description: "Zaviroq privacy policy: what data we collect, how we use and protect it, and your rights under India's DPDP Act and UAE and Saudi data laws.",
   alternates: {
     canonical: 'https://www.zaviroq.com/privacy',
   },

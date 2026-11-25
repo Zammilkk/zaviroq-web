@@ -8,6 +8,7 @@ import { getLiveServicesCatalogAsync, getLiveServicesCatalog } from '@/lib/servi
 import { getLivePageData } from '@/lib/pagesData';
 import { keywordHeading, fallbackServiceTitle } from '@/lib/seoHeading';
 import { BUSINESS } from '@/lib/businessInfo';
+import { honestStats, honestFloatingMetric } from '@/lib/honestStats';
 import { serviceNames, ServiceExtras as ServiceExtrasData } from '@/lib/serviceExtras';
 import ServiceExtras, { SectionHeaderClasses } from '../../ServiceExtras';
 import { routing } from '@/i18n/routing';
@@ -367,70 +368,12 @@ function getSubserviceHeroGraphic(parentSlug: string) {
 
 // Helper: Floating Metric Badge
 function getSubserviceFloatingMetric(parentSlug: string) {
-  switch (parentSlug) {
-    case 'digital-marketing': return { val: '+280%', label: 'Topical Authority Lift' };
-    case 'seo': return { val: 'Top 3', label: 'Google Maps 3-Pack' };
-    case 'paid-advertising': return { val: 'ROI+', label: 'Performance ROAS' };
-    case 'social-media-marketing': return { val: 'Growth', label: 'Inbound Inquiry Lift' };
-    case 'website-design': return { val: '+38%', label: 'Conversion Rate Lift' };
-    case 'website-development': return { val: '< 0.8s', label: 'Mobile Page Speed' };
-    case 'ecommerce-development': return { val: '+240%', label: 'Checkout Velocity' };
-    case 'branding': return { val: '100%', label: 'Vector Brand Assets' };
-    case 'video-production': return { val: '+350%', label: 'Video Watch Time' };
-    case 'email-marketing': return { val: '38%', label: 'Average Open Rate' };
-    case 'ai-automation': return { val: '15+ Hrs', label: 'Weekly Time Saved' };
-    case 'business-software': return { val: '99.9%', label: 'Operational Uptime' };
-    default: return { val: '↑ Verified', label: 'Performance Metric' };
-  }
+  return honestFloatingMetric(parentSlug);
 }
 
 // Helper: 4 Impact Stats by Category
 function getSubserviceStats(parentSlug: string) {
-  switch (parentSlug) {
-    case 'digital-marketing':
-    case 'paid-advertising':
-    case 'social-media-marketing':
-    case 'email-marketing':
-      return [
-        { number: 'High-ROI', label: 'Targeted ROAS', desc: 'Achieved across high-intent search and conversion campaigns.' },
-        { number: '+280%', label: 'Qualified Pipeline', desc: 'Inbound buyer inquiry growth achieved within 60 days.' },
-        { number: '-38%', label: 'CPA Reduction', desc: 'Cost-per-acquisition decrease through negative keyword sculpting.' },
-        { number: '99.4%', label: 'Attribution Accuracy', desc: 'Server-side conversion API tracking for transparent ROI.' }
-      ];
-    case 'seo':
-      return [
-        { number: 'Top 3', label: 'Google Maps 3-Pack', desc: 'Top-tier local 3-pack visibility for commercial buyer searches in Mangalore.' },
-        { number: 'Significant', label: 'Organic Search Lift', desc: 'Average organic impression and click growth within 90 days.' },
-        { number: '< 1.2s', label: 'LCP Page Speed', desc: 'Sub-second mobile loading speeds engineered for Google indexing.' },
-        { number: 'High', label: 'Rankings Stability', desc: 'Topical cluster ranking retention across Google core algorithm updates.' }
-      ];
-    case 'website-design':
-    case 'website-development':
-    case 'ecommerce-development':
-      return [
-        { number: '< 0.8s', label: 'Average Page Load', desc: 'Sub-second mobile LCP speed engineered with Next.js & React.' },
-        { number: 'Elevated', label: 'Conversion Velocity', desc: 'Lift in checkout and enquiry completions from responsive UI/UX.' },
-        { number: '100%', label: 'Clean Architecture', desc: 'Zero template bloat, accessible semantic HTML, and enterprise code.' },
-        { number: '99.9%', label: 'Uptime SLA', desc: 'High-availability cloud infrastructure with automated monitoring.' }
-      ];
-    case 'branding':
-    case 'video-production':
-      return [
-        { number: '+290%', label: 'Brand Recall Lift', desc: 'Measurable increase in customer recognition and commercial trust.' },
-        { number: '98.6%', label: 'Audience Retention', desc: 'High engagement and completion rates on commercial video assets.' },
-        { number: '100%', label: 'Vector Fidelity', desc: 'Scalable master vector assets and complete brand governance guides.' },
-        { number: '5.0 ★', label: 'Client Satisfaction', desc: 'Verified executive satisfaction across Coastal Karnataka and GCC.' }
-      ];
-    case 'ai-automation':
-    case 'business-software':
-    default:
-      return [
-        { number: '15+ Hrs', label: 'Weekly Time Saved', desc: 'Manual administrative hours eliminated per team member via automation.' },
-        { number: '99.9%', label: 'Data Accuracy', desc: 'Zero human error in automated CRM, invoice, and workflow pipelines.' },
-        { number: '< 1.2s', label: 'AI Execution Speed', desc: 'Autonomous AI agent response time for customer and operational queries.' },
-        { number: '3.8x', label: 'Operational ROI', desc: 'Measurable reduction in software licensing and operational overhead.' }
-      ];
-  }
+  return honestStats(parentSlug);
 }
 
 // Helper: Detailed Deliverable Specs

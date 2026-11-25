@@ -95,16 +95,6 @@ export function CategoryPillarsTabs({
     }
   };
 
-  const getGainPill = (index: number) => {
-    switch (index) {
-      case 0: return 'Conversion Optimization';
-      case 1: return 'Authority & Relevance';
-      case 2: return 'Pipeline Velocity';
-      case 3: return 'Attribution & Tracking';
-      default: return 'Verified Impact';
-    }
-  };
-
   return (
     <div className={styles.pillarsContainer}>
       {/* 4 Horizontal Tab Buttons */}
@@ -167,11 +157,10 @@ export function CategoryPillarsTabs({
             </div>
 
             <div className={styles.pillarFloatingMetricCard}>
-              <div className={styles.pillarMetricVal}>{activePillar.metric || '4.2x'}</div>
-              <div className={styles.pillarMetricLabel}>{activePillar.metricLabel || 'Average Client ROAS'}</div>
-              <div className={styles.pillarMetricGainBadge}>
-                {(activePillar as any).gainBadge || getGainPill(activeIndex)}
-              </div>
+              {/* Step indicator instead of unproven result figures */}
+              <div className={styles.pillarMetricVal}>{`Step ${String(activeIndex + 1).padStart(2, '0')}`}</div>
+              <div className={styles.pillarMetricLabel}>{`of ${pillars.length} in our process`}</div>
+              <div className={styles.pillarMetricGainBadge}>Included in every plan</div>
             </div>
           </div>
         </div>

@@ -22,13 +22,13 @@ import { getLivePageData } from '@/lib/pagesData';
 export const revalidate = 300; // cached; refreshed every 5 min and on admin save
 
 export const metadata: Metadata = {
-  title: 'Digital Growth Solutions for Diverse Industries | Zaviroq',
-  description: 'Industry-focused digital marketing, SEO, web development, and performance technology designed for real business outcomes across Real Estate, Healthcare, E-Commerce, Hospitality, and Corporate B2B.',
+  title: 'Digital Marketing by Industry in Mangalore | Zaviroq',
+  description: 'Digital marketing, SEO, websites and ads for real estate, healthcare, hotels, e-commerce, education and B2B businesses in Mangalore and beyond.',
   alternates: {
     canonical: 'https://www.zaviroq.com/industries',
   },
   openGraph: {
-    title: 'Digital Growth Solutions for Diverse Industries | Zaviroq',
+    title: 'Digital Marketing by Industry in Mangalore | Zaviroq',
     description: 'Industry-focused digital marketing, SEO, and web development strategies tailored for real business growth.',
     url: 'https://www.zaviroq.com/industries',
     siteName: 'Zaviroq',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Digital Growth Solutions for Diverse Industries | Zaviroq',
+    title: 'Digital Marketing by Industry in Mangalore | Zaviroq',
     description: 'Industry-focused digital marketing, SEO, and web development strategies tailored for real business growth.',
     images: ['https://www.zaviroq.com/og-image.png'],
   },
