@@ -323,7 +323,7 @@ function getSubserviceEyebrow(slug: string, shortDesc: string) {
     case 'ecommerce-seo': return 'E-Commerce Catalog & Transactional Search';
     case 'google-ads': return 'Precision Pay-Per-Click & High-ROAS Search';
     case 'meta-ads': return 'Full-Funnel Meta & Social Performance Ads';
-    case 'ui-ux-design': return 'Award-Winning Conversion-First UI/UX Design';
+    case 'ui-ux-design': return 'Conversion-First UI/UX Design';
     case 'custom-website-development': return 'Full-Stack Web Engineering & Next.js Architecture';
     case 'shopify-development': return 'High-Velocity Shopify Stores & Checkout';
     case 'logo-design': return 'Distinctive Corporate Logo & Visual Identity';

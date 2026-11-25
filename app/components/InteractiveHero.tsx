@@ -106,7 +106,11 @@ export default function InteractiveHero({ content }: { content?: HeroContent }) 
             <React.Fragment key={i}>
               {i > 0 && <div className={styles.statDivider}></div>}
               <div className={styles.statBox}>
-                <div className={styles.statVal}><AnimatedNumber end={stat.value} suffix={stat.suffix} /></div>
+                <div className={styles.statVal}>
+                  {typeof stat.value === 'number'
+                    ? <AnimatedNumber end={stat.value} suffix={stat.suffix} />
+                    : <>{stat.value}{stat.suffix || ''}</>}
+                </div>
                 <div className={styles.statLabel}>{stat.label}</div>
               </div>
             </React.Fragment>

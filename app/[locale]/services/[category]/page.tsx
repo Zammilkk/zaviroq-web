@@ -188,7 +188,7 @@ function getCategoryAgencyPill(slug: string) {
     case 'seo': return 'Top-Ranked Search Engine Optimization Agency';
     case 'paid-advertising': return 'Premier Google Ads & PPC Agency';
     case 'social-media-marketing': return 'High-Growth Social Media Agency';
-    case 'website-design': return 'Award-Winning UI/UX & Web Design Studio';
+    case 'website-design': return 'Custom Website Design Studio';
     case 'website-development': return 'Full-Stack Web Engineering Agency';
     case 'ecommerce-development': return 'Enterprise E-Commerce Architects';
     case 'branding': return 'Strategic Brand Identity & Creative Studio';

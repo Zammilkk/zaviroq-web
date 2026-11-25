@@ -1,6 +1,7 @@
 export interface HeroStat {
-  value: number;
-  suffix: string;
+  /** A number animates as a counter (e.g. 120 + "+"); text is shown as-is (e.g. "Free"). */
+  value: number | string;
+  suffix?: string;
   label: string;
 }
 
@@ -152,10 +153,10 @@ export const defaultHomepageData: HomepageFullData = {
     secondaryCtaText: "Our Services",
     secondaryCtaLink: "/services",
     stats: [
-      { value: 360, suffix: "+", label: "Projects Delivered" },
-      { value: 50, suffix: "+", label: "Happy Clients" },
-      { value: 3, suffix: "x", label: "Average Growth" },
-      { value: 100, suffix: "%", label: "Results Focused" }
+      { value: "Free", label: "Strategy Consultation" },
+      { value: "Monthly", label: "Clear Reporting" },
+      { value: "All-in-One", label: "Web, SEO & Ads" },
+      { value: "Mangaluru", label: "Based In" }
     ]
   },
   clients_section: {

@@ -55,9 +55,9 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     spotlightHighlight: 'Marketing',
     spotlightDesc: 'End-to-end digital growth for real estate brands — from lead generation and project promotions to a high-performing online presence.',
     spotlightStats: [
-      { val: '3.8x', label: 'Lead Growth', icon: 'BarChart3' },
-      { val: '-42%', label: 'Cost Per Lead', icon: 'Percent' },
-      { val: '+65%', label: 'Site Conversions', icon: 'Target' }
+      { val: 'Google Ads', label: 'Project Lead Campaigns', icon: 'BarChart3' },
+      { val: 'Landing Pages', label: 'Site-Visit Bookings', icon: 'Percent' },
+      { val: 'Local SEO', label: 'Buyer Searches', icon: 'Target' }
     ],
     ctaText: 'Explore Real Estate Solutions'
   },
@@ -72,9 +72,9 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     spotlightHighlight: 'Growth',
     spotlightDesc: 'High-converting itinerary booking engines, international PPC campaigns, and inspiring visual storytelling designed to maximize tourist bookings.',
     spotlightStats: [
-      { val: '4.2x', label: 'Direct Bookings', icon: 'BarChart3' },
-      { val: '-35%', label: 'Booking CPA', icon: 'Percent' },
-      { val: '120k+', label: 'Global Travelers', icon: 'Target' }
+      { val: 'Booking Website', label: 'Direct Bookings', icon: 'BarChart3' },
+      { val: 'Meta Ads', label: 'Traveller Campaigns', icon: 'Percent' },
+      { val: 'SEO', label: 'Destination Searches', icon: 'Target' }
     ],
     ctaText: 'Explore Tourism Solutions'
   },
@@ -89,9 +89,9 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     spotlightHighlight: 'Strategy',
     spotlightDesc: 'Luxury boutique hotel positioning, commission-free direct booking funnels, and local SEO that outranks third-party OTAs.',
     spotlightStats: [
-      { val: '+88%', label: 'Direct Bookings', icon: 'BarChart3' },
-      { val: '₹1.8Cr+', label: 'OTA Commission Saved', icon: 'Percent' },
-      { val: '4.9★', label: 'Guest Sentiment', icon: 'Target' }
+      { val: 'Direct Booking', label: 'Commission-Free Website', icon: 'BarChart3' },
+      { val: 'Google Maps', label: 'Hotel Discovery', icon: 'Percent' },
+      { val: 'Reviews', label: 'Guest Reputation', icon: 'Target' }
     ],
     ctaText: 'Explore Hospitality Solutions'
   },
@@ -104,11 +104,11 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     spotlightImage: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1200&auto=format&fit=crop',
     spotlightTitle: 'Healthcare & Clinic',
     spotlightHighlight: 'Acquisition',
-    spotlightDesc: 'HIPAA-compliant patient acquisition funnels, local doctor SEO, reputation management, and automated appointment scheduling.',
+    spotlightDesc: 'patient acquisition funnels, local doctor SEO, reputation management, and automated appointment scheduling.',
     spotlightStats: [
-      { val: '280+', label: 'Monthly Patient Calls', icon: 'BarChart3' },
-      { val: '-48%', label: 'Cost Per Inquiry', icon: 'Percent' },
-      { val: '99.4%', label: 'Verified Inquiries', icon: 'Target' }
+      { val: 'Google Maps', label: 'Patient Discovery', icon: 'BarChart3' },
+      { val: 'Appointments', label: 'Online Booking', icon: 'Percent' },
+      { val: 'Reviews', label: 'Patient Trust', icon: 'Target' }
     ],
     ctaText: 'Explore Healthcare Solutions'
   },
@@ -123,9 +123,9 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     spotlightHighlight: 'Manufacturing',
     spotlightDesc: 'Precision technical SEO for OEM catalogs, international distributor acquisition, and enterprise-grade procurement inquiry pipelines.',
     spotlightStats: [
-      { val: '₹24Cr+', label: 'B2B Pipeline Won', icon: 'BarChart3' },
-      { val: '14+', label: 'Export Markets', icon: 'Target' },
-      { val: '+135%', label: 'RFQ Inquiries', icon: 'Percent' }
+      { val: 'B2B SEO', label: 'RFQ Inquiries', icon: 'BarChart3' },
+      { val: 'Product Catalogue', label: 'Spec Sheets & Enquiries', icon: 'Target' },
+      { val: 'LinkedIn', label: 'Buyer Outreach', icon: 'Percent' }
     ],
     ctaText: 'Explore Manufacturing Solutions'
   },
@@ -140,9 +140,9 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     spotlightHighlight: 'Velocity',
     spotlightDesc: 'Headless Next.js and Shopify architectures, Google Shopping Performance Max mastery, and cart-recovery automation with high ROAS.',
     spotlightStats: [
-      { val: '5.4x', label: 'Average ROAS', icon: 'BarChart3' },
-      { val: '+74%', label: 'Checkout Rate', icon: 'Target' },
-      { val: '0.8s', label: 'Storefront Load Speed', icon: 'Percent' }
+      { val: 'Shopify', label: 'Online Store Builds', icon: 'BarChart3' },
+      { val: 'Product SEO', label: 'Category Rankings', icon: 'Target' },
+      { val: 'Meta Ads', label: 'Retargeting', icon: 'Percent' }
     ],
     ctaText: 'Explore E-Commerce Solutions'
   },
@@ -157,9 +157,9 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     spotlightHighlight: 'Enrollments',
     spotlightDesc: 'Admissions funnel engineering, institutional trust positioning, student inquiry retargeting, and regional multi-campus Google Ads.',
     spotlightStats: [
-      { val: '+165%', label: 'Application Volume', icon: 'BarChart3' },
-      { val: '-38%', label: 'CPA Per Application', icon: 'Percent' },
-      { val: 'High', label: 'Enrollment Rate', icon: 'Target' }
+      { val: 'Admissions', label: 'Enquiry Campaigns', icon: 'BarChart3' },
+      { val: 'Course Pages', label: 'Program Search', icon: 'Percent' },
+      { val: 'Social Media', label: 'Student Reach', icon: 'Target' }
     ],
     ctaText: 'Explore Education Solutions'
   },
@@ -174,9 +174,9 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     spotlightHighlight: 'Authority',
     spotlightDesc: 'Executive thought leadership, bespoke React web platforms, ABM LinkedIn advertising, and high-value decision-maker acquisition.',
     spotlightStats: [
-      { val: '3.6x', label: 'C-Suite Lead Growth', icon: 'BarChart3' },
-      { val: '98.5%', label: 'Topical Authority', icon: 'Target' },
-      { val: '₹8Cr+', label: 'Enterprise Contract Value', icon: 'Percent' }
+      { val: 'Corporate Website', label: 'Brand Credibility', icon: 'BarChart3' },
+      { val: 'LinkedIn', label: 'Thought Leadership', icon: 'Target' },
+      { val: 'B2B SEO', label: 'Lead Generation', icon: 'Percent' }
     ],
     ctaText: 'Explore Corporate Solutions'
   }

@@ -24,19 +24,19 @@
         "spotlightImage": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
-            "val": "3.8x",
+            "val": "Google Ads",
             "icon": "BarChart3",
-            "label": "Lead Growth"
+            "label": "Project Lead Campaigns"
           },
           {
-            "val": "-42%",
+            "val": "Landing Pages",
             "icon": "Percent",
-            "label": "Cost Per Lead"
+            "label": "Site-Visit Bookings"
           },
           {
-            "val": "+65%",
+            "val": "Local SEO",
             "icon": "Target",
-            "label": "Site Conversions"
+            "label": "Buyer Searches"
           }
         ],
         "spotlightTitle": "Real Estate",
@@ -54,19 +54,19 @@
         "spotlightImage": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
-            "val": "4.2x",
+            "val": "Booking Website",
             "icon": "BarChart3",
             "label": "Direct Bookings"
           },
           {
-            "val": "-35%",
+            "val": "Meta Ads",
             "icon": "Percent",
-            "label": "Booking CPA"
+            "label": "Traveller Campaigns"
           },
           {
-            "val": "120k+",
+            "val": "SEO",
             "icon": "Target",
-            "label": "Global Travelers"
+            "label": "Destination Searches"
           }
         ],
         "spotlightTitle": "Travel & Tourism",
@@ -84,19 +84,19 @@
         "spotlightImage": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
-            "val": "+88%",
+            "val": "Direct Booking",
             "icon": "BarChart3",
-            "label": "Direct Bookings"
+            "label": "Commission-Free Website"
           },
           {
-            "val": "₹1.8Cr+",
+            "val": "Google Maps",
             "icon": "Percent",
-            "label": "OTA Commission Saved"
+            "label": "Hotel Discovery"
           },
           {
-            "val": "4.9★",
+            "val": "Reviews",
             "icon": "Target",
-            "label": "Guest Sentiment"
+            "label": "Guest Reputation"
           }
         ],
         "spotlightTitle": "Hospitality & Hotels",
@@ -110,23 +110,23 @@
         "ctaText": "Explore Healthcare Solutions",
         "tagline": "Build trust, attract patients, and grow your practice.",
         "iconName": "HeartPulse",
-        "spotlightDesc": "HIPAA-compliant patient acquisition funnels, local doctor SEO, reputation management, and automated appointment scheduling.",
+        "spotlightDesc": "patient acquisition funnels, local doctor SEO, reputation management, and automated appointment scheduling.",
         "spotlightImage": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
-            "val": "280+",
+            "val": "Google Maps",
             "icon": "BarChart3",
-            "label": "Monthly Patient Calls"
+            "label": "Patient Discovery"
           },
           {
-            "val": "-48%",
+            "val": "Appointments",
             "icon": "Percent",
-            "label": "Cost Per Inquiry"
+            "label": "Online Booking"
           },
           {
-            "val": "99.4%",
+            "val": "Reviews",
             "icon": "Target",
-            "label": "Verified Inquiries"
+            "label": "Patient Trust"
           }
         ],
         "spotlightTitle": "Healthcare & Clinic",
@@ -144,19 +144,19 @@
         "spotlightImage": "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
-            "val": "₹24Cr+",
+            "val": "B2B SEO",
             "icon": "BarChart3",
-            "label": "B2B Pipeline Won"
-          },
-          {
-            "val": "14+",
-            "icon": "Target",
-            "label": "Export Markets"
-          },
-          {
-            "val": "+135%",
-            "icon": "Percent",
             "label": "RFQ Inquiries"
+          },
+          {
+            "val": "Product Catalogue",
+            "icon": "Target",
+            "label": "Spec Sheets & Enquiries"
+          },
+          {
+            "val": "LinkedIn",
+            "icon": "Percent",
+            "label": "Buyer Outreach"
           }
         ],
         "spotlightTitle": "Industrial & B2B",
@@ -174,19 +174,19 @@
         "spotlightImage": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
-            "val": "5.4x",
+            "val": "Shopify",
             "icon": "BarChart3",
-            "label": "Average ROAS"
+            "label": "Online Store Builds"
           },
           {
-            "val": "+74%",
+            "val": "Product SEO",
             "icon": "Target",
-            "label": "Checkout Rate"
+            "label": "Category Rankings"
           },
           {
-            "val": "0.8s",
+            "val": "Meta Ads",
             "icon": "Percent",
-            "label": "Storefront Load Speed"
+            "label": "Retargeting"
           }
         ],
         "spotlightTitle": "E-Commerce & Retail",
@@ -204,19 +204,19 @@
         "spotlightImage": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
-            "val": "+165%",
+            "val": "Admissions",
             "icon": "BarChart3",
-            "label": "Application Volume"
+            "label": "Enquiry Campaigns"
           },
           {
-            "val": "-38%",
+            "val": "Course Pages",
             "icon": "Percent",
-            "label": "CPA Per Application"
+            "label": "Program Search"
           },
           {
-            "val": "High",
+            "val": "Social Media",
             "icon": "Target",
-            "label": "Enrollment Rate"
+            "label": "Student Reach"
           }
         ],
         "spotlightTitle": "Education & Academic",
@@ -234,19 +234,19 @@
         "spotlightImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop",
         "spotlightStats": [
           {
-            "val": "3.6x",
+            "val": "Corporate Website",
             "icon": "BarChart3",
-            "label": "C-Suite Lead Growth"
+            "label": "Brand Credibility"
           },
           {
-            "val": "98.5%",
+            "val": "LinkedIn",
             "icon": "Target",
-            "label": "Topical Authority"
+            "label": "Thought Leadership"
           },
           {
-            "val": "₹8Cr+",
+            "val": "B2B SEO",
             "icon": "Percent",
-            "label": "Enterprise Contract Value"
+            "label": "Lead Generation"
           }
         ],
         "spotlightTitle": "Corporate & B2B",
