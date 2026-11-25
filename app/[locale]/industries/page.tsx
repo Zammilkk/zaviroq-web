@@ -18,6 +18,7 @@ import {
   IndustryGridAndSpotlight 
 } from './IndustriesInteractive';
 import { getLivePageData } from '@/lib/pagesData';
+import IndustriesDetails from './IndustriesDetails';
 
 export const revalidate = 300; // cached; refreshed every 5 min and on admin save
 
@@ -199,6 +200,9 @@ export default async function IndustriesPage({
           </div>
         </section>
       </RevealOnScroll>
+
+      {/* What we do for each industry + FAQs (server-rendered) */}
+      <IndustriesDetails />
 
       {/* ── 5. BOTTOM CTA BANNER (Luminous Purple Stage with 3D Growth Card) ── */}
       <RevealOnScroll delay={100} yOffset={30}>

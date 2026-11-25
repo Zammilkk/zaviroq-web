@@ -385,3 +385,86 @@
 @media (prefers-reduced-motion: reduce) {
   .faqQ::after, .cardBtn, .cardBtnGhost { transition: none; }
 }
+
+/* ── Index list (Services / Industries) ── */
+.index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  column-gap: clamp(24px, 3vw, 56px);
+  border-top: 1px solid var(--zx-line);
+  min-width: 0;
+}
+
+.indexItem {
+  padding: 26px 0 28px;
+  border-bottom: 1px solid var(--zx-line);
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+
+.indexName {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--zx-ink);
+}
+
+.indexLink {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(90deg, var(--zx-blue), var(--zx-violet));
+  background-size: 0 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.25s ease;
+  padding-bottom: 2px;
+}
+
+.indexLink:hover,
+.indexLink:focus-visible { background-size: 100% 2px; }
+
+.indexLink:focus-visible,
+.chip:focus-visible {
+  outline: 2px solid var(--zx-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.indexDesc {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--zx-muted);
+  max-width: 56ch;
+}
+
+.indexChips {
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--zx-line);
+  color: var(--zx-ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.chip:hover { border-color: var(--zx-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .indexLink, .chip { transition: none; }
+}

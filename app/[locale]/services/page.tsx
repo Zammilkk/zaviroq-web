@@ -3,6 +3,7 @@ import RevealOnScroll from '../RevealOnScroll';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import ServicesGrid from '../../components/ServicesGrid';
+import ServicesOverview from './ServicesOverview';
 import { servicesMasterData } from '@/data/servicesMasterData';
 import { getLiveServicesCatalogAsync } from '@/lib/servicesCatalog';
 import { getLivePageData } from '@/lib/pagesData';
@@ -134,7 +135,7 @@ export default async function ServicesPage({
               <div className={styles.heroImageContainer}>
                 <img 
                   src={hero.image || '/assets/images/services-bg.png'} 
-                  alt="Zaviroq Digital Solutions & Marketing Ecosystem" 
+                  alt="Zaviroq digital marketing and web development services in Mangalore" 
                   className={styles.heroImage} 
                 />
               </div>
@@ -149,6 +150,9 @@ export default async function ServicesPage({
         servicesList={servicesData?.servicesList}
         sectionHeader={servicesData?.sectionHeader}
       />
+
+      {/* Intro, all-services index, process and FAQs (server-rendered) */}
+      <ServicesOverview />
     </div>
   );
 }
