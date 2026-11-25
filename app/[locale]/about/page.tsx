@@ -4,6 +4,7 @@ import { ArrowRight, Layers } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import ThinkingSection from '../../components/ThinkingSection';
 import PremiumAbout from '../../components/PremiumAbout';
+import AboutStory from './AboutStory';
 import { getLivePageData } from '@/lib/pagesData';
 import type { Metadata } from 'next';
 
@@ -132,6 +133,9 @@ export default async function AboutPage({params}: {params: Promise<{locale: stri
         </div>
       </div>
       
+      {/* 📖 STORY, FOUNDER, HOW WE WORK, FAQs (shown only when filled in) */}
+      <AboutStory story={aboutData?.story} />
+
       {/* 🌟 THE THINKING BEHIND ZAVIROQ SECTION */}
       <ThinkingSection content={aboutData?.thinking} />
 
