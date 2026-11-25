@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Check, MapPin, Building2, Trophy, Tag, ArrowRight } from 'lucide-react';
 import {
   ServiceExtras as Extras,
   hasPricing,
@@ -21,35 +20,25 @@ interface Props {
   extras?: Extras;
   /** From serviceNames(): name = "SEO Services", topic = "SEO" */
   names: { name: string; topic: string };
-  header: SectionHeaderClasses;
+  /** Kept for API compatibility; these sections use their own 1600px editorial header. */
+  header?: SectionHeaderClasses;
   /** "top": pricing + results (after the service list). "bottom": industries + areas (before FAQs). */
   slot: 'top' | 'bottom';
 }
 
-function Header({ header, icon, eyebrow, title, accent, subtitle }: {
-  header: SectionHeaderClasses;
-  icon: React.ReactNode;
-  eyebrow: string;
-  title: string;
-  accent: string;
-  subtitle?: string;
-}) {
+function SplitHeader({ id, title, intro }: { id: string; title: string; intro?: string }) {
   return (
-    <div className={header.sectionHeader}>
-      <div className={header.eyebrow}>
-        {icon}
-        <span>{eyebrow}</span>
-      </div>
-      <h2 className={header.sectionTitle}>
-        {title}{' '}
-        <span className={header.gradient}>{accent}</span>
-      </h2>
-      {subtitle ? <p className={header.sectionSubtitle}>{subtitle}</p> : null}
-    </div>
+    <header className={s.head}>
+      <h2 id={id} className={s.headTitle}>{title}</h2>
+      {intro ? <p className={s.headIntro}>{intro}</p> : null}
+    </header>
   );
 }
 
-export default function ServiceExtras({ extras, names, header, slot }: Props) {
+const isHomeBase = (a: string) => /konaje/i.test(a);
+const isRemote = (a: string) => /remote|rest of india|worldwide|other cities|uae|saudi/i.test(a);
+
+export default function ServiceExtras({ extras, names, slot }: Props) {
   if (!extras) return null;
 
   if (slot === 'top') {
@@ -61,39 +50,28 @@ export default function ServiceExtras({ extras, names, header, slot }: Props) {
     return (
       <>
         {plans.length > 0 && (
-          <section id="pricing">
-            <Header
-              header={header}
-              icon={<Tag size={14} />}
-              eyebrow="PRICING"
-              title={pricing?.heading ? '' : `${names.topic}`}
-              accent={pricing?.heading || 'Pricing in Mangalore'}
-              subtitle={pricing?.intro}
-            />
-            <div className={s.block}>
-              <div className={s.planGrid}>
+          <section id="pricing" className={s.band} aria-labelledby="pricing-title">
+            <div className={s.inner}>
+              <SplitHeader id="pricing-title" title={pricing?.heading || `${names.topic} Pricing in Mangalore`} intro={pricing?.intro} />
+              <div className={s.sheet} style={{ ['--cols' as string]: String(plans.length) }}>
                 {plans.map((plan, i) => (
-                  <article key={i} className={`${s.plan} ${plan.highlight ? s.planHighlight : ''}`}>
-                    {plan.highlight && <span className={s.planBadge}>Most popular</span>}
-                    <h3 className={s.planName}>{plan.name}</h3>
+                  <article key={i} className={`${s.plan} ${plan.highlight ? s.planFeatured : ''}`}>
+                    <div className={s.planTop}>
+                      <h3 className={s.planName}>{plan.name}</h3>
+                      {plan.highlight ? <span className={s.planFlag}>Most popular</span> : null}
+                    </div>
                     <p className={s.planPrice}>
                       {plan.price}
-                      {plan.period ? <span className={s.planPeriod}>{plan.period}</span> : null}
+                      {plan.period ? <span className={s.planPeriod}> {plan.period}</span> : null}
                     </p>
                     {plan.features?.length > 0 && (
-                      <ul className={s.planFeatures}>
+                      <ul className={s.planList}>
                         {plan.features.filter(Boolean).map((f, j) => (
-                          <li key={j}>
-                            <Check size={16} className={s.check} aria-hidden="true" />
-                            <span>{f}</span>
-                          </li>
+                          <li key={j}>{f}</li>
                         ))}
                       </ul>
                     )}
-                    <Link href="/contact" className={s.planCta}>
-                      <span>Get a quote</span>
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
+                    <Link href="/contact" className={s.planCta}>Get a quote</Link>
                   </article>
                 ))}
               </div>
@@ -103,25 +81,17 @@ export default function ServiceExtras({ extras, names, header, slot }: Props) {
         )}
 
         {cases.length > 0 && (
-          <section id="results">
-            <Header
-              header={header}
-              icon={<Trophy size={14} />}
-              eyebrow="CLIENT RESULTS"
-              title={`${names.topic}`}
-              accent="Results for Our Clients"
-            />
-            <div className={s.block}>
-              <div className={s.caseGrid}>
+          <section id="results" className={s.band} aria-labelledby="results-title">
+            <div className={s.inner}>
+              <SplitHeader id="results-title" title={`${names.topic} Results for Our Clients`} />
+              <div className={s.cases}>
                 {cases.map((c, i) => (
                   <article key={i} className={s.case}>
-                    {c.industry ? <span className={s.caseIndustry}>{c.industry}</span> : null}
                     <p className={s.caseResult}>{c.result}</p>
                     <h3 className={s.caseTitle}>{c.title}</h3>
+                    {c.industry ? <p className={s.caseIndustry}>{c.industry}</p> : null}
                     {c.desc ? <p className={s.caseDesc}>{c.desc}</p> : null}
-                    {c.link ? (
-                      <Link href={c.link} className={s.caseLink}>See the project →</Link>
-                    ) : null}
+                    {c.link ? <Link href={c.link} className={s.caseLink}>See the project</Link> : null}
                   </article>
                 ))}
               </div>
@@ -140,46 +110,39 @@ export default function ServiceExtras({ extras, names, header, slot }: Props) {
   return (
     <>
       {industries.length > 0 && (
-        <section id="industries">
-          <Header
-            header={header}
-            icon={<Building2 size={14} />}
-            eyebrow="INDUSTRIES"
-            title="Industries We Serve With"
-            accent={names.name}
-          />
-          <div className={s.block}>
-            <div className={s.industryGrid}>
+        <section id="industries" className={s.band} aria-labelledby="industries-title">
+          <div className={s.inner}>
+            <SplitHeader id="industries-title" title={`Industries We Serve With ${names.name}`} />
+            <ul className={s.industries}>
               {industries.map((ind, i) => (
-                <div key={i} className={s.industry}>
-                  <h3>{ind.name}</h3>
-                  {ind.desc ? <p>{ind.desc}</p> : null}
-                </div>
+                <li key={i} className={s.industry}>
+                  <h3 className={s.industryName}>{ind.name}</h3>
+                  {ind.desc ? <p className={s.industryDesc}>{ind.desc}</p> : null}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       )}
 
       {areas.length > 0 && (
-        <section id="areas">
-          <Header
-            header={header}
-            icon={<MapPin size={14} />}
-            eyebrow="AREAS WE SERVE"
-            title={names.name}
-            accent="Across Mangalore & Nearby"
-            subtitle={extras.areasServed?.intro}
-          />
-          <div className={s.block}>
-            <ul className={s.areaList}>
-              {areas.map((a, i) => (
-                <li key={i}>
-                  <MapPin size={14} className={s.pin} aria-hidden="true" />
-                  {a}
-                </li>
-              ))}
-            </ul>
+        <section id="areas" className={s.band} aria-labelledby="areas-title">
+          <div className={s.inner}>
+            <SplitHeader id="areas-title" title={`${names.name} Across Mangalore & Nearby`} intro={extras.areasServed?.intro} />
+            <div>
+              <ul className={s.areas}>
+                {areas.map((a, i) => (
+                  <li key={i} className={`${s.area} ${isHomeBase(a) ? s.areaHome : isRemote(a) ? s.areaRemote : ''}`}>
+                    {a}{isHomeBase(a) ? <span className={s.areaTag}> · our office</span> : null}
+                  </li>
+                ))}
+              </ul>
+              <p className={s.legend}>
+                <span className={`${s.legendKey} ${s.legendHome}`} aria-hidden="true" /> Office
+                <span className={`${s.legendKey} ${s.legendLocal}`} aria-hidden="true" /> On-site and remote
+                <span className={`${s.legendKey} ${s.legendRemote}`} aria-hidden="true" /> Remote
+              </p>
+            </div>
           </div>
         </section>
       )}

@@ -1,254 +1,408 @@
-/* Optional service-page blocks: pricing, results, industries, areas.
-   Uses the site's global tokens (--text-main, --text-muted, --primary-purple, --glass-*) so it
-   follows the light/dark theme toggle like the rest of the page. */
+/* ─────────────────────────────────────────────────────────────
+   Service page sections: pricing, results, industries, areas.
+   Editorial split layout at 1600px. One bold accent per section
+   (deep indigo featured plan / office chip); everything else is
+   hairlines and type. Follows the site theme tokens.
+   ───────────────────────────────────────────────────────────── */
 
-.block {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px 24px;
+.band {
+  --zx-ink: var(--text-main, #1A202C);
+  --zx-muted: var(--text-muted, #4A5568);
+  --zx-line: color-mix(in srgb, var(--text-main, #1A202C) 12%, transparent);
+  --zx-accent: var(--primary-purple, #6B46C1);
+  --zx-blue: #3b82f6;
+  --zx-violet: #8b5cf6;
+  --zx-deep: #1E1B4B;
+  --zx-deep-ink: #EEF0FF;
+  --zx-surface: color-mix(in srgb, var(--bg-color, #F8F9FA) 55%, #ffffff);
   position: relative;
   z-index: 2;
+  padding-block: clamp(56px, 7vw, 104px);
 }
 
-/* ── Pricing ── */
-.planGrid {
+:global([data-theme="dark"]) .band {
+  --zx-surface: color-mix(in srgb, #ffffff 4%, transparent);
+  --zx-deep: #2A2470;
+}
+
+.inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-inline: clamp(16px, 4vw, 64px);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: start;
+}
+
+/* Split header: title column on the left */
+.head {
+  position: sticky;
+  top: 110px;
+  display: grid;
+  gap: 16px;
+}
+
+.headTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 2.8vw, 2.75rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--zx-ink);
+  text-wrap: balance;
+}
+
+.headTitle::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 20px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--zx-blue), var(--zx-violet));
+}
+
+.headIntro {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--zx-muted);
+}
+
+/* ── Pricing: one connected spec sheet ── */
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  border: 1px solid var(--zx-line);
+  border-radius: 28px;
+  background: var(--zx-surface);
+  padding: 8px;
+  gap: 8px;
 }
 
 .plan {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 28px 24px;
-  border-radius: 20px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  gap: 18px;
+  padding: clamp(24px, 2.4vw, 36px);
+  border-radius: 22px;
   min-width: 0;
 }
 
-.planHighlight {
-  border: 2px solid var(--primary-purple);
-  box-shadow: var(--neon-glow);
+.plan + .plan:not(.planFeatured) {
+  box-shadow: inset 1px 0 0 var(--zx-line);
 }
 
-.planBadge {
-  align-self: flex-start;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #fff;
-  background: var(--primary-purple);
-  padding: 4px 10px;
-  border-radius: 999px;
+.planFeatured + .plan {
+  box-shadow: none;
+}
+
+.planFeatured {
+  background: var(--zx-deep);
+  color: var(--zx-deep-ink);
+  transform: translateY(-20px);
+  box-shadow: 0 30px 60px -28px rgba(30, 27, 75, 0.55);
+  position: relative;
+}
+
+.planFeatured::before {
+  content: '';
+  position: absolute;
+  inset: 0 22px auto;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--zx-blue), var(--zx-violet));
+}
+
+.planTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .planName {
   margin: 0;
-  font-size: 1.1rem;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
   font-weight: 700;
-  color: var(--text-main);
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.plan:not(.planFeatured) .planName { color: var(--zx-ink); }
+
+.planFlag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
 }
 
 .planPrice {
   margin: 0;
-  font-size: 1.9rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--text-main);
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 2.4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
+.plan:not(.planFeatured) .planPrice { color: var(--zx-ink); }
+
 .planPeriod {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  color: var(--text-muted);
-  margin-left: 4px;
+  letter-spacing: 0;
+  opacity: 0.7;
 }
 
-.planFeatures {
+.planList {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--zx-line);
   display: grid;
-  gap: 10px;
+  gap: 12px;
   flex: 1;
 }
 
-.planFeatures li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  font-size: 0.92rem;
+.planFeatured .planList { border-top-color: rgba(255, 255, 255, 0.16); }
+
+.planList li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 0.95rem;
   line-height: 1.5;
-  color: var(--text-muted);
+  color: var(--zx-muted);
 }
 
-.check {
-  flex: none;
-  margin-top: 3px;
-  color: var(--primary-purple);
+.planFeatured .planList li { color: rgba(238, 240, 255, 0.85); }
+
+.planList li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.38em;
+  width: 14px;
+  height: 8px;
+  border-left: 2px solid var(--zx-accent);
+  border-bottom: 2px solid var(--zx-accent);
+  transform: rotate(-45deg);
 }
+
+.planFeatured .planList li::before { border-color: #A5B4FC; }
 
 .planCta {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
-  padding: 11px 18px;
-  border-radius: 999px;
+  padding: 14px 20px;
+  border-radius: 14px;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   text-decoration: none;
-  color: var(--primary-purple);
-  border: 1px solid var(--primary-purple);
-  transition: background 0.2s ease;
+  color: var(--zx-ink);
+  border: 1px solid var(--zx-line);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.planCta:hover {
-  background: rgba(107, 70, 193, 0.08);
-}
+.planCta:hover { border-color: var(--zx-accent); }
 
-.planHighlight .planCta {
-  background: var(--primary-purple);
-  color: #fff;
+.planFeatured .planCta {
+  background: #fff;
+  color: var(--zx-deep);
+  border-color: #fff;
 }
 
 .planCta:focus-visible,
 .caseLink:focus-visible {
-  outline: 2px solid var(--primary-purple);
-  outline-offset: 2px;
+  outline: 2px solid var(--zx-accent);
+  outline-offset: 3px;
 }
 
 .note {
-  margin: 18px auto 0;
-  max-width: 760px;
-  text-align: center;
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  line-height: 1.6;
+  grid-column: 2;
+  margin: 4px 0 0;
+  max-width: 72ch;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--zx-muted);
 }
 
-/* ── Case studies ── */
-.caseGrid {
+/* ── Results ── */
+.cases {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  border-top: 1px solid var(--zx-line);
 }
 
 .case {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 24px;
-  border-radius: 18px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  padding: 28px 28px 32px 0;
+  border-bottom: 1px solid var(--zx-line);
+  display: grid;
+  gap: 8px;
+  align-content: start;
   min-width: 0;
 }
 
-.caseIndustry {
-  align-self: flex-start;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--primary-purple);
-  background: rgba(107, 70, 193, 0.1);
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-
 .caseResult {
-  margin: 0;
-  font-size: 1.35rem;
-  font-weight: 800;
-  line-height: 1.25;
-  color: var(--text-main);
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: linear-gradient(90deg, var(--zx-blue), var(--zx-violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .caseTitle {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--zx-ink);
+}
+
+.caseIndustry {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--zx-accent);
   font-weight: 600;
-  color: var(--text-main);
 }
 
 .caseDesc {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   line-height: 1.6;
-  color: var(--text-muted);
+  color: var(--zx-muted);
+  max-width: 55ch;
 }
 
 .caseLink {
-  margin-top: auto;
-  font-size: 0.9rem;
+  margin-top: 6px;
   font-weight: 600;
-  color: var(--primary-purple);
-  text-decoration: none;
+  color: var(--zx-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-/* ── Industries ── */
-.industryGrid {
+/* ── Industries: hairline index ── */
+.industries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  column-gap: clamp(24px, 3vw, 48px);
+  border-top: 1px solid var(--zx-line);
 }
 
 .industry {
-  padding: 18px 20px;
-  border-radius: 14px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
+  padding: 24px 0;
+  border-bottom: 1px solid var(--zx-line);
+  display: grid;
+  gap: 6px;
   min-width: 0;
 }
 
-.industry h3 {
-  margin: 0 0 6px;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.industry p {
+.industryName {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--zx-ink);
 }
 
-/* ── Areas served ── */
-.areaList {
+.industryDesc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--zx-muted);
+  max-width: 52ch;
+}
+
+/* ── Areas: structured by meaning ── */
+.areas {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
+  gap: 12px;
 }
 
-.areaList li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
+.area {
+  padding: 11px 18px;
   border-radius: 999px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  font-size: 0.9rem;
-  color: var(--text-main);
+  border: 1px solid var(--zx-line);
+  background: var(--zx-surface);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--zx-ink);
 }
 
-.pin {
-  color: var(--primary-purple);
+.areaHome {
+  background: var(--zx-deep);
+  border-color: var(--zx-deep);
+  color: var(--zx-deep-ink);
+  font-weight: 600;
 }
 
-@media (max-width: 600px) {
-  .block { padding: 0 16px 16px; }
-  .plan, .case { padding: 22px 18px; }
-  .planPrice { font-size: 1.6rem; }
+.areaTag { opacity: 0.7; font-weight: 500; }
+
+.areaRemote {
+  background: transparent;
+  border-style: dashed;
+  color: var(--zx-muted);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 22px 0 0;
+  font-size: 0.85rem;
+  color: var(--zx-muted);
+}
+
+.legendKey {
+  display: inline-block;
+  width: 22px;
+  height: 12px;
+  border-radius: 999px;
+  margin-left: 8px;
+}
+
+.legendKey:first-child { margin-left: 0; }
+.legendHome { background: var(--zx-deep); }
+.legendLocal { border: 1px solid var(--zx-line); background: var(--zx-surface); }
+.legendRemote { border: 1px dashed var(--zx-muted); }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .inner { grid-template-columns: 1fr; }
+  .head { position: static; }
+  .note { grid-column: auto; }
+}
+
+@media (max-width: 860px) {
+  .sheet { grid-template-columns: 1fr; }
+  .plan + .plan:not(.planFeatured) { box-shadow: inset 0 1px 0 var(--zx-line); }
+  .planFeatured { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planCta { transition: none; }
 }

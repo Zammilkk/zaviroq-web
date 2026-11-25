@@ -1,178 +1,387 @@
-/* About page: story, founder, how we work, FAQs. Uses the site's global theme tokens. */
+/* ─────────────────────────────────────────────────────────────
+   About & Contact sections. Editorial split layout at 1600px:
+   sticky title column left, content right. One bold accent:
+   the deep-indigo card. Timeline for real sequences, hairline
+   accordion for FAQs. Follows the site theme tokens.
+   ───────────────────────────────────────────────────────────── */
 
 .wrap {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 40px 24px 24px;
-  display: grid;
-  gap: 64px;
+  --zx-ink: var(--text-main, #1A202C);
+  --zx-muted: var(--text-muted, #4A5568);
+  --zx-line: color-mix(in srgb, var(--text-main, #1A202C) 12%, transparent);
+  --zx-accent: var(--primary-purple, #6B46C1);
+  --zx-blue: #3b82f6;
+  --zx-violet: #8b5cf6;
+  --zx-deep: #1E1B4B;
+  --zx-deep-ink: #EEF0FF;
+  --zx-surface: color-mix(in srgb, var(--bg-color, #F8F9FA) 55%, #ffffff);
   position: relative;
   z-index: 2;
 }
 
-.story {
+:global([data-theme="dark"]) .wrap {
+  --zx-surface: color-mix(in srgb, #ffffff 4%, transparent);
+  --zx-deep: #2A2470;
+}
+
+.band {
+  padding-block: clamp(56px, 7vw, 104px);
+}
+
+.band + .band {
+  border-top: 1px solid var(--zx-line);
+}
+
+.inner,
+.innerStack {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-inline: clamp(16px, 4vw, 64px);
+}
+
+.inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: 40px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 96px);
   align-items: start;
 }
 
-.storyText { min-width: 0; }
-
-.badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--primary-purple);
-  background: rgba(107, 70, 193, 0.1);
-  padding: 6px 12px;
-  border-radius: 999px;
-  margin-bottom: 14px;
-}
-
-.title {
-  margin: 0 0 18px;
-  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-main);
-  text-wrap: balance;
-}
-
-.para {
-  margin: 0 0 16px;
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--text-muted);
-  max-width: 68ch;
-}
-
-.founder {
+.innerStack {
   display: grid;
-  gap: 14px;
-  padding: 26px;
-  border-radius: 20px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  gap: clamp(28px, 3.5vw, 48px);
+}
+
+.side {
+  position: sticky;
+  top: 110px;
+  display: grid;
+  gap: 28px;
   min-width: 0;
 }
 
-.founderImg {
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--zx-ink);
+  text-wrap: balance;
+  max-width: 18ch;
+}
+
+.title::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 22px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--zx-blue), var(--zx-violet));
+}
+
+.innerStack > .title { max-width: none; }
+
+.sideIntro {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--zx-muted);
+}
+
+/* ── Story prose ── */
+.prose { min-width: 0; max-width: 72ch; }
+
+.lead {
+  margin: 0 0 28px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  line-height: 1.55;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--zx-ink);
+}
+
+.para {
+  margin: 0 0 20px;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--zx-muted);
+}
+
+/* ── The one bold element: deep indigo card ── */
+.card {
+  background: var(--zx-deep);
+  color: var(--zx-deep-ink);
+  border-radius: 28px;
+  padding: clamp(24px, 2.4vw, 34px);
+  display: grid;
+  gap: 18px;
+  box-shadow: 0 34px 70px -34px rgba(30, 27, 75, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 28px auto;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--zx-blue), var(--zx-violet));
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.monogram,
+.avatar {
+  flex: none;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
 }
 
-.founderName {
-  margin: 0;
-  font-size: 1.15rem;
+.monogram {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
   font-weight: 700;
-  color: var(--text-main);
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background:
+    linear-gradient(var(--zx-deep), var(--zx-deep)) padding-box,
+    linear-gradient(135deg, var(--zx-blue), var(--zx-violet)) border-box;
+  border: 2px solid transparent;
 }
 
-.founderRole {
+.avatar {
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.cardName {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cardRole {
   margin: 4px 0 0;
   font-size: 0.9rem;
-  color: var(--primary-purple);
-  font-weight: 600;
+  color: #C4B5FD;
 }
 
-.founderBio {
+.cardText {
   margin: 0;
   font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--text-muted);
+  line-height: 1.7;
+  color: rgba(238, 240, 255, 0.82);
 }
 
-.founderLink {
-  font-size: 0.9rem;
+.cardRows {
+  margin: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cardRow {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.cardRow dt { color: #C4B5FD; font-weight: 600; }
+.cardRow dd { margin: 0; color: #fff; overflow-wrap: anywhere; }
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cardBtn,
+.cardBtnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 14px;
   font-weight: 600;
-  color: var(--primary-purple);
+  font-size: 0.92rem;
   text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.founderLink:focus-visible,
-.faqQ:focus-visible {
-  outline: 2px solid var(--primary-purple);
-  outline-offset: 2px;
+.cardBtn { background: #fff; color: var(--zx-deep); }
+.cardBtnGhost { color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+.cardBtnGhost:hover { border-color: #fff; }
+
+.cardBtn:focus-visible,
+.cardBtnGhost:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
-.section { min-width: 0; }
-
+/* ── Timeline (real sequences only) ── */
 .steps {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+  position: relative;
+}
+
+.steps::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 23px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--zx-blue), var(--zx-violet) 60%, transparent);
+  opacity: 0.45;
 }
 
 .step {
-  padding: 22px;
-  border-radius: 16px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  position: relative;
+  display: grid;
+  gap: 10px;
+  align-content: start;
   min-width: 0;
 }
 
 .stepNum {
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: var(--primary-purple);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
+  color: var(--zx-ink);
+  background:
+    linear-gradient(var(--bg-color, #F8F9FA), var(--bg-color, #F8F9FA)) padding-box,
+    linear-gradient(135deg, var(--zx-blue), var(--zx-violet)) border-box;
+  border: 2px solid transparent;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 8px;
 }
 
 .stepTitle {
-  margin: 8px 0 6px;
-  font-size: 1.02rem;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--text-main);
+  letter-spacing: -0.015em;
+  color: var(--zx-ink);
 }
 
 .stepDesc {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--text-muted);
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--zx-muted);
+  max-width: 40ch;
 }
 
+/* ── FAQ: hairline accordion ── */
 .faqs {
-  display: grid;
-  gap: 12px;
-  max-width: 860px;
+  border-top: 1px solid var(--zx-line);
+  min-width: 0;
 }
 
 .faq {
-  border: 1px solid var(--glass-border);
-  border-radius: 14px;
-  background: var(--glass-bg);
-  padding: 16px 20px;
+  border-bottom: 1px solid var(--zx-line);
 }
 
 .faqQ {
+  list-style: none;
   cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.02rem, 1.2vw, 1.15rem);
   font-weight: 600;
-  font-size: 1rem;
-  color: var(--text-main);
+  letter-spacing: -0.01em;
+  color: var(--zx-ink);
+}
+
+.faqQ::-webkit-details-marker { display: none; }
+
+.faqQ::after {
+  content: '';
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--zx-line);
+  background:
+    linear-gradient(var(--zx-ink), var(--zx-ink)) center / 12px 2px no-repeat,
+    linear-gradient(var(--zx-ink), var(--zx-ink)) center / 2px 12px no-repeat;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.faq[open] .faqQ::after {
+  transform: rotate(45deg);
+  background-color: color-mix(in srgb, var(--zx-accent) 12%, transparent);
+}
+
+.faqQ:focus-visible {
+  outline: 2px solid var(--zx-accent);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 .faqA {
-  margin: 12px 0 0;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--text-muted);
+  margin: 0;
+  padding: 0 56px 26px 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--zx-muted);
+  max-width: 70ch;
 }
 
-@media (max-width: 860px) {
-  .story { grid-template-columns: 1fr; }
+/* Legacy class names kept for components using them */
+.story, .storyText, .section { min-width: 0; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .inner { grid-template-columns: 1fr; }
+  .side { position: static; }
+  .title { max-width: none; }
 }
 
-@media (max-width: 600px) {
-  .wrap { padding: 32px 16px 16px; gap: 48px; }
-  .founder { padding: 20px; }
+@media (max-width: 640px) {
+  .steps { grid-template-columns: 1fr; padding-left: 0; }
+  .steps::before { left: 23px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .step { grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; }
+  .stepNum { grid-row: span 2; margin-bottom: 0; }
+  .faqA { padding-right: 0; }
+  .cardRow { grid-template-columns: 1fr; gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faqQ::after, .cardBtn, .cardBtnGhost { transition: none; }
 }
