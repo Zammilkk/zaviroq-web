@@ -460,16 +460,16 @@
     },
     "stats": [
       {
-        "label": "Organic Traffic Growth",
-        "value": "4.2x"
+        "label": "Content Calendar",
+        "value": "Monthly"
       },
       {
-        "label": "Industry Publications",
-        "value": "12+"
+        "label": "Topic Research",
+        "value": "SEO-led"
       },
       {
-        "label": "First-Page Search Reach",
-        "value": "88%"
+        "label": "Written For Your Brand",
+        "value": "Original"
       }
     ],
     "stages": [
@@ -515,7 +515,7 @@
         "title": "Dynamic Search & Intent Capture"
       },
       {
-        "desc": "Conversions API (CAPI) setup guaranteeing 100% data fidelity past ad-blockers.",
+        "desc": "Conversions API (CAPI) setup to recover conversions that ad-blockers and browser privacy settings would otherwise hide.",
         "title": "Server-Side Pixel Tracking"
       },
       {
