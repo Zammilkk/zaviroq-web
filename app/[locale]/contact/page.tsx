@@ -14,10 +14,10 @@ export default function ContactPage() {
   const [status, setStatus] = useState('');
   const [contactData, setContactData] = useState<any>({
     hero: {
-      badge: "STRATEGIC PARTNERSHIP",
-      title: "Initialize Your",
-      accentTitle: "Project.",
-      subtitle: "Submit your parameters below. Our engineering and marketing directors will map out an aggressive scaling pipeline within 24 hours."
+      badge: "GET IN TOUCH",
+      title: "Let's Talk About",
+      accentTitle: "Your Project.",
+      subtitle: "Tell us what you need and we'll get back to you, usually within one working day, with next steps and a free consultation."
     },
     channels: {
       email: "info@zaviroq.com",
@@ -87,12 +87,12 @@ export default function ContactPage() {
               </h1>
 
               <div className={styles.heroTopTitle}>
-                {contactData.hero?.title || "Initialize Your"}<br />
-                <span className={styles.heroHighlight}>{contactData.hero?.accentTitle || "Project."}</span>
+                {contactData.hero?.title || "Let's Talk About"}<br />
+                <span className={styles.heroHighlight}>{contactData.hero?.accentTitle || "Your Project."}</span>
               </div>
               
               <p className={styles.heroTopSub}>
-                {contactData.hero?.subtitle || "Submit your parameters below. Our engineering and marketing directors will map out an aggressive scaling pipeline within 24 hours."}
+                {contactData.hero?.subtitle || "Tell us what you need and we'll get back to you, usually within one working day, with next steps and a free consultation."}
               </p>
             </RevealOnScroll>
           </div>
