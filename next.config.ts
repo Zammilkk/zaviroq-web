@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   // Config options here
   allowedDevOrigins: ['10.189.219.18', 'cold-moose-shine.loca.lt', '10.166.244.18'],
   images: {
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920, 2048, 3840],
+    imageSizes: [32, 64, 96, 128, 256, 384, 512, 640, 768, 1024],
     remotePatterns: [
       {
         protocol: 'https',

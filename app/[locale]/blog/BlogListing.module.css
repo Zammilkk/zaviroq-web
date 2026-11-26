@@ -262,6 +262,9 @@
 .featuredImg {
   object-fit: cover;
   transition: transform 0.5s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .featuredCard:hover .featuredImg {
@@ -638,6 +641,9 @@
 .cardImg {
   object-fit: cover;
   transition: transform 0.4s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .articleCard:hover .cardImg {

@@ -183,7 +183,8 @@ export default function BlogListingClient({ posts, featuredPost }: BlogListingCl
                   src={featuredPost.image}
                   alt={featuredPost.title}
                   fill
-                  sizes="(max-width: 900px) 100vw, 540px"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 850px"
+                  quality={92}
                   className={styles.featuredImg}
                   priority
                 />
@@ -331,7 +332,8 @@ export default function BlogListingClient({ posts, featuredPost }: BlogListingCl
                         src={post.image}
                         alt={post.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                        quality={90}
                         className={styles.cardImg}
                       />
                     </div>

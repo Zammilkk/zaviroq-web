@@ -233,7 +233,8 @@ export default function BlogDetailClient({ post, relatedPosts, latestPosts }: Bl
               src={post.image}
               alt={post.title}
               fill
-              sizes="(max-width: 1200px) 100vw, 1180px"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1600px"
+              quality={95}
               className={styles.featuredHeroImg}
               priority
             />
@@ -427,7 +428,8 @@ export default function BlogDetailClient({ post, relatedPosts, latestPosts }: Bl
                             src={latest.image}
                             alt={latest.title}
                             fill
-                            sizes="72px"
+                            sizes="144px"
+                            quality={90}
                             className={styles.latestImg}
                           />
                         </div>
@@ -464,7 +466,8 @@ export default function BlogDetailClient({ post, relatedPosts, latestPosts }: Bl
                         src={related.image}
                         alt={related.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, 360px"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                        quality={90}
                         className={styles.relatedImg}
                       />
                     </div>
