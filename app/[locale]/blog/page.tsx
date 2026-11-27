@@ -3,6 +3,9 @@ import type { Metadata } from 'next';
 import { getLiveBlogPostsAsync } from '@/lib/blogData';
 import BlogListingClient from './BlogListingClient';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export const metadata: Metadata = {
   title: 'Blog & Digital Insights | The Zaviroq Journal',
   description: 'Deep technical dives, SEO frameworks, performance marketing strategies, and architectural insights from the Zaviroq team.',

@@ -14,11 +14,15 @@ function triggerBlogRevalidation(slug?: string) {
   try {
     revalidatePath('/', 'layout');
     revalidatePath('/blog');
+    revalidatePath('/en/blog');
+    revalidatePath('/ar/blog');
     revalidatePath('/[locale]/blog', 'page');
     revalidatePath('/blog/[slug]', 'page');
     revalidatePath('/[locale]/blog/[slug]', 'page');
     if (slug) {
       revalidatePath(`/blog/${slug}`);
+      revalidatePath(`/en/blog/${slug}`);
+      revalidatePath(`/ar/blog/${slug}`);
       revalidatePath(`/[locale]/blog/${slug}`);
     }
   } catch (e) {

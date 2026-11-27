@@ -235,6 +235,7 @@ export default function BlogDetailClient({ post, relatedPosts, latestPosts }: Bl
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1600px"
               quality={95}
+              unoptimized={Boolean(post.image?.includes('supabase.co') || post.image?.startsWith('http'))}
               className={styles.featuredHeroImg}
               priority
             />
@@ -429,7 +430,8 @@ export default function BlogDetailClient({ post, relatedPosts, latestPosts }: Bl
                             alt={latest.title}
                             fill
                             sizes="144px"
-                            quality={90}
+                            quality={95}
+                            unoptimized={Boolean(latest.image?.includes('supabase.co') || latest.image?.startsWith('http'))}
                             className={styles.latestImg}
                           />
                         </div>
@@ -467,7 +469,8 @@ export default function BlogDetailClient({ post, relatedPosts, latestPosts }: Bl
                         alt={related.title}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
-                        quality={90}
+                        quality={95}
+                        unoptimized={Boolean(related.image?.includes('supabase.co') || related.image?.startsWith('http'))}
                         className={styles.relatedImg}
                       />
                     </div>

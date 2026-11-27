@@ -4,6 +4,10 @@ import { getBlogPostBySlug, getLiveBlogPostBySlugAsync, getLiveBlogPostsAsync, a
 import { routing } from '@/i18n/routing';
 import BlogDetailClient from './BlogDetailClient';
 
+export const dynamic = 'force-dynamic';
+export const dynamicParams = true;
+export const revalidate = 0;
+
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
 }
@@ -14,11 +18,15 @@ function blogTitle(postTitle: string): string {
   return withBrand.length <= 60 ? withBrand : postTitle;
 }
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const posts = await getLiveBlogPostsAsync().catch(() => allBlogPosts);
+  const effectivePosts = posts && posts.length > 0 ? posts : allBlogPosts;
   const params: { locale: string; slug: string }[] = [];
   for (const locale of routing.locales) {
-    for (const post of allBlogPosts) {
-      params.push({ locale, slug: post.slug });
+    for (const post of effectivePosts) {
+      if (post.slug) {
+        params.push({ locale, slug: post.slug });
+      }
     }
   }
   return params;

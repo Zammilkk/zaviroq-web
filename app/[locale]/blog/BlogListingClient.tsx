@@ -184,7 +184,8 @@ export default function BlogListingClient({ posts, featuredPost }: BlogListingCl
                   alt={featuredPost.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 850px"
-                  quality={92}
+                  quality={95}
+                  unoptimized={Boolean(featuredPost.image?.includes('supabase.co') || featuredPost.image?.startsWith('http'))}
                   className={styles.featuredImg}
                   priority
                 />
@@ -333,7 +334,8 @@ export default function BlogListingClient({ posts, featuredPost }: BlogListingCl
                         alt={post.title}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
-                        quality={90}
+                        quality={95}
+                        unoptimized={Boolean(post.image?.includes('supabase.co') || post.image?.startsWith('http'))}
                         className={styles.cardImg}
                       />
                     </div>

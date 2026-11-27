@@ -406,9 +406,12 @@ export function getBlogPostBySlug(slug: string): BlogPost | undefined {
 }
 
 let memoryCache: BlogPost[] | null = null;
+let lastCacheFetchTime = 0;
+const CACHE_TTL_MS = 5000; // 5 seconds in-memory cache to prevent duplicate queries per render while keeping data live
 
-export async function getLiveBlogPostsAsync(): Promise<BlogPost[]> {
-  if (memoryCache && memoryCache.length > 0) {
+export async function getLiveBlogPostsAsync(forceRefresh = false): Promise<BlogPost[]> {
+  const now = Date.now();
+  if (!forceRefresh && memoryCache && memoryCache.length > 0 && (now - lastCacheFetchTime < CACHE_TTL_MS)) {
     return memoryCache;
   }
 
@@ -423,6 +426,7 @@ export async function getLiveBlogPostsAsync(): Promise<BlogPost[]> {
 
       if (!error && data && data.data && Array.isArray(data.data.posts) && data.data.posts.length > 0) {
         memoryCache = data.data.posts;
+        lastCacheFetchTime = now;
         return memoryCache as BlogPost[];
       }
     }
@@ -430,7 +434,12 @@ export async function getLiveBlogPostsAsync(): Promise<BlogPost[]> {
     console.error('Error fetching blog posts from Supabase:', e);
   }
 
+  if (memoryCache && memoryCache.length > 0) {
+    return memoryCache;
+  }
+
   memoryCache = allBlogPosts;
+  lastCacheFetchTime = now;
   return memoryCache;
 }
 
@@ -441,6 +450,7 @@ export async function getLiveBlogPostBySlugAsync(slug: string): Promise<BlogPost
 
 export async function saveLiveBlogPostsAsync(posts: BlogPost[]): Promise<boolean> {
   memoryCache = posts;
+  lastCacheFetchTime = Date.now();
   try {
     const supabase = getServiceSupabase();
     if (supabase) {
