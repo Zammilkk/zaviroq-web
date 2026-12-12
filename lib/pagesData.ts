@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { getServiceSupabase } from './supabaseServer';
+import bundledPagesData from '@/data/pagesData.json';
 import { defaultServicesList, defaultServicesSectionHeader } from './servicesListingDefaults';
 
 const dataFilePath = path.join(process.cwd(), 'data', 'pagesData.json');
@@ -12,15 +13,9 @@ export function getPagesData(): Record<string, any> {
   if (cachedPagesData && Object.keys(cachedPagesData).length > 0) {
     return cachedPagesData;
   }
-  try {
-    if (fs.existsSync(dataFilePath)) {
-      const raw = fs.readFileSync(dataFilePath, 'utf8');
-      cachedPagesData = JSON.parse(raw);
-      return cachedPagesData || {};
-    }
-  } catch (err) {
-    console.error('Failed reading pagesData.json locally:', err);
-  }
+  // Bundled at build time so it works on hosts without a filesystem (Cloudflare Workers).
+  // Deep-copy so in-memory edits never mutate the imported module.
+  cachedPagesData = JSON.parse(JSON.stringify(bundledPagesData));
   return cachedPagesData || {};
 }
 

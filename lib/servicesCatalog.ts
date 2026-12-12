@@ -3,6 +3,7 @@ import path from 'path';
 import { servicesMasterData as defaultCatalog, ParentCategoryItem, SubServiceItem } from '@/data/servicesMasterData';
 import { categoryEnhancedData } from '@/data/categoryEnhancedData';
 import { getServiceSupabase } from './supabaseServer';
+import bundledCatalog from '@/data/servicesMasterData.json';
 
 const catalogFilePath = path.join(process.cwd(), 'data', 'servicesMasterData.json');
 
@@ -58,17 +59,11 @@ export function getLiveServicesCatalog(): ParentCategoryItem[] {
   if (cachedServicesCatalog && cachedServicesCatalog.length > 0) {
     return cachedServicesCatalog;
   }
-  try {
-    if (fs.existsSync(catalogFilePath)) {
-      const raw = fs.readFileSync(catalogFilePath, 'utf8');
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        cachedServicesCatalog = enrichCatalogWithDefaults(parsed);
-        return cachedServicesCatalog;
-      }
-    }
-  } catch (err) {
-    console.error('Failed reading servicesMasterData.json locally:', err);
+  // Bundled at build time so it works on hosts without a filesystem (Cloudflare Workers).
+  const parsed = bundledCatalog as unknown as ParentCategoryItem[];
+  if (Array.isArray(parsed) && parsed.length > 0) {
+    cachedServicesCatalog = enrichCatalogWithDefaults(JSON.parse(JSON.stringify(parsed)));
+    return cachedServicesCatalog;
   }
   cachedServicesCatalog = enrichCatalogWithDefaults(defaultCatalog);
   return cachedServicesCatalog;

@@ -38,3 +38,9 @@ skills-lock.json
 # uploads
 public/uploads/*
 !public/uploads/.gitkeep
+
+# cloudflare / opennext
+.open-next
+.wrangler
+.dev.vars*
+cloudflare-env.d.ts

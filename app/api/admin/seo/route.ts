@@ -3,17 +3,14 @@ import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { getServiceSupabase } from '@/lib/supabaseServer';
+import bundledSeo from '@/data/seo.json';
 
 const dbPath = path.join(process.cwd(), 'data', 'seo.json');
 
 export async function GET() {
   try {
-    let currentData: any = {};
-    if (fs.existsSync(dbPath)) {
-      try {
-        currentData = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
-      } catch (e) {}
-    }
+    // Bundled defaults (works without a filesystem, e.g. Cloudflare Workers)
+    let currentData: any = JSON.parse(JSON.stringify(bundledSeo));
 
     try {
       const supabase = getServiceSupabase();
@@ -39,15 +36,8 @@ export async function GET() {
 async function handlePOST(req: Request) {
   try {
     const body: any = await req.json();
-    let currentData: any = {};
-    
-    if (fs.existsSync(dbPath)) {
-      try {
-        currentData = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
-      } catch (e) {
-        currentData = {};
-      }
-    }
+    // Bundled defaults (works without a filesystem, e.g. Cloudflare Workers)
+    let currentData: any = JSON.parse(JSON.stringify(bundledSeo));
 
     try {
       const supabase = getServiceSupabase();

@@ -1,3 +1,4 @@
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import createNextIntlPlugin from 'next-intl/plugin';
 import type { NextConfig } from "next";
 import { OLD_TO_NEW } from './data/redirects';
@@ -78,3 +79,6 @@ const nextConfig: NextConfig = {
 };
 
 export default withNextIntl(nextConfig);
+
+// Lets `next dev` use Cloudflare bindings (R2, Images, etc.) locally.
+initOpenNextCloudflareForDev();

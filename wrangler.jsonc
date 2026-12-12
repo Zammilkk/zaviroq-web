@@ -1,0 +1,47 @@
+// Cloudflare Workers config for the Next.js site (built with @opennextjs/cloudflare).
+// See https://opennext.js.org/cloudflare/get-started
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "zaviroq",
+	"compatibility_date": "2026-11-03",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"services": [
+		{
+			// Self-reference; must match "name" above.
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "zaviroq"
+		}
+	],
+	"r2_buckets": [
+		{
+			// Create once before the first deploy:
+			//   npx wrangler r2 bucket create zaviroq-opennext-cache
+			"binding": "NEXT_INC_CACHE_R2_BUCKET",
+			"bucket_name": "zaviroq-opennext-cache"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" },
+			{ "name": "NEXT_TAG_CACHE_DO_SHARDED", "class_name": "DOShardedTagCache" }
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["DOQueueHandler", "DOShardedTagCache"]
+		}
+	],
+	"images": {
+		// next/image optimisation via Cloudflare Images (free tier: 5,000 transformations/month)
+		"binding": "IMAGES"
+	}
+}
