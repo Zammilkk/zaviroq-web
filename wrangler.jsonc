@@ -10,6 +10,12 @@
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
 	},
+	"workers_dev": true,
+	"preview_urls": true,
+	"routes": [
+		{ "pattern": "www.zaviroq.com", "custom_domain": true },
+		{ "pattern": "zaviroq.com", "custom_domain": true }
+	],
 	"observability": {
 		"enabled": true
 	},
