@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Hosting, data and deploys (read first)
+
+This site is hosted on **Cloudflare Workers** (via `@opennextjs/cloudflare`), not Vercel, and uses the **Supabase project `xsoycjalskziznvzpddh`** for all data. Every push to `main` auto-deploys to www.zaviroq.com. Before changing anything about deploys, env vars, data loading, file reads and writes, or dependencies, read [CLOUDFLARE_DEPLOY.md](CLOUDFLARE_DEPLOY.md). In particular, there is **no filesystem at runtime**, so never use `fs` to read or write data in production code.
