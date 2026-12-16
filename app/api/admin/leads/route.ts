@@ -91,6 +91,8 @@ export async function POST(req: Request) {
     };
 
     let insertedLead: any = null;
+    let savedLocally = false;
+    let supabaseError: string | null = 'Supabase not configured';
 
     // 1. Save to Supabase
     try {
@@ -108,10 +110,12 @@ export async function POST(req: Request) {
             date: data.created_at || new Date().toISOString()
           };
         } else if (error) {
+          supabaseError = error.message;
           console.warn('Supabase lead insert warning:', error.message);
         }
       }
     } catch (e) {
+      supabaseError = String(e);
       console.warn('Supabase lead insert exception:', e);
     }
 
@@ -131,11 +135,21 @@ export async function POST(req: Request) {
       };
       leads.unshift(localLead);
       fs.writeFileSync(dbPath, JSON.stringify(leads, null, 2));
+      savedLocally = true;
     } catch (fsErr) {
-      // EROFS safely ignored on Vercel
+      // Read-only / no filesystem in production (Vercel, Cloudflare) is expected
     }
 
-    return NextResponse.json({ 
+    // Never tell the visitor it worked if the lead wasn't stored anywhere.
+    if (!insertedLead && !savedLocally) {
+      console.error('Lead not saved: Supabase insert failed and no local storage available', supabaseError);
+      return NextResponse.json(
+        { success: false, status: 'error', message: 'Sorry, we could not send your message. Please try again or email us directly.' },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({
       success: true,
       status: 'success', 
       lead: insertedLead || leadPayload,

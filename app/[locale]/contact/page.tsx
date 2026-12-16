@@ -58,8 +58,7 @@ export default function ContactPage() {
       }
     } catch (err) {
       console.error(err);
-      setStatus('Message sent! Our team will contact you shortly.');
-      setFormData({ name: '', email: '', phone: '', company: '', service: '', message: '' });
+      setStatus('Could not send your message. Please check your connection and try again.');
     }
     setTimeout(() => { setIsSubmitting(false); setStatus(''); }, 3000);
   };
