@@ -10,6 +10,8 @@
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
 	},
+	// Keep variables added in the Cloudflare dashboard when deploying (otherwise deploys wipe them)
+	"keep_vars": true,
 	"workers_dev": true,
 	"preview_urls": true,
 	"routes": [
